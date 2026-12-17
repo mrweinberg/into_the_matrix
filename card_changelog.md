@@ -1,3 +1,77 @@
+## April 21, 2026 — Green Energy Reach & GW/Green Tuning
+
+**Theme:** Added graveyard energy generation in Green, trimmed the ceiling on Green's digital sweeper, and tuned GW's signpost lord.
+
+### Mana Cost / Stats Changes
+- **[U123] Resistance Coordinator**: (1/4) → (1/3); mana cost order standardized to {1}{W}{G}.
+
+### Ability & Text Changes
+- **[C122] Exterminator Jammer**: Added "{G}, Exile this card from your graveyard: You get {E}{E}."
+- **[R083] System Purge Virus**: First mode toned down from destroying "up to three" to "up to two" target creatures with digital.
+
+---
+
+## April 20, 2026 — White Sweeper, Green Removal & GW Signpost Rework
+
+**Theme:** Added a true White board wipe, upgraded Green's removal suite to better interact with Digital threats, and reshaped GW's uncommon signposts.
+
+### Card Redesigns
+- **[R002] Automated Turret → Grid Collapse**: Replaced the {2}{W} (4/4) Artifact Creature defender with a {3}{W}{W} Sorcery — "Destroy all creatures. You may destroy an artifact and/or an enchantment."
+- **[U090] Combat Simulation → Reality Check**: Replaced the {1}{G} +1/+1 counter sorcery with a {G} modal bite Sorcery — deal power damage to target creature you don't control, or twice its power to a target creature with digital.
+- **[U111] Reality Advocate → Docking Bay Alarms**: Replaced the {G}{W} (2/2) non-digital lord with a {1}{G}{W} Enchantment — "Whenever you get one or more {E}, create a 1/1 white Human Citizen creature token. This ability triggers only once each turn."
+
+### Ability & Text Changes
+- **[C127] Coordinated Takedown**: Card type changed from Sorcery to Instant.
+- **[U123] Resistance Coordinator**: Absorbed the non-digital lord anthem ("Other creatures you control without digital get +1/+1.") and dropped the "gain 2 life" rider from its tap-two-creatures draw ability.
+
+---
+
+## April 19, 2026 — Noncreature Spell Axis, Champion Reduction & Multicolor Redesigns
+
+**Theme:** Broadened UR spellslinger payoffs from instants/sorceries to all noncreature spells, reduced Champion density on uncommons, and reworked Red/Multicolor threats.
+
+### Card Redesigns
+- **[U028] Surveillance Agent**: Reworked from (3/1) unblockable with Champion to (1/2) with Digital, combat-damage +1/+1 counter growth, and "{1}{U}: Return this creature to its owner's hand."
+- **[U046] Reinforcement Agent → Incubation Overseer**: Replaced the {2}{B} (5/4) Champion Agent with a {3}{B} (2/2) Artifact Creature — Robot that mills three cards and creates two 1/1 white Program Citizen tokens with digital on ETB.
+- **[U071] Draconic Sentinel**: {4}{R}{R} (5/5) Flying with firebreathing → {3}{R}{R} (4/3) Menace, ETB {E}{E}, and attack trigger paying {E}{E} for a +1/+1 counter and trample.
+- **[U072] Choose Fate → Overclocking Hacker**: Replaced the {R} impulse-draw Sorcery with a {2}{R} (2/3) Human Wizard that makes {E}{E} on ETB and taps + pays {E}{E} to impulse-draw.
+- **[R105] Prime Sentinel, The Hunter → Pirate-Signal Broadcaster**: Replaced the {3}{B}{R} (5/4) sacrifice Robot with a {3}{U}{R} (4/4) Legendary Human Artificer that generates {E}{E} each end step and sacrifices itself + discards hand + pays X {E} to draw X cards.
+- **[R107] Niobe, Logos Commander**: Reworked from {3}{R}{W}{B} (5/5) Equipment/Vehicle commander to {W}{G}{R} (2/4) Haste that generates {E} on combat damage, pumps with trample for {T}, {E}, and grants an extra combat phase for {T}, six {E}.
+
+### Ability & Text Changes
+- **[C047] Archive Interface**: Trigger broadened from "instant or sorcery spell" to "noncreature spell."
+- **[U033] Link Monitor**: Mana ability broadened from "instant or sorcery spells" to "a noncreature spell."
+- **[U062] Surge Channeler**: Trigger broadened from "instant or sorcery" to "noncreature spell."
+- **[U065] Turret Maniac**: Attack trigger changed from dealing 1 damage to up to one target creature to dealing 1 damage to each opponent and giving {E}.
+- **[U105] Mouse, Software Prodigy**: Trigger broadened from "instant or sorcery" ({E}) to "noncreature spell" ({E}{E}).
+- **[R115] Apoc, System Breaker**: Trigger broadened to "noncreature spell"; attack trigger now reveals until a noncreature spell and lets you cast it by paying {E} equal to its mana value.
+
+---
+
+## April 13, 2026 — Archetype Signpost Overhaul & Graveyard/Digital Cohesion
+
+**Theme:** Rebuilt several underperforming uncommons and rares across White, Green, and Multicolor to sharpen archetype identities (graveyard leave triggers, RG power 4+, and Digital interaction).
+
+### Card Redesigns
+- **[U002] Uplink Guardian → Doomed Duo**: Replaced the {2}{W} (2/3) jack-in payoff with a {2}{W} (3/2) Human Soldier with "{1}{W}, Exile this card from your graveyard: Create a 1/1 Human creature token and a 1/1 white Program creature token with digital."
+- **[C131] Teachable Pupil**: (2/3) Reach, Ward {1} heroic payoff → (3/3) that draws a card on ETB if you control a creature with power 4 or greater.
+- **[R087] Martial Arts Upload → Persistent Defender**: Replaced the {X}{G} counter-distribution Instant with a {3}{G} (5/4) Flash, Reach Human Soldier that can block Digital creatures and returns from graveyard to hand for {E}{E} and a discard.
+- **[U107] Liquefy → Automaton Recycler**: Replaced the {B}{G} sacrifice draw Instant with a {4}{B}{G} (3/4) Delve, Menace Robot that pays {E}{E} on attack to return a permanent exiled with it to its owner's hand.
+- **[U120] Bio-Current Technician**: Reworked from a {T} mana dork to a combat trigger ("Whenever you attack, if you attacked with a creature with power 4 or greater, you get {E}{E}.") plus "{E}{E}: Add {R} or {G}."
+- **[U123] Resistance Recuiter → Resistance Coordinator**: Replaced the {1}{W}{G} (1/1) Human tribal creature with a {1}{G}{W} (1/4) Human Soldier with "{T}, Tap two untapped creatures you control: Draw a card and gain 2 life."
+
+### Mana Cost / Stats Changes
+- **[U045] Meter Reader**: {2}{B} (3/2) → {2}{B}{B} (2/3); removed Champion a creature with digital.
+- **[U104] Agent Jones**: {1}{U}{B} (2/2) → {2}{U}{B} (2/3).
+
+### Ability & Text Changes
+- **[C045] Code Prowler**: ETB -3/-0 debuff now targets any creature (removed "with digital" restriction).
+- **[C138] Witness of the Fallen**: Trigger changed from morbid end-step to "Whenever one or more cards leave your graveyard, put a +1/+1 counter on this creature."
+- **[U100] Mind-Body Sync**: Added "Whenever you jack-in or eject, you get {E}."
+- **[R118] The Source's Defense**: Upkeep mill increased from 1 card to 2 cards.
+
+---
+
 ## April 6, 2026 — White Aggro Push, Blue Tightening & Multicolor Reworks
 
 **Theme:** White gets cheaper threats and more aggressive tools; blue creatures get stat trims and tighter triggers; several multicolor rares reworked; black removal and champion adjusted.
@@ -23,6 +97,7 @@
 - **[U045] Meter Reader**: {3}{B} (4/3) → {2}{B} (3/2).
 - **[R040] Sentinel Swarm**: {4}{B} → {3}{B}{B}.
 - **[R084] Tunnel Path-Finder**: {1}{G} (3/2) Reach → {2}{G}{G} (4/4) Haste.
+- **[U119] Zion Heavy-Loader**: {1}{R}{G} (3/3) → {2}{R}{G} (4/4).
 
 ### Ability & Text Changes
 - **[U002] Uplink Guardian**: Trigger now fires only on jack-in (removed "or ejects").
