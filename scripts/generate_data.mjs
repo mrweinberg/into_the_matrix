@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { z } from "zod";
 
 const CardSchema = z.object({
@@ -94,21 +95,40 @@ class Card {
     }
 
     deriveRarity() {
-        if (this.type.toLowerCase().includes("land")) {
-            this.rarity = "Land";
-        } else if (this.id.startsWith("M")) {
+        if (this.id.startsWith("M")) {
             this.rarity = "Mythic";
         } else if (this.id.startsWith("R")) {
             this.rarity = "Rare";
         } else if (this.id.startsWith("U")) {
             this.rarity = "Uncommon";
+        } else if (this.id.startsWith("C")) {
+            this.rarity = "Common";
+        } else if (this.type.toLowerCase().includes("land")) {
+            this.rarity = "Land";
         } else {
             this.rarity = "Common";
         }
     }
 }
 
-function parseDesignBible(filePath) {
+export function parseIndicator(line) {
+    const match = line.match(/\(Color Indicator:\s*(.*?)\)/i);
+    if (!match) return null;
+    const tokens = match[1]
+        .toLowerCase()
+        .split(/[\s/,&-]+/)
+        .filter(Boolean);
+    const tokenSet = new Set(tokens);
+    let code = "";
+    if (tokenSet.has("white") || tokenSet.has("w")) code += "w";
+    if (tokenSet.has("blue") || tokenSet.has("u")) code += "u";
+    if (tokenSet.has("black") || tokenSet.has("b")) code += "b";
+    if (tokenSet.has("red") || tokenSet.has("r")) code += "r";
+    if (tokenSet.has("green") || tokenSet.has("g")) code += "g";
+    return code || null;
+}
+
+export function parseDesignBible(filePath) {
     const content = fs.readFileSync(filePath, 'utf-8');
     const lines = content.split(/\r?\n/);
 
@@ -124,28 +144,15 @@ function parseDesignBible(filePath) {
     let parsingMode = "header";
     let currentMechanic = null;
 
-    const sourceTagRegex = /\\/gi;
-    const citationRegex = /\\/gi;
+    const backslashRegex = /\\/g;
     const idTagRegex = /^\[([A-Z]+\d+)\]\s+(.+?)(?:\s+(\{.*\})\s*)?$/;
     const sectionHeaderRegex = /^[A-Z\s&]+\(\d+\s+Cards\)$/;
     const noteRegex = /^\(Includes\s+.*\)$/;
-    const mechanicKeywords = ["Digital", "Jack-in", "Eject", "Override", "Energy", "Gun Token"];
-
-    const parseIndicator = (line) => {
-        const match = line.match(/\(Color Indicator: (.*?)\)/i);
-        if (!match) return null;
-        const colors = match[1].toLowerCase();
-        let code = "";
-        if (colors.includes("white") || colors.includes("w")) code += "w";
-        if (colors.includes("blue") || colors.includes("u")) code += "u";
-        if (colors.includes("black") || colors.includes("b")) code += "b";
-        if (colors.includes("red") || colors.includes("r")) code += "r";
-        if (colors.includes("green") || colors.includes("g")) code += "g";
-        return code;
-    };
+    const designNoteRegex = /^Design Note(?:\s*\([^)]+\))?:/i;
+    const mechanicKeywords = ["Digital", "Jack-in", "Eject", "Champion", "Energy", "Gun Token"];
 
     lines.forEach(line => {
-        let cleanLine = line.replace(sourceTagRegex, '').replace(citationRegex, '').trim();
+        let cleanLine = line.replace(backslashRegex, '').trim();
         if (!cleanLine) return;
 
         if (cleanLine.includes("1. Mechanics & Glossary")) {
@@ -185,8 +192,8 @@ function parseDesignBible(filePath) {
             if (matchedKeyword) {
                 // If we are already inside this mechanic, treat this line as text/explanation
                 if (currentMechanic && currentMechanic.name.startsWith(matchedKeyword)) {
-                    if (cleanLine.startsWith("Design Note:")) {
-                        currentMechanic.notes.push(cleanLine.replace("Design Note:", "").trim());
+                    if (designNoteRegex.test(cleanLine)) {
+                        currentMechanic.notes.push(cleanLine.replace(designNoteRegex, "").trim());
                     } else {
                         currentMechanic.text.push(cleanLine);
                     }
@@ -197,8 +204,8 @@ function parseDesignBible(filePath) {
                 }
             } else if (currentMechanic) {
                 // No keyword match, just text
-                if (cleanLine.startsWith("Design Note:")) {
-                    currentMechanic.notes.push(cleanLine.replace("Design Note:", "").trim());
+                if (designNoteRegex.test(cleanLine)) {
+                    currentMechanic.notes.push(cleanLine.replace(designNoteRegex, "").trim());
                 } else {
                     currentMechanic.text.push(cleanLine);
                 }
@@ -252,7 +259,7 @@ function parseDesignBible(filePath) {
             } else if (!currentCard.type) {
                 currentCard.type = cleanLine;
             } else if (cleanLine.startsWith("“") || cleanLine.startsWith('"')) {
-                currentCard.flavor += " " + cleanLine;
+                currentCard.flavor = currentCard.flavor ? `${currentCard.flavor} ${cleanLine}` : cleanLine;
             } else {
                 const indicatorCode = parseIndicator(cleanLine);
                 if (indicatorCode && !currentCard.colorIndicator) {
@@ -428,7 +435,7 @@ function generateSetStats(cards) {
         'flying', 'first strike', 'double strike', 'deathtouch', 'lifelink',
         'vigilance', 'trample', 'haste', 'reach', 'menace', 'flash',
         'defender', 'hexproof', 'indestructible', 'ward', 'digital',
-        'jack-in', 'eject', 'override'
+        'jack-in', 'eject', 'champion', 'delve'
     ];
 
     frontFaces.forEach(card => {
@@ -542,7 +549,8 @@ function main() {
     });
 
     if (validationFailed) {
-        console.warn("\n   ⚠️ Some cards failed validation! Please check MTG INTO THE MATRIX.txt.\n");
+        console.error("\n   ❌ Some cards failed validation! Please check MTG INTO THE MATRIX.txt.\n");
+        process.exit(1);
     } else {
         console.log(`   ✅ Schema validation passed.`);
     }
@@ -574,4 +582,7 @@ function main() {
     console.log(`   📊 Set statistics included in setInfo.json`);
 }
 
-main();
+const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isDirectRun) {
+    main();
+}

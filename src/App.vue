@@ -39,7 +39,7 @@
     </div>
 
     <CardGallery
-      :cards="filteredCards"
+      :cards="sortedFilteredCards"
       @card-click="openCardDetail"
       @edit-note="openCardNote"
     />
@@ -76,6 +76,8 @@
       :current-pack="draft.currentPack.value"
       :pool="draft.pool.value"
       :sorted-pool="draft.sortedPool.value"
+      :initial-deck="draftInitialDeck"
+      :initial-basic-lands="draftInitialBasicLands"
       @close="closeDraft"
       @pick="draft.pickCard"
       @download="draft.downloadDeck()"
@@ -183,8 +185,8 @@ function toggleSortDirection() {
   sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc'
 }
 
-// Sorted cards for filtering
-const sortedCards = computed(() => sortCards(cardStore.frontFaceCards, sortBy.value, sortDirection.value))
+// Filter before sorting so sort only operates on visible cards
+const frontFaceCards = computed(() => cardStore.frontFaceCards)
 
 // Filters
 const {
@@ -198,7 +200,11 @@ const {
   toggleRarity,
   toggleMV,
   resetFilters
-} = useFilters(sortedCards, allCards)
+} = useFilters(frontFaceCards, allCards)
+
+const sortedFilteredCards = computed(() =>
+  sortCards(filteredCards.value, sortBy.value, sortDirection.value)
+)
 
 // Booster pack
 const booster = useBooster(allCards)
@@ -212,10 +218,7 @@ const { savedPool, savedDeck, savedBasicLands, poolType, savePool } = useSavedPo
 // Card detail modal state
 const showCardDetail = ref(false)
 const selectedCard = ref(null)
-const viewingFromPack = ref(false)
-const viewingFromDraft = ref(false)
-const viewingFromSealed = ref(false)
-const viewingFromArchetype = ref(false)
+const returnToModal = ref(null) // 'pack' | 'draft' | 'sealed' | 'archetype' | null
 
 // Sealed pool state
 const showSealedPool = ref(false)
@@ -246,6 +249,8 @@ function openBooster() {
 }
 
 function startDraft() {
+  draftInitialDeck.value = null
+  draftInitialBasicLands.value = null
   draft.startDraft()
 }
 
@@ -257,24 +262,52 @@ function generateSealed() {
   showSealedPool.value = true
 }
 
-// Track initial deck state for sealed restoration
+// Track initial deck state for sealed and draft restoration
 const sealedInitialDeck = ref(null)
 const sealedInitialBasicLands = ref(null)
+const draftInitialDeck = ref(null)
+const draftInitialBasicLands = ref(null)
+
+/**
+ * Subtract deck cards from a full pool while preserving duplicate copies.
+ * Matches by pickId when present, otherwise subtracts by per-id occurrence count.
+ */
+function subtractDeckFromPool(fullPool, deck) {
+  if (!deck || deck.length === 0) return [...fullPool]
+
+  const deckPickIds = new Set(deck.filter(c => c.pickId).map(c => c.pickId))
+  const remainingByIdCount = new Map()
+  deck.filter(c => !c.pickId).forEach(c => {
+    remainingByIdCount.set(c.id, (remainingByIdCount.get(c.id) || 0) + 1)
+  })
+
+  const remaining = []
+  for (const card of fullPool) {
+    if (card.pickId && deckPickIds.has(card.pickId)) {
+      deckPickIds.delete(card.pickId)
+      continue
+    }
+    const countToRemove = remainingByIdCount.get(card.id) || 0
+    if (countToRemove > 0) {
+      remainingByIdCount.set(card.id, countToRemove - 1)
+      continue
+    }
+    remaining.push(card)
+  }
+  return remaining
+}
 
 function resumePool() {
   if (poolType.value === 'draft') {
-    // Restore draft pool - open in review mode
-    draft.pool.value = [...savedPool.value]
+    const remainingPool = subtractDeckFromPool(savedPool.value, savedDeck.value)
+    draft.pool.value = remainingPool
+    draftInitialDeck.value = savedDeck.value ? [...savedDeck.value] : null
+    draftInitialBasicLands.value = savedBasicLands.value ? { ...savedBasicLands.value } : null
     draft.isOpen.value = true
     draft.active.value = false
     draft.isReviewingPool.value = true
   } else if (poolType.value === 'sealed') {
-    // Restore sealed pool with deck state
-    // savedPool contains the FULL pool (remaining + deck cards)
-    // We need to filter out deck cards to get just the remaining pool
-    const deckCardIds = new Set((savedDeck.value || []).map(c => c.id))
-    const remainingPool = savedPool.value.filter(c => !deckCardIds.has(c.id))
-
+    const remainingPool = subtractDeckFromPool(savedPool.value, savedDeck.value)
     sealedPool.value = remainingPool
     sealedInitialDeck.value = savedDeck.value ? [...savedDeck.value] : null
     sealedInitialBasicLands.value = savedBasicLands.value ? { ...savedBasicLands.value } : null
@@ -283,10 +316,16 @@ function resumePool() {
 }
 
 function closeDraft(deckState) {
-  // Save the pool and deck state before closing if there are cards
-  if (draft.pool.value.length > 0) {
-    savePool(draft.pool.value, 'draft', deckState)
+  // Combine remaining pool + deck cards so savedPool always holds the complete pool
+  const fullPool = deckState && (deckState.pool || deckState.mainDeck)
+    ? [...(deckState.pool || []), ...(deckState.mainDeck || [])]
+    : [...draft.pool.value]
+
+  if (fullPool.length > 0) {
+    savePool(fullPool, 'draft', deckState)
   }
+  draftInitialDeck.value = null
+  draftInitialBasicLands.value = null
   draft.closeDraft()
 }
 
@@ -300,36 +339,34 @@ function closeSealed() {
 
 function openCardDetail(card) {
   selectedCard.value = card
+  returnToModal.value = null
   showCardDetail.value = true
-  viewingFromPack.value = false
-  viewingFromDraft.value = false
-  viewingFromSealed.value = false
 }
 
 function openCardDetailFromPack(card) {
   selectedCard.value = card
+  returnToModal.value = 'pack'
   showCardDetail.value = true
-  viewingFromPack.value = true
   booster.closePack()
 }
 
 function openCardDetailFromDraft(card) {
   selectedCard.value = card
+  returnToModal.value = 'draft'
   showCardDetail.value = true
-  viewingFromDraft.value = true
 }
 
 function openCardDetailFromSealed(card) {
   selectedCard.value = card
+  returnToModal.value = 'sealed'
   showCardDetail.value = true
-  viewingFromSealed.value = true
   showSealedPool.value = false // Temporarily hide to show modal
 }
 
 function openCardDetailFromArchetype(card) {
   selectedCard.value = card
+  returnToModal.value = 'archetype'
   showCardDetail.value = true
-  viewingFromArchetype.value = true
   showArchetypes.value = false // Temporarily hide to show modal
 }
 
@@ -342,21 +379,15 @@ function closeCardDetail() {
   showCardDetail.value = false
   selectedCard.value = null
 
-  // Return to pack/draft view if we came from there
-  if (viewingFromPack.value) {
+  const target = returnToModal.value
+  returnToModal.value = null
+
+  if (target === 'pack') {
     booster.isOpen.value = true
-    viewingFromPack.value = false
-  }
-  if (viewingFromDraft.value && draft.isReviewingPool.value) {
-    viewingFromDraft.value = false
-  }
-  if (viewingFromSealed.value) {
+  } else if (target === 'sealed') {
     showSealedPool.value = true
-    viewingFromSealed.value = false
-  }
-  if (viewingFromArchetype.value) {
+  } else if (target === 'archetype') {
     showArchetypes.value = true
-    viewingFromArchetype.value = false
   }
 }
 

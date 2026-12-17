@@ -15,13 +15,14 @@
 </template>
 
 <script setup>
-import { ref, onMounted, computed } from 'vue'
+import { ref, watch, computed } from 'vue'
 import { marked } from 'marked'
 import BaseModal from './BaseModal.vue'
 import HoverPreview from './HoverPreview.vue'
 import { useCardStore } from '@/stores/cardStore'
+import { sanitizeHtml } from '@/utils/manaSymbols'
 
-defineProps({
+const props = defineProps({
   show: {
     type: Boolean,
     default: false
@@ -32,11 +33,14 @@ defineEmits(['close'])
 
 const cardStore = useCardStore()
 const changelogContent = ref('')
+const hasLoaded = ref(false)
 const hoverCard = ref(null)
 const previewX = ref(0)
 const previewY = ref(0)
 
-onMounted(async () => {
+async function loadChangelog() {
+  if (hasLoaded.value) return
+  hasLoaded.value = true
   try {
     const response = await fetch(`${import.meta.env.BASE_URL}card_changelog.md`)
     if (response.ok) {
@@ -47,12 +51,20 @@ onMounted(async () => {
   } catch (error) {
     changelogContent.value = '# Error loading changelog\n\n' + error.message
   }
-})
+}
+
+watch(() => props.show, (isVisible) => {
+  if (isVisible) {
+    loadChangelog()
+  } else {
+    hoverCard.value = null
+  }
+}, { immediate: true })
 
 const parsedChangelog = computed(() => {
   const raw = changelogContent.value || ''
   const stripped = raw.replace(/^#\s+.*\n+/, '')
-  const html = marked.parse(stripped)
+  const html = sanitizeHtml(marked.parse(stripped))
   // Wrap [C001]-style card IDs in hoverable spans
   return html.replace(
     /\[([CURM]\d+)\]/g,
@@ -74,8 +86,14 @@ function onHover(e) {
   if (!card) return
   hoverCard.value = card
   const rect = target.getBoundingClientRect()
-  previewX.value = rect.right + 300
-  previewY.value = rect.top
+  const previewWidth = 280
+  const margin = 16
+  const preferredRight = rect.right + margin
+  const fallbackLeft = rect.left - previewWidth - margin
+  previewX.value = preferredRight + previewWidth <= window.innerWidth - margin
+    ? preferredRight
+    : Math.max(margin, fallbackLeft)
+  previewY.value = Math.min(Math.max(rect.top, 220), window.innerHeight - 220)
 }
 
 function onHoverEnd(e) {

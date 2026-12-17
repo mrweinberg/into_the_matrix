@@ -29,7 +29,7 @@
           <span class="card-count">{{ selectedArchetype.onColorCount }} on-color cards</span>
         </div>
 
-        <p class="arch-description">{{ selectedArchetype.description }}</p>
+        <p class="arch-description" v-html="replaceSymbols(selectedArchetype.description)"></p>
 
         <!-- Keywords Section -->
         <div class="arch-section" v-if="Object.keys(selectedArchetype.keywords).length > 0">
@@ -79,7 +79,7 @@
 
         <!-- Card List Section -->
         <div class="arch-section cards-section">
-          <h4>Cards in Archetype ({{ selectedArchetype.cards.length }})</h4>
+          <h4>Cards in Archetype ({{ filteredCards.length }})</h4>
           <div class="card-filters">
             <button
               :class="['filter-btn', { active: cardFilter === 'all' }]"
@@ -121,6 +121,7 @@ import CardItem from '@/components/cards/CardItem.vue'
 import { useCardStore } from '@/stores/cardStore'
 import { useArchetypeAnalysis } from '@/composables/useArchetypeAnalysis'
 import { getCardColors } from '@/utils/cardUtils'
+import { replaceSymbols } from '@/utils/manaSymbols'
 
 defineProps({
   show: {
@@ -134,7 +135,7 @@ defineEmits(['close', 'view-card'])
 const cardStore = useCardStore()
 const allCards = computed(() => cardStore.frontFaceCards)
 
-const { allArchetypes, colorPairs } = useArchetypeAnalysis(allCards)
+const { allArchetypes } = useArchetypeAnalysis(allCards)
 
 const selectedId = ref('WU')
 const cardFilter = ref('all')
@@ -180,7 +181,7 @@ function getBarHeight(count) {
 }
 
 function getKeywordClass(keyword) {
-  const special = ['Digital', 'Jack-in', 'Eject', 'Override', 'Energy']
+  const special = ['Digital', 'Jack-in', 'Eject', 'Champion', 'Delve', 'Energy']
   return special.includes(keyword) ? 'special-keyword' : ''
 }
 </script>

@@ -25,6 +25,16 @@
   transition: all 0.3s ease;
 }
 
+.modal-content.modal-size-small {
+  max-width: 520px;
+  padding: 20px;
+}
+
+.modal-content.modal-size-large {
+  max-width: 1200px;
+  padding: 16px;
+}
+
 .close-modal {
   position: absolute;
   top: 10px;

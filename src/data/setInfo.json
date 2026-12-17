@@ -1,6 +1,6 @@
 {
   "title": "INTO THE MATRIX (ITM)",
-  "cardCount": "251",
+  "cardCount": "273",
   "mechanics": [
     {
       "name": "Digital",
@@ -27,14 +27,20 @@
       "name": "Eject {Cost}",
       "text": [
         "Action Word",
-        "{Cost}: Eject. ({Cost}: Transform this card.)",
-        "Design Note (Jack-in/Eject as Digital Interaction): Jack-in and Eject provide a key way for colors—especially White—to interact with the Digital world. Rather than relying solely on \"can block creatures with digital\" effects, creatures with Jack-in can transform to gain Digital themselves, allowing them to block and be blocked by Digital creatures. This gives White and other colors flexible, proactive answers to Digital threats while maintaining the thematic separation between the Real World and the Matrix. A creature can jack-in to fight Programs on their own turf, then eject to return to the physical battlefield.",
-        "Champion [Quality]",
+        "{Cost}: Eject. ({Cost}: Transform this card.)"
+      ],
+      "notes": [
+        "Represents leaving the Matrix.",
+        "Jack-in and Eject provide a key way for colors—especially White—to interact with the Digital world. Rather than relying solely on \"can block creatures with digital\" effects, creatures with Jack-in can transform to gain Digital themselves, allowing them to block and be blocked by Digital creatures. This gives White and other colors flexible, proactive answers to Digital threats while maintaining the thematic separation between the Real World and the Matrix. A creature can jack-in to fight Programs on their own turf, then eject to return to the physical battlefield."
+      ]
+    },
+    {
+      "name": "Champion [Quality]",
+      "text": [
         "Keyword Ability",
         "Champion [Quality] (When this enters, sacrifice it unless you exile another creature with [Quality] you control. Return that card when this leaves.)"
       ],
       "notes": [
-        "Represents leaving the Matrix.",
         "Used on Agents to represent their need to \"Champion\" a host body to manifest in the Matrix."
       ]
     },
@@ -82,11 +88,10 @@
       "Land": 14
     },
     "rarityBreakdown": {
-      "Common": 78,
-      "Uncommon": 102,
-      "Rare": 59,
-      "Mythic": 20,
-      "Land": 14
+      "Common": 88,
+      "Uncommon": 104,
+      "Rare": 61,
+      "Mythic": 20
     },
     "typeBreakdown": {
       "Creature": 155,
@@ -241,12 +246,14 @@
       "Hexproof": 7,
       "Flash": 23,
       "Defender": 2,
+      "Champion": 5,
       "Ward": 3,
       "Menace": 16,
       "Deathtouch": 4,
       "Reach": 8,
       "Haste": 14,
-      "Trample": 16
+      "Trample": 16,
+      "Delve": 1
     },
     "dfcCount": 20,
     "instantSorceryRatio": {

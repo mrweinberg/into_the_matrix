@@ -14,15 +14,15 @@
     "build:full": "npm run generate-data && npm run build"
   },
   "dependencies": {
-    "@google/genai": "^1.31.0",
-    "dotenv": "^17.2.3",
     "marked": "^11.0.0",
     "pinia": "^2.1.7",
     "vue": "^3.5.0"
   },
   "devDependencies": {
+    "@google/genai": "^1.31.0",
     "@vitejs/plugin-vue": "^4.5.0",
     "@vue/test-utils": "^2.4.6",
+    "dotenv": "^17.2.3",
     "happy-dom": "^20.3.3",
     "vite": "^5.0.0",
     "vitest": "^4.0.17",

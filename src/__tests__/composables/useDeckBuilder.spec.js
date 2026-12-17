@@ -44,6 +44,17 @@ describe('useDeckBuilder', () => {
             expect(mainDeck.value.length).toBe(0)
             expect(pool.value.length).toBe(3)
         })
+
+        it('ignores out-of-bounds indices without corrupting pool', () => {
+            const { pool, mainDeck, removeFromDeck } = useDeckBuilder([...mockPool])
+
+            removeFromDeck(-1)
+            removeFromDeck(99)
+
+            expect(mainDeck.value.length).toBe(0)
+            expect(pool.value.length).toBe(3)
+            expect(pool.value.every(Boolean)).toBe(true)
+        })
     })
 
     describe('basicLands', () => {
@@ -74,6 +85,18 @@ describe('useDeckBuilder', () => {
             removeBasicLand('Forest')
 
             expect(basicLands.value.Forest).toBe(0)
+        })
+
+        it('preserves full Basic Land type string in deckByCMC', () => {
+            const { addBasicLand, deckByCMC } = useDeckBuilder([])
+
+            addBasicLand('Plains')
+            addBasicLand('Plains')
+
+            const plainsEntry = deckByCMC.value.Lands[0]
+            expect(plainsEntry.count).toBe(2)
+            expect(plainsEntry.type).toBe('Basic Land — Plains')
+            expect(plainsEntry.basicType).toBe('Plains')
         })
     })
 

@@ -33,7 +33,7 @@
 
 <script setup>
 import { computed } from 'vue'
-import { replaceSymbols } from '@/utils/manaSymbols'
+import { replaceSymbols, formatCardText } from '@/utils/manaSymbols'
 import { determineColorClass, isDigital } from '@/utils/cardUtils'
 
 const props = defineProps({
@@ -66,9 +66,6 @@ const totalTextLength = computed(() => {
 const isLongText = computed(() => totalTextLength.value > 300)
 
 function formatText(text) {
-  if (!text) return ''
-  let formatted = replaceSymbols(text)
-  formatted = formatted.replace(/\((.*?)\)/g, '<i>($1)</i>')
-  return formatted
+  return formatCardText(text)
 }
 </script>

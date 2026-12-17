@@ -94,7 +94,7 @@ const showClearConfirm = ref(false)
 
 const filteredNotes = computed(() => {
   if (!searchQuery.value) {
-    return allNotes.value.sort((a, b) => b.updatedAt - a.updatedAt)
+    return [...allNotes.value].sort((a, b) => b.updatedAt - a.updatedAt)
   }
   
   const query = searchQuery.value.toLowerCase()

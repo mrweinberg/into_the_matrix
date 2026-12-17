@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { replaceSymbols } from '@/utils/manaSymbols'
+import { replaceSymbols, escapeHtml, formatCardText, sanitizeHtml } from '@/utils/manaSymbols'
 
 describe('replaceSymbols', () => {
     describe('basic mana symbols', () => {
@@ -131,5 +131,33 @@ describe('replaceSymbols', () => {
         it('leaves non-symbol text unchanged', () => {
             expect(replaceSymbols('Draw a card.')).toBe('Draw a card.')
         })
+
+        it('escapes HTML tags to prevent XSS', () => {
+            const result = replaceSymbols('<img src=x onerror=alert(1)> {W}')
+            expect(result).toContain('&lt;img')
+            expect(result).not.toContain('<img')
+            expect(result).toContain('ms-w')
+        })
+    })
+})
+
+describe('escapeHtml / formatCardText / sanitizeHtml', () => {
+    it('escapes special HTML characters', () => {
+        expect(escapeHtml('<script>"test" & \'x\'</script>')).toBe('&lt;script&gt;&quot;test&quot; &amp; &#39;x&#39;&lt;/script&gt;')
+    })
+
+    it('italicizes parenthetical reminder text while escaping HTML', () => {
+        const result = formatCardText('Digital (Blocks only <digital> creatures.) {1}')
+        expect(result).toContain('<i>(Blocks only &lt;digital&gt; creatures.)</i>')
+        expect(result).toContain('ms-1')
+    })
+
+    it('strips scripts, event handlers, and javascript URLs from rendered HTML', () => {
+        const dirty = '<p onclick="evil()">Safe</p><script>alert(1)</script><a href="javascript:alert(2)">link</a>'
+        const clean = sanitizeHtml(dirty)
+        expect(clean).not.toContain('<script')
+        expect(clean).not.toContain('onclick')
+        expect(clean).not.toContain('javascript:')
+        expect(clean).toContain('Safe')
     })
 })

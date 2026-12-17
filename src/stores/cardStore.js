@@ -1,6 +1,5 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import { sortCards } from '@/utils/cardUtils'
 
 export const useCardStore = defineStore('cards', () => {
   const cards = ref([])
@@ -11,17 +10,29 @@ export const useCardStore = defineStore('cards', () => {
     mechanics: []
   })
   const isLoaded = ref(false)
+  const loadError = ref(null)
 
   const frontFaceCards = computed(() =>
     cards.value.filter(c => !c.isBackFace)
   )
 
-  const sortedCards = computed(() =>
-    sortCards(frontFaceCards.value)
-  )
+  // O(1) lookup maps indexed by card ID
+  const cardIndex = computed(() => {
+    const frontById = new Map()
+    const backById = new Map()
+    for (const card of cards.value) {
+      if (card.isBackFace) {
+        backById.set(card.id, card)
+      } else {
+        frontById.set(card.id, card)
+      }
+    }
+    return { frontById, backById }
+  })
 
   async function loadData() {
     try {
+      loadError.value = null
       const [cardsData, notesData, setInfoData] = await Promise.all([
         import('@/data/cards.json'),
         import('@/data/notes.json'),
@@ -30,33 +41,23 @@ export const useCardStore = defineStore('cards', () => {
 
       designNotes.value = notesData.default
       setInfo.value = setInfoData.default
-
-      // Patch data: Fix Rarity for Lands
-      // The generator assigns "Land" rarity to all lands, but they are actually Common/Uncommon/Rare.
-      // We assume ID prefix C/U/R/M indicates rarity.
-      cardsData.default.forEach(card => {
-        if (card.rarity === 'Land') {
-          if (card.id.startsWith('C')) card.rarity = 'Common'
-          else if (card.id.startsWith('U')) card.rarity = 'Uncommon'
-          else if (card.id.startsWith('R')) card.rarity = 'Rare'
-          else if (card.id.startsWith('M')) card.rarity = 'Mythic'
-        }
-      })
-
       cards.value = cardsData.default
       isLoaded.value = true
     } catch (error) {
+      loadError.value = error?.message || 'Failed to load card data'
       console.error('Failed to load card data:', error)
     }
   }
 
   function getCardById(id, backFace = false) {
-    return cards.value.find(c => c.id === id && c.isBackFace === backFace)
+    return backFace
+      ? cardIndex.value.backById.get(id)
+      : cardIndex.value.frontById.get(id)
   }
 
   function getBackFace(card) {
-    if (!card.hasBackFace) return null
-    return cards.value.find(c => c.id === card.id && c.isBackFace)
+    if (!card?.hasBackFace) return null
+    return cardIndex.value.backById.get(card.id) || null
   }
 
   return {
@@ -64,8 +65,8 @@ export const useCardStore = defineStore('cards', () => {
     designNotes,
     setInfo,
     isLoaded,
+    loadError,
     frontFaceCards,
-    sortedCards,
     loadData,
     getCardById,
     getBackFace

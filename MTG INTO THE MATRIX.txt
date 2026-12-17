@@ -1,5 +1,5 @@
 ﻿INTO THE MATRIX (ITM) - Set Design Document
-Total Card Count: 251
+Total Card Count: 273
 
 0. Design Notes
 This set was designed with the help of Gemini and Claude. While I designed the mechanics and the initial cards, they helped fill out the file, create the art, and create the website. Final polishing, ensuring the set makes sense, and making the cards flavorful and fun has been done by hand.
@@ -71,7 +71,7 @@ Equip {1}
 
 2. Card Gallery
 
-========== WHITE (36 Cards) ==========
+========== WHITE (40 Cards) ==========
 
 --- COMMONS ---
 
@@ -219,7 +219,7 @@ Creature — Human Cleric (1/1)
 {T}: You gain 1 life.
 {1}{W}: Jack-in. Activate only as a sorcery and only once each turn. ({1}{W}: Transform this card.)
 //
-System Mender
+System Mender (Color Indicator: White)
 Creature — Human Program Cleric (1/2)
 Digital (This creature can block or be blocked only by creatures with digital.)
 Lifelink
@@ -575,7 +575,7 @@ Whenever you cast a spell, you may pay {E}{E}. If you do, choose one:
 • Target creature's base power and toughness becomes 1/1 until end of turn.
 
 
-========== BLACK (42 Cards) ==========
+========== BLACK (39 Cards) ==========
 
 --- COMMONS ---
 
@@ -800,7 +800,7 @@ Whenever Bane deals combat damage to a player, you may sacrifice an artifact or 
 Sorcery
 Search your library for a card. You may pay an amount of {E} equal to its mana value. If you do, cast it. Otherwise, put it into your hand.
 
-========== RED (41 Cards) ==========
+========== RED (40 Cards) ==========
 
 --- COMMONS ---
 
@@ -1250,7 +1250,7 @@ When Bio-Spark Behemoth enters or attacks, you get {E}{E}{E}.
 Pay {E}: Add {G}.
 "It eats lightning and breathes fuel."
 
-========== MULTICOLOR (44 Cards) ==========
+========== MULTICOLOR (46 Cards) ==========
 
 --- UNCOMMONS ---
 
@@ -1551,7 +1551,7 @@ Menace
 Agent Smith has digital as long as the championed creature had digital. The same is true for flying, first strike, double strike, deathtouch, haste, hexproof, indestructible, lifelink, reach, trample, and vigilance.
 
 
-========== ARTIFACTS & COLORLESS (23 Cards) ==========
+========== ARTIFACTS & COLORLESS (15 Cards) ==========
 
 --- COMMONS ---
 
@@ -1647,7 +1647,7 @@ At the beginning of your upkeep, you get {E}{E}{E}.
 Pay {E}{E}{E}{E}: Destroy target permanent. Activate only as a sorcery and only once each turn.
 
 
-========== LANDS (16 Cards) ==========
+========== LANDS (14 Cards) ==========
 
 --- COMMONS ---
 

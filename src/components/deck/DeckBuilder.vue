@@ -155,7 +155,7 @@
                   :count="stack.count"
                   :is-hovered="hoveredCard?.name === stack.name"
                   @hover="onHover"
-                  @click="removeFromDeck(stack.isBasic ? null : stack.deckIndexes[0], stack.isBasic, stack.type)"
+                  @click="removeFromDeck(stack.isBasic ? null : stack.deckIndexes[0], stack.isBasic, stack.basicType || stack.name)"
                 />
               </div>
             </div>

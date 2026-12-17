@@ -8,7 +8,7 @@ const __dirname = path.dirname(__filename);
 const INPUT_FILE = 'MTG INTO THE MATRIX.txt';
 
 // Read the file
-const filePath = path.join(__dirname, INPUT_FILE);
+const filePath = path.join(__dirname, '..', INPUT_FILE);
 const content = fs.readFileSync(filePath, 'utf-8');
 const lines = content.split(/\r?\n/);
 

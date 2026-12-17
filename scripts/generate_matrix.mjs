@@ -2,13 +2,14 @@ import { GoogleGenAI } from "@google/genai";
 import fs from "node:fs";
 import path from "node:path";
 import 'dotenv/config';
+import { parseDesignBible as parseSharedDesignBible } from "./generate_data.mjs";
 
 // ==========================================
 // 1. CONFIGURATION
 // ==========================================
 
 const API_KEY = process.env.GEMINI_API_KEY;
-const MODEL_ID = "gemini-2.5-flash-image";
+const MODEL_ID = process.env.GEMINI_IMAGE_MODEL || "gemini-2.5-flash-image";
 const INPUT_FILE = "MTG INTO THE MATRIX.txt";
 const OVERRIDE_FILE = "artOverrides.json";
 const OUTPUT_DIR = "public/cards";
@@ -44,15 +45,16 @@ if (fs.existsSync(OVERRIDE_FILE)) {
 // ==========================================
 
 class Card {
-  constructor() {
-    this.id = "";
-    this.name = "";
-    this.cost = "";
-    this.type = "";
-    this.text = [];
-    this.flavor = "";
-    this.isBackFace = false;
-    this.hasBackFace = false;
+  constructor(parsed = {}) {
+    this.id = parsed.id || "";
+    this.name = parsed.name || "";
+    this.cost = parsed.cost || "";
+    this.type = parsed.type || "";
+    this.text = Array.isArray(parsed.text) ? [...parsed.text] : [];
+    this.flavor = parsed.flavor || "";
+    this.isBackFace = Boolean(parsed.isBackFace);
+    this.hasBackFace = Boolean(parsed.hasBackFace);
+    this.colorIndicator = parsed.colorIndicator || null;
   }
 
   // --- 1. KEYWORD PARSING ---
@@ -107,25 +109,30 @@ class Card {
   }
 
   getSubjectColor() {
-    const colors = [];
-    if (this.cost && this.cost.includes("{W}")) colors.push("Golden White");
-    if (this.cost && this.cost.includes("{U}")) colors.push("Electric Blue");
-    if (this.cost && this.cost.includes("{B}")) colors.push("Dark Purple/Black");
-    if (this.cost && this.cost.includes("{R}")) colors.push("Fiery Red");
-    if (this.cost && this.cost.includes("{G}")) colors.push("Neon Green");
+    const colorSet = new Set();
+    const cost = this.cost || "";
+    const symbols = cost.match(/\{[^{}]+\}/g) || [];
+    for (const sym of symbols) {
+      const inner = sym.slice(1, -1).toUpperCase();
+      if (inner.includes("W")) colorSet.add("Golden White");
+      if (inner.includes("U")) colorSet.add("Electric Blue");
+      if (inner.includes("B")) colorSet.add("Dark Purple/Black");
+      if (inner.includes("R")) colorSet.add("Fiery Red");
+      if (inner.includes("G")) colorSet.add("Neon Green");
+    }
 
-    const fullText = this.text.join(" ");
-    if (fullText.includes("Color Indicator: White")) colors.push("Golden White");
-    if (fullText.includes("Color Indicator: Blue")) colors.push("Electric Blue");
-    if (fullText.includes("Color Indicator: Black")) colors.push("Dark Purple/Black");
-    if (fullText.includes("Color Indicator: Red")) colors.push("Fiery Red");
-    if (fullText.includes("Color Indicator: Green")) colors.push("Neon Green");
+    const indicator = (this.colorIndicator || "").toLowerCase();
+    if (indicator.includes("w")) colorSet.add("Golden White");
+    if (indicator.includes("u")) colorSet.add("Electric Blue");
+    if (indicator.includes("b")) colorSet.add("Dark Purple/Black");
+    if (indicator.includes("r")) colorSet.add("Fiery Red");
+    if (indicator.includes("g")) colorSet.add("Neon Green");
 
-    if (colors.length === 0) {
+    if (colorSet.size === 0) {
       if (this.type.toLowerCase().includes("land")) return "Environmental Colors";
       return "Steel Grey and Chrome";
     }
-    return colors.join(" and ");
+    return Array.from(colorSet).join(" and ");
   }
 
   hasDigitalKeyword() {
@@ -347,16 +354,16 @@ class Card {
     return { setting: "The Matrix Universe (General)", tone: "Cinematic Sci-Fi Noir", tech: "1999 Aesthetic" };
   }
 
-  getArtStyle() {
-    const world = this.getWorldContext();
+  getArtStyle(world = null) {
+    const resolvedWorld = world || this.getWorldContext();
     const typeLower = this.type.toLowerCase();
 
     let baseStyle = "Official Magic: The Gathering House Style.";
     if (typeLower.includes("instant") || typeLower.includes("sorcery") || typeLower.includes("enchantment")) {
       baseStyle = "Abstract Surrealism or Dynamic Action Illustration.";
-    } else if (world.setting.includes("Real World") || world.setting.includes("Zion") || world.setting.includes("Machine")) {
+    } else if (resolvedWorld.setting.includes("Real World") || resolvedWorld.setting.includes("Zion") || resolvedWorld.setting.includes("Machine")) {
       baseStyle = "Gritty Impasto Realism. Heavy texture, emphasis on rust, sweat, grime. Classical oil painting vibe.";
-    } else if (world.setting.includes("Matrix") || world.setting.includes("Construct") || world.setting.includes("City")) {
+    } else if (resolvedWorld.setting.includes("Matrix") || resolvedWorld.setting.includes("Construct") || resolvedWorld.setting.includes("City")) {
       baseStyle = "Sleek, High-Fidelity Realism Painting. Sharp edges, polished surfaces, clear lighting. Realistic oil painting.";
     }
 
@@ -371,17 +378,27 @@ class Card {
     return baseStyle;
   }
 
+  getOverride() {
+    const faceId = this.isBackFace ? `${this.id}b` : (this.hasBackFace ? `${this.id}a` : this.id);
+    return artOverrides[faceId] || artOverrides[this.id] || null;
+  }
+
   generatePrompt() {
-    let world = this.getWorldContext();
+    const override = this.getOverride();
+    let world = { ...this.getWorldContext() };
+    if (override?.setting) {
+      world.setting = override.setting;
+    }
+
     const subjectColor = this.getSubjectColor();
-    let artStyle = this.getArtStyle();
+    let artStyle = this.getArtStyle(world);
     let diversity = this.getCharacterDiversity();
     let composition = this.getCompositionType();
 
     // UPDATED: Now fetches Vehicle Visuals if applicable
     const robotVisuals = this.getRobotVisuals();
 
-    // NEW V33 FEATURES
+    // NEW V33 FEATURES (computed AFTER override.setting is applied)
     let lighting = this.getLighting(world);
     const visualKeywords = this.getVisualKeywords();
     const framingInstruction = this.getFramingInstruction();
@@ -390,7 +407,6 @@ class Card {
     }
 
     let likenessInstruction = "";
-    const override = artOverrides[this.id];
     const characterDesc = override?.character?.replace(/\.+$/, '');  // Remove trailing periods
     if (this.type.toLowerCase().includes("legendary")) {
       if (characterDesc) {
@@ -400,6 +416,8 @@ class Card {
         // Legendary but no character data (might be a vehicle or unknown character)
         likenessInstruction = "LEGENDARY character/subject. Must resemble the specific character/vehicle from The Matrix films.";
       }
+    } else if (characterDesc) {
+      likenessInstruction = `SPECIFIC CHARACTER APPEARANCE: ${characterDesc}.`;
     } else if (this.type.toLowerCase().includes("creature")) {
       likenessInstruction = "Generic character. Do NOT resemble any specific actor from The Matrix films.";
     } else {
@@ -419,8 +437,11 @@ class Card {
     let weaponry = "WEAPONS: Modern firearms, martial arts, or lightning rifles (Real World only). No fantasy/medieval weapons.";
 
     if (override) {
-      if (override.setting) world.setting = override.setting;
-      if (override.subject) subjectDescription = override.subject;
+      if (override.subject) {
+        subjectDescription = characterDesc
+          ? `${override.subject} ${likenessInstruction}`.trim()
+          : override.subject;
+      }
       if (override.composition) composition = "COMPOSITION: " + override.composition;
       if (override.artStyle) artStyle = override.artStyle;
       if (override.lighting) lighting = override.lighting;
@@ -431,11 +452,12 @@ class Card {
 
     const descriptiveText = visualContext
       .replace(/\{[^}]+\}/g, "")
-      .replace(/Digital|Jack-in|Eject|Override|Scry|Ward/g, "")
-      .replace(/\(Color Indicator: .*?\)/g, "")
+      .replace(/\b(digital|jack-in|eject|champion|delve|scry|ward)\b/gi, "")
+      .replace(/\(Color Indicator: .*?\)/gi, "")
       .replace(/\\/g, "")
-      .replace(/---.*?---/g, "")  // Remove section headers like "--- MYTHICS ---"
-      .replace(/\s+/g, " ")       // Collapse multiple spaces
+      .replace(/---.*?---/g, "")
+      .replace(/===.*?===/g, "")
+      .replace(/\s+/g, " ")
       .trim()
       .substring(0, 600);
 
@@ -513,65 +535,8 @@ class Card {
 // ==========================================
 
 function parseDesignBible(filePath) {
-  const content = fs.readFileSync(filePath, 'utf-8');
-  const lines = content.split(/\r?\n/);
-  const cards = [];
-  let currentCard = null;
-
-  const sourceTagRegex = /\\/gi;
-  const backslashRegex = /\\/g;
-  const idTagRegex = /^\[([A-Z]+\d+)\]\s+(.+?)(?:\s+(\{.*\})\s*)?$/;
-
-  lines.forEach(line => {
-    let cleanLine = line
-      .replace(sourceTagRegex, '')
-      .replace(backslashRegex, '')
-      .trim();
-
-    if (!cleanLine) return;
-
-    if (cleanLine === '//') {
-      if (currentCard) {
-        currentCard.hasBackFace = true;
-        cards.push(currentCard);
-
-        const oldId = currentCard.id;
-        currentCard = new Card();
-        currentCard.id = oldId;
-        currentCard.isBackFace = true;
-        return;
-      }
-    }
-
-    const idMatch = cleanLine.match(idTagRegex);
-    if (idMatch) {
-      if (currentCard) cards.push(currentCard);
-
-      currentCard = new Card();
-      currentCard.id = idMatch[1];
-      currentCard.name = idMatch[2].trim();
-      currentCard.cost = idMatch[3] || "";
-      return;
-    }
-
-    if (!currentCard) return;
-
-    if (!currentCard.name && currentCard.isBackFace) {
-      currentCard.name = cleanLine.replace(/\(Color Indicator: .*?\)/, '').trim();
-      if (cleanLine.includes("Color Indicator")) {
-        currentCard.text.push(cleanLine);
-      }
-    } else if (!currentCard.type) {
-      currentCard.type = cleanLine;
-    } else if (cleanLine.startsWith("“") || cleanLine.startsWith('"')) {
-      currentCard.flavor += " " + cleanLine;
-    } else {
-      currentCard.text.push(cleanLine);
-    }
-  });
-
-  if (currentCard) cards.push(currentCard);
-  return cards;
+  const { cards } = parseSharedDesignBible(filePath);
+  return cards.map(c => new Card(c));
 }
 
 // ==========================================
@@ -719,7 +684,12 @@ async function main() {
   console.log(`   Found ${allCards.length} total card faces.`);
   console.log(`   📝 Processing ${cardsToProcess.length} selected faces.`);
 
-  const ai = new GoogleGenAI({ apiKey: API_KEY });
+  if (!isDryRun && !API_KEY) {
+    console.error("❌ Error: GEMINI_API_KEY is not set. Add it to .env or run with --dryrun.");
+    process.exit(1);
+  }
+
+  const ai = isDryRun ? null : new GoogleGenAI({ apiKey: API_KEY });
 
   for (let i = 0; i < cardsToProcess.length; i++) {
     const forceThisCard = isForce || (specificIds !== null);

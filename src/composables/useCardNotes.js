@@ -5,12 +5,30 @@ const STORAGE_KEY = 'itm_card_notes'
 // Shared state across the app
 const notes = ref({})
 
+function isPlainObject(value) {
+    return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+// Shared module-scoped computeds so mounting 293 CardItem components
+// doesn't instantiate 586 redundant reactive computeds.
+const allNotes = computed(() => {
+    return Object.entries(notes.value).map(([cardId, note]) => ({
+        cardId,
+        ...note
+    }))
+})
+
+const noteCount = computed(() => Object.keys(notes.value).length)
+
 // Load from localStorage on init
 function loadFromStorage() {
     try {
         const stored = localStorage.getItem(STORAGE_KEY)
         if (stored) {
-            notes.value = JSON.parse(stored)
+            const parsed = JSON.parse(stored)
+            if (isPlainObject(parsed)) {
+                notes.value = parsed
+            }
         }
     } catch (e) {
         console.warn('Failed to load card notes:', e)
@@ -61,15 +79,6 @@ export function useCardNotes() {
         }
     }
 
-    const allNotes = computed(() => {
-        return Object.entries(notes.value).map(([cardId, note]) => ({
-            cardId,
-            ...note
-        }))
-    })
-
-    const noteCount = computed(() => Object.keys(notes.value).length)
-
     function exportNotes() {
         const data = JSON.stringify(notes.value, null, 2)
         const blob = new Blob([data], { type: 'application/json' })
@@ -84,6 +93,9 @@ export function useCardNotes() {
     function importNotes(jsonString) {
         try {
             const imported = JSON.parse(jsonString)
+            if (!isPlainObject(imported)) {
+                return false
+            }
             notes.value = { ...notes.value, ...imported }
             saveToStorage()
             return true

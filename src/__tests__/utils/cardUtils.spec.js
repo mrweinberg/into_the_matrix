@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { calculateCMC, determineColorClass, getCardColors, sortCards } from '@/utils/cardUtils'
+import { calculateCMC, determineColorClass, getCardColorIdentity, getCardColors, sortCards } from '@/utils/cardUtils'
 
 describe('calculateCMC', () => {
     it('calculates CMC for simple costs', () => {
@@ -50,6 +50,20 @@ describe('determineColorClass', () => {
         expect(determineColorClass({ cost: '', type: 'Land' })).toBe('Land')
         expect(determineColorClass({ cost: '', type: 'Basic Land — Forest' })).toBe('Land')
     })
+
+    it('uses colorIndicator for DFC back faces with empty cost', () => {
+        expect(determineColorClass({ cost: '', type: 'Creature — Program', colorIndicator: 'u' })).toBe('U')
+        expect(determineColorClass({ cost: '', type: 'Creature — Program', colorIndicator: 'wr' })).toBe('Gold')
+    })
+})
+
+describe('getCardColorIdentity', () => {
+    it('handles DFC back faces and hybrid/twobrid/phyrexian costs', () => {
+        expect(getCardColorIdentity({ cost: '', type: 'Creature', colorIndicator: 'u' })).toBe(1)
+        expect(getCardColorIdentity({ cost: '{2/W}', type: 'Artifact' })).toBe(0)
+        expect(getCardColorIdentity({ cost: '{R/W}', type: 'Creature' })).toBe(5)
+        expect(getCardColorIdentity({ cost: '', type: 'Land' })).toBe(7)
+    })
 })
 
 describe('getCardColors', () => {
@@ -99,5 +113,19 @@ describe('sortCards', () => {
         const desc = sortCards(cards, 'name', 'desc')
         expect(asc[0].name).toBe('Alpha Card')
         expect(desc[0].name).toBe('Gamma Card')
+    })
+
+    it('sorts Mythics above Rares and Commons in both rarity and color sort', () => {
+        const whiteCards = [
+            { id: 'C001', name: 'Common White', cost: '{1}{W}', type: 'Creature', rarity: 'Common' },
+            { id: 'M01', name: 'Mythic White', cost: '{4}{W}', type: 'Creature', rarity: 'Mythic' },
+            { id: 'R001', name: 'Rare White', cost: '{2}{W}', type: 'Creature', rarity: 'Rare' },
+            { id: 'U001', name: 'Uncommon White', cost: '{3}{W}', type: 'Creature', rarity: 'Uncommon' },
+        ]
+        const byColor = sortCards(whiteCards, 'color', 'asc')
+        expect(byColor.map(c => c.rarity)).toEqual(['Mythic', 'Rare', 'Uncommon', 'Common'])
+
+        const byRarity = sortCards(whiteCards, 'rarity', 'asc')
+        expect(byRarity.map(c => c.rarity)).toEqual(['Mythic', 'Rare', 'Uncommon', 'Common'])
     })
 })

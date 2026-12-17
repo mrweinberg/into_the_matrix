@@ -30,6 +30,7 @@ export function useDeckBuilder(initialPool = [], initialDeck = null, initialBasi
     }
 
     const removeFromDeck = (cardIndex) => {
+        if (cardIndex < 0 || cardIndex >= mainDeck.value.length) return
         const card = mainDeck.value[cardIndex]
         pool.value.push(card)
         mainDeck.value.splice(cardIndex, 1)
@@ -75,7 +76,7 @@ export function useDeckBuilder(initialPool = [], initialDeck = null, initialBasi
         const groupItems = (items) => {
             const grouped = new Map()
             items.forEach(item => {
-                const key = item.isBasic ? item.type : item.name
+                const key = item.isBasic ? item.basicType : item.name
                 if (!grouped.has(key)) {
                     grouped.set(key, { ...item, count: 0, deckIndexes: [] })
                 }
@@ -106,10 +107,10 @@ export function useDeckBuilder(initialPool = [], initialDeck = null, initialBasi
             }
         })
 
-        // Add basic lands to Lands group
-        Object.entries(basicLands.value).forEach(([type, count]) => {
+        // Add basic lands to Lands group (preserve full `type: 'Basic Land — ...'`)
+        Object.entries(basicLands.value).forEach(([basicType, count]) => {
             for (let i = 0; i < count; i++) {
-                rawGroups['Lands'].push({ ...basicLandCards[type], isBasic: true, type })
+                rawGroups['Lands'].push({ ...basicLandCards[basicType], isBasic: true, basicType })
             }
         })
 

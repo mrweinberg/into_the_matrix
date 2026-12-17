@@ -1,8 +1,6 @@
 export function determineColorClass(card) {
-  const cost = card.cost || ''
-  const colors = extractColorsFromCost(cost)
-
-  if (card.type.toLowerCase().includes("land")) return "Land"
+  if ((card.type || '').toLowerCase().includes("land")) return "Land"
+  const colors = getCardColors(card)
   if (colors.length > 1) return "Gold"
   if (colors.length === 0) return "Artifact"
 
@@ -46,72 +44,37 @@ export function calculateCMC(cost) {
 }
 
 export function getCardColorIdentity(card) {
-  if (card.type.toLowerCase().includes('land')) return 7
-  let w = card.cost.includes('{W}') || (card.colorIndicator?.includes('w'))
-  let u = card.cost.includes('{U}') || (card.colorIndicator?.includes('u'))
-  let b = card.cost.includes('{B}') || (card.colorIndicator?.includes('b'))
-  let r = card.cost.includes('{R}') || (card.colorIndicator?.includes('r'))
-  let g = card.cost.includes('{G}') || (card.colorIndicator?.includes('g'))
+  if ((card.type || '').toLowerCase().includes('land')) return 7
+  const colors = getCardColors(card)
 
-  // Check for hybrid mana
-  if (card.cost.match(/{[WUBRG]\/[WUBRG]}/)) {
-    if (card.cost.includes('W')) w = true
-    if (card.cost.includes('U')) u = true
-    if (card.cost.includes('B')) b = true
-    if (card.cost.includes('R')) r = true
-    if (card.cost.includes('G')) g = true
-  }
-
-  const count = (w ? 1 : 0) + (u ? 1 : 0) + (b ? 1 : 0) + (r ? 1 : 0) + (g ? 1 : 0)
-  if (count > 1) return 5  // Gold
-  if (count === 0) return 6 // Colorless
-  if (w) return 0
-  if (u) return 1
-  if (b) return 2
-  if (r) return 3
-  if (g) return 4
-  return 6
+  if (colors.length > 1) return 5  // Gold
+  if (colors.length === 0) return 6 // Colorless
+  const order = { W: 0, U: 1, B: 2, R: 3, G: 4 }
+  return order[colors[0]] ?? 6
 }
 
 export function getCardColors(card) {
-  const colors = new Set()
+  const colors = new Set(extractColorsFromCost(card?.cost))
 
-  if (card.cost) {
-    // Check standard symbols
-    if (card.cost.includes('{W}')) colors.add('W')
-    if (card.cost.includes('{U}')) colors.add('U')
-    if (card.cost.includes('{B}')) colors.add('B')
-    if (card.cost.includes('{R}')) colors.add('R')
-    if (card.cost.includes('{G}')) colors.add('G')
-
-    // Check hybrid symbols, e.g. {W/U}, {2/R}, {G/P}
-    // We iterate over all bracketed groups and check their contents
-    const symbols = card.cost.match(/{[^{}]+}/g) || []
-    symbols.forEach(sym => {
-      // Remove braces
-      const inner = sym.replace(/[{}]/g, '')
-      // Check for slash indicating hybrid or phyrexian
-      if (inner.includes('/')) {
-        if (inner.includes('W')) colors.add('W')
-        if (inner.includes('U')) colors.add('U')
-        if (inner.includes('B')) colors.add('B')
-        if (inner.includes('R')) colors.add('R')
-        if (inner.includes('G')) colors.add('G')
-      }
-    })
-  }
-
-  if (card.colorIndicator) {
-    if (card.colorIndicator.includes('w')) colors.add('W')
-    if (card.colorIndicator.includes('u')) colors.add('U')
-    if (card.colorIndicator.includes('b')) colors.add('B')
-    if (card.colorIndicator.includes('r')) colors.add('R')
-    if (card.colorIndicator.includes('g')) colors.add('G')
+  if (card?.colorIndicator) {
+    const indicator = card.colorIndicator.toLowerCase()
+    if (indicator.includes('w')) colors.add('W')
+    if (indicator.includes('u')) colors.add('U')
+    if (indicator.includes('b')) colors.add('B')
+    if (indicator.includes('r')) colors.add('R')
+    if (indicator.includes('g')) colors.add('G')
   }
   return Array.from(colors)
 }
 
 const raritySort = { Mythic: 0, Rare: 1, Uncommon: 2, Common: 3, Land: 4 }
+
+function getRarityRank(rarity) {
+  if (!rarity) return 3
+  if (raritySort[rarity] !== undefined) return raritySort[rarity]
+  const normalized = rarity.charAt(0).toUpperCase() + rarity.slice(1).toLowerCase()
+  return raritySort[normalized] ?? 3
+}
 
 export function sortCards(cards, criteria = 'color', direction = 'asc') {
   const multiplier = direction === 'desc' ? -1 : 1
@@ -127,8 +90,8 @@ export function sortCards(cards, criteria = 'color', direction = 'asc') {
         result = a.id.localeCompare(b.id)
         break
       case 'rarity': {
-        const rA = raritySort[a.rarity] !== undefined ? raritySort[a.rarity] : (raritySort[a.rarity?.replace(/^\w/, c => c.toUpperCase())] || 3)
-        const rB = raritySort[b.rarity] !== undefined ? raritySort[b.rarity] : (raritySort[b.rarity?.replace(/^\w/, c => c.toUpperCase())] || 3)
+        const rA = getRarityRank(a.rarity)
+        const rB = getRarityRank(b.rarity)
         if (rA !== rB) result = rA - rB
         break
       }
@@ -150,8 +113,8 @@ export function sortCards(cards, criteria = 'color', direction = 'asc') {
           // OR they should flip with the primary sort?
           // Usually primary sort flips, secondary sort stays same or flips too.
           // Let's apply multiplier to the WHOLE result for now.
-          const rA = raritySort[a.rarity] || 3
-          const rB = raritySort[b.rarity] || 3
+          const rA = getRarityRank(a.rarity)
+          const rB = getRarityRank(b.rarity)
           if (rA !== rB) {
             result = rA - rB
           } else {

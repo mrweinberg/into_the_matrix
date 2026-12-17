@@ -1,4 +1,4 @@
-import { determineColorClass, extractColorsFromCost } from '@/utils/cardUtils'
+import { getCardColors as extractCardColors } from '@/utils/cardUtils'
 
 export class DraftBot {
     constructor(id) {
@@ -82,21 +82,15 @@ export class DraftBot {
             }
         })
 
-        // Recalculate Archetype (Top 2 colors)
+        // Recalculate Archetype (Top 2 colors actually picked)
         this.archetype = Object.entries(this.colors)
+            .filter(([, count]) => count > 0)
             .sort(([, a], [, b]) => b - a)
             .slice(0, 2)
             .map(([color]) => color)
     }
 
     getCardColors(card) {
-        const colorClass = determineColorClass(card)
-        if (colorClass === 'Gold') {
-            return extractColorsFromCost(card.cost)
-        }
-        if (this.colors[colorClass] !== undefined) {
-            return [colorClass]
-        }
-        return []
+        return extractCardColors(card).filter(c => this.colors[c] !== undefined)
     }
 }

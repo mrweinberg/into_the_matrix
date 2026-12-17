@@ -1,7 +1,7 @@
 <template>
   <BaseModal :show="show" title="BOOSTER PACK UNLOCKED" @close="$emit('close')">
     <div class="pack-grid">
-      <template v-for="card in pack" :key="card.id + (card.isBackFace ? '-back' : '')">
+      <template v-for="(card, idx) in pack" :key="card.pickId || `${card.id}-${idx}`">
         <CardDFC
           v-if="card.hasBackFace"
           :card="card"

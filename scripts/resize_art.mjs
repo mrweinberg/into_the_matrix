@@ -8,7 +8,7 @@ import "dotenv/config";
 // ==========================================
 
 const API_KEY = process.env.GEMINI_API_KEY;
-const MODEL_ID = "gemini-3-pro-image-preview";
+const MODEL_ID = process.env.GEMINI_RESIZE_MODEL || "gemini-3-pro-image-preview";
 
 // ==========================================
 // MAIN
@@ -32,8 +32,16 @@ async function main() {
         process.exit(1);
     }
 
-    // Read the original image
+    if (!API_KEY) {
+        console.error("❌ Error: GEMINI_API_KEY is not set.");
+        process.exit(1);
+    }
+
+    // Read the original image and detect actual mime type from magic bytes
     const imageBuffer = fs.readFileSync(inputPath);
+    const isJpeg = imageBuffer[0] === 0xff && imageBuffer[1] === 0xd8 && imageBuffer[2] === 0xff;
+    const isWebp = imageBuffer.slice(0, 4).toString("ascii") === "RIFF" && imageBuffer.slice(8, 12).toString("ascii") === "WEBP";
+    const detectedMimeType = isJpeg ? "image/jpeg" : isWebp ? "image/webp" : "image/png";
     const base64Image = imageBuffer.toString("base64");
 
     console.log(`📂 Input: ${inputPath}`);
@@ -67,7 +75,7 @@ Generate an image based on the reference provided.
                     parts: [
                         {
                             inlineData: {
-                                mimeType: "image/png",
+                                mimeType: detectedMimeType,
                                 data: base64Image
                             }
                         },

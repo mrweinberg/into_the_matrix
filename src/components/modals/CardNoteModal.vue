@@ -77,9 +77,9 @@ const badges = [
 
 const existingNote = computed(() => props.card ? getNote(props.card.id) : null)
 
-// Load existing note when card changes
-watch(() => props.card, (newCard) => {
-  if (newCard) {
+// Reload existing note whenever modal opens or target card changes
+watch([() => props.show, () => props.card], ([isVisible, newCard]) => {
+  if (isVisible && newCard) {
     const note = getNote(newCard.id)
     if (note) {
       noteText.value = note.text

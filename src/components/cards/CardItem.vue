@@ -5,7 +5,7 @@
     :data-digital="digital || undefined"
     :data-pt="card.pt ? 'yes' : 'no'"
     @click="handleClick($event)"
-    @contextmenu.prevent="handleRightClick"
+    @contextmenu="handleRightClick"
   >
     <!-- Note Indicator -->
     <div v-if="noteInfo" class="note-indicator" :title="noteInfo.text">
@@ -17,11 +17,13 @@
       <span class="mana-cost" v-html="formattedCost"></span>
     </div>
     <div class="art-container">
-      <div class="art-missing">Loading...<br>{{ card.fileName }}</div>
+      <div class="art-missing">{{ imageError ? 'Art Missing' : 'Loading...' }}<br>{{ card.fileName }}</div>
       <img
+        v-show="!imageError"
         :src="imagePath"
         :alt="card.name"
         loading="lazy"
+        decoding="async"
         @load="onImageLoad"
         @error="onImageError"
       >
@@ -47,8 +49,8 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
-import { replaceSymbols } from '@/utils/manaSymbols'
+import { computed, ref, watch } from 'vue'
+import { replaceSymbols, formatCardText } from '@/utils/manaSymbols'
 import { determineColorClass, isDigital } from '@/utils/cardUtils'
 import { useCardNotes } from '@/composables/useCardNotes'
 
@@ -67,7 +69,10 @@ const emit = defineEmits(['click', 'edit-note'])
 
 const { getNote } = useCardNotes()
 
-const imageLoaded = ref(false)
+const imageError = ref(false)
+watch(() => props.card.fileName, () => {
+  imageError.value = false
+})
 
 const colorClass = computed(() => determineColorClass(props.card))
 const digital = computed(() => isDigital(props.card))
@@ -88,13 +93,7 @@ function getBadgeIcon(badge) {
 }
 
 function formatText(text) {
-  if (!text) return ''
-  // First replace mana symbols
-  let formated = replaceSymbols(text)
-  // Then replace parenthetical text with italics
-  // We use a non-greedy match for content inside parentheses: \((.*?)\)
-  formated = formated.replace(/\((.*?)\)/g, '<i>($1)</i>')
-  return formated
+  return formatCardText(text)
 }
 
 function handleClick(event) {
@@ -108,17 +107,19 @@ function handleClick(event) {
   }
 }
 
-function handleRightClick() {
+function handleRightClick(event) {
+  if (!props.clickable) return
+  event.preventDefault()
   emit('edit-note', props.card)
 }
 
 function onImageLoad(e) {
-  imageLoaded.value = true
+  imageError.value = false
   e.target.style.zIndex = '2'
 }
 
-function onImageError(e) {
-  e.target.style.display = 'none'
+function onImageError() {
+  imageError.value = true
 }
 </script>
 

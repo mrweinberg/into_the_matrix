@@ -15,11 +15,14 @@ function loadFromStorage() {
     const stored = localStorage.getItem(STORAGE_KEY)
     if (stored) {
       const data = JSON.parse(stored)
+      if (!data || !Array.isArray(data.pool)) return
       savedPool.value = data.pool
-      savedDeck.value = data.deck || null
-      savedBasicLands.value = data.basicLands || null
-      poolType.value = data.type
-      poolMetadata.value = data.metadata
+      savedDeck.value = Array.isArray(data.deck) ? data.deck : null
+      savedBasicLands.value = data.basicLands && typeof data.basicLands === 'object' && !Array.isArray(data.basicLands)
+        ? data.basicLands
+        : null
+      poolType.value = data.type === 'draft' || data.type === 'sealed' ? data.type : null
+      poolMetadata.value = data.metadata || null
     }
   } catch (e) {
     console.warn('Failed to load saved pool:', e)

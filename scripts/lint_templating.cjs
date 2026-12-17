@@ -277,7 +277,17 @@ Array.from(byCard.entries())
         out += `\n`;
     });
 
-fs.writeFileSync(OUTPUT_FILE, out);
-console.log(`Wrote ${findings.length} findings across ${byCard.size} cards to ${OUTPUT_FILE}`);
+const isCheckMode = process.argv.includes('--check');
+if (!isCheckMode) {
+    fs.mkdirSync(path.dirname(OUTPUT_FILE), { recursive: true });
+    fs.writeFileSync(OUTPUT_FILE, out);
+    console.log(`Wrote ${findings.length} findings across ${byCard.size} cards to ${OUTPUT_FILE}`);
+} else {
+    console.log(`Checked templating: ${findings.length} findings across ${byCard.size} cards`);
+}
 console.log(`By severity:`, bySeverity);
 console.log(`By category:`, byCategory);
+
+if (isCheckMode && findings.length > 0) {
+    process.exit(1);
+}

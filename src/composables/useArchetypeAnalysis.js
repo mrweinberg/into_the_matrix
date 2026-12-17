@@ -8,7 +8,7 @@ export const COLOR_PAIRS = [
   { id: 'BR', colors: ['B', 'R'], name: 'Sentinel Aggro', guildName: 'Rakdos' },
   { id: 'RG', colors: ['R', 'G'], name: 'Bio-Electric Power', guildName: 'Gruul' },
   { id: 'GW', colors: ['G', 'W'], name: 'Zion Resistance', guildName: 'Selesnya' },
-  { id: 'WB', colors: ['W', 'B'], name: 'Lifesucking Exiles', guildName: 'Orzhov' },
+  { id: 'WB', colors: ['W', 'B'], name: 'Lifedrain Syndicate', guildName: 'Orzhov' },
   { id: 'UR', colors: ['U', 'R'], name: 'Code Modification', guildName: 'Izzet' },
   { id: 'BG', colors: ['B', 'G'], name: 'Harvester Operations', guildName: 'Golgari' },
   { id: 'RW', colors: ['R', 'W'], name: 'Armed and Ready', guildName: 'Boros' },
@@ -18,14 +18,14 @@ export const COLOR_PAIRS = [
 // Archetype descriptions (parsed from design notes)
 export const ARCHETYPE_DESCRIPTIONS = {
   'WU': 'This archetype focuses on the Jack-in and Eject mechanics to gain value from transitioning between the Real World and the Matrix, allowing a flexible approach to both offense and defense.',
-  'UB': 'A classic control shell that utilizes Digital creatures and the Override mechanic to possess and neutralize opponent threats.',
+  'UB': 'A control shell that utilizes Digital creatures to play a tempo or control game. It relies on evasive creatures with saboteur abilities (triggers on combat damage) to generate card advantage and disrupt the opponent\'s hand.',
   'BR': 'An aggressive artifact-centric deck that focuses on Robot tribal to push through. It rewards you for sacrificing artifacts for value and using Energy to burn out opponents.',
-  'RG': 'This deck focuses on generating large amounts of Energy {E} and spending it on massive "Real World" threats like Beasts and Vehicles. It aims to overwhelm the board with high-power creatures and trampling damage.',
-  'GW': 'A "go-wide" strategy that boosts Non-Digital (Human) creatures. It utilizes Vigilance and Lifelink to stabilize the board and punish the Machines for attacking into Zion\'s defenses.',
-  'WB': 'This archetype revolves around an attrition based strategy utilizing the Merovingian\'s exiles enabling you to gain life and utilize that lifegain.',
+  'RG': 'This deck focuses on generating large amounts of Energy {E} and mana to power big plays. It aims to overwhelm the board with high-power creatures and trampling damage.',
+  'GW': 'A "go-wide" strategy that boosts Non-Digital (Human) creatures. It utilizes Vigilance and "affinity for humans" to stabilize the board and punish the Machines with overwhelming numbers.',
+  'WB': 'This archetype revolves around an attrition-based strategy centered on the Merovingian\'s network of Programs. It uses lifegain and death triggers to generate value, draining opponents while building card advantage through Treasure and sacrifice synergies.',
   'UR': 'A spells-matter and high-tech deck that uses Energy to power your spells or pay off casting them. It features Humans and Programs that grow or trigger abilities whenever you cast noncreature spells.',
-  'BG': 'This archetype focuses on the graveyard and the recycling of resources. It uses Robot and Ooze creatures to gain value from death triggers and spends Energy to return threats to the battlefield.',
-  'RW': 'The premier Vehicle and Equipment deck. It leverages Gun tokens and specialized Pilots to create a highly efficient, fast-moving combat force that rewards aggressive play.',
+  'BG': 'This archetype focuses on the graveyard and the recycling of resources. It uses the graveyard as a resource, both gaining value as cards fly in and out.',
+  'RW': 'The premier "Guns" deck. It leverages Gun tokens and aggressive creatures to create a highly efficient, fast-moving combat force that rewards aggressive play.',
   'GU': 'A midrange deck that uses Energy and flash threats to manipulate the battlefield and protect its creatures. It\'s a reactive value town.'
 }
 
@@ -34,7 +34,8 @@ const TRACKED_KEYWORDS = [
   { name: 'Digital', pattern: /\bDigital\b/i },
   { name: 'Jack-in', pattern: /\bJack-in\b/i },
   { name: 'Eject', pattern: /\bEject\b/i },
-  { name: 'Override', pattern: /\bOverride\b/i },
+  { name: 'Champion', pattern: /\bChampion\b/i },
+  { name: 'Delve', pattern: /\bDelve\b/i },
   { name: 'Energy', pattern: /\{E\}/i },
   { name: 'Flying', pattern: /\bFlying\b/i },
   { name: 'Vigilance', pattern: /\bVigilance\b/i },
@@ -187,9 +188,9 @@ export function useArchetypeAnalysis(allCards) {
       onColorCards: onColorCards,
       cardCount: cards.length,
       onColorCount: onColorCards.length,
-      keywords: getKeywordCounts(cards),
-      manaCurve: getManaCurve(cards),
-      creatureTypes: getCreatureTypes(cards)
+      keywords: getKeywordCounts(onColorCards),
+      manaCurve: getManaCurve(onColorCards),
+      creatureTypes: getCreatureTypes(onColorCards)
     }
   }
 

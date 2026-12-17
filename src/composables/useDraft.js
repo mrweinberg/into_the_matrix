@@ -150,11 +150,6 @@ export function useDraft(allCards) {
   function endDraft() {
     state.active = false
     state.isReviewingPool = true
-    // Log bot archetypes for debugging/curiosity
-    console.log("Draft Ended. Bot Results:")
-    state.bots.forEach((bot, idx) => {
-      console.log(`Bot ${idx + 1}: ${bot.archetype.join('/')} (${bot.pool.length} cards)`)
-    })
   }
 
   function closeDraft() {

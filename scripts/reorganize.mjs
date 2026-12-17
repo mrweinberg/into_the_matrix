@@ -35,8 +35,8 @@ const CARD_HEADER_REGEX = /^\[([CURM])\d+\]\s+(.*?)(?:\s+(\{.*\})\s*)?$/;
 const IGNORE_HEADER_REGEX = /^(=+|-+)\s/;
 
 function main() {
-    const inputPath = path.join(__dirname, INPUT_FILENAME);
-    const outputPath = path.join(__dirname, OUTPUT_FILENAME);
+    const inputPath = path.join(__dirname, '..', INPUT_FILENAME);
+    const outputPath = path.join(__dirname, '..', OUTPUT_FILENAME);
 
     if (!fs.existsSync(inputPath)) {
         console.error(`❌ Error: '${INPUT_FILENAME}' not found.`);
@@ -144,22 +144,7 @@ function categorizeCards(cards) {
 
 // --- FIXES ---
 function applyFixes(cards) {
-    return cards.map(card => {
-        // Fix: Magma-Code Brawler
-        if (card.lines[0].includes('[C103]')) {
-            console.log(`   🛠  Patching [C103] Magma-Code Brawler`);
-            return {
-                ...card,
-                lines: [
-                    "[C103] Magma-Code Brawler {2}{R}",
-                    "Creature — Program Warrior (3/1)",
-                    "Digital, haste",
-                    ""
-                ]
-            };
-        }
-        return card;
-    });
+    return cards;
 }
 
 // --- WRITING ---

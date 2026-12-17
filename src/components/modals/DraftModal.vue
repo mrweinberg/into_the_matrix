@@ -5,10 +5,13 @@
         v-if="show"
         class="modal-overlay"
         :class="{ 'draft-mode': !isReviewingPool, 'full-width-mode': isReviewingPool }"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Draft"
         @click.self="handleClose"
       >
         <div class="modal-content" :class="{ 'full-width-content': isReviewingPool }">
-          <button class="close-modal" @click="handleClose">&times;</button>
+          <button class="close-modal" aria-label="Close modal" @click="handleClose">&times;</button>
 
           <!-- Draft in progress -->
           <template v-if="active">
@@ -39,7 +42,10 @@
             </h2>
             <div class="deck-builder-container">
               <DeckBuilder
+                :key="deckBuilderKey"
                 :initial-pool="sortedPool"
+                :initial-deck="initialDeck"
+                :initial-basic-lands="initialBasicLands"
                 ref="deckBuilderRef"
                 @open-print-proxies="onOpenPrintProxies"
                 @open-playtest="onOpenPlaytest"
@@ -79,7 +85,7 @@
 </template>
 
 <script setup>
-import { ref, reactive } from 'vue'
+import { ref, reactive, computed, watch, onUnmounted } from 'vue'
 import { useCardStore } from '@/stores/cardStore'
 import CardItem from '@/components/cards/CardItem.vue'
 import CardDFC from '@/components/cards/CardDFC.vue'
@@ -97,7 +103,15 @@ const props = defineProps({
   pick: Number,
   currentPack: Array,
   pool: Array,
-  sortedPool: Array
+  sortedPool: Array,
+  initialDeck: {
+    type: Array,
+    default: null
+  },
+  initialBasicLands: {
+    type: Object,
+    default: null
+  }
 })
 
 const emit = defineEmits(['close', 'pick', 'download', 'view-card'])
@@ -105,6 +119,33 @@ const emit = defineEmits(['close', 'pick', 'download', 'view-card'])
 const cardStore = useCardStore()
 const hoverCard = ref(null)
 const deckBuilderRef = ref(null)
+
+const deckBuilderKey = computed(() => {
+  const poolIds = (props.sortedPool || []).map(c => c.pickId || c.id).join(',')
+  const deckIds = (props.initialDeck || []).map(c => c.pickId || c.id).join(',')
+  return `${poolIds}-${deckIds}`
+})
+
+const handleKeydown = (e) => {
+  if (e.key === 'Escape' && !showPlaytest.value && !showPrintProxies.value) {
+    handleClose()
+  }
+}
+
+watch(() => props.show, (isVisible) => {
+  document.removeEventListener('keydown', handleKeydown)
+  if (isVisible) {
+    document.addEventListener('keydown', handleKeydown)
+    document.body.style.overflow = 'hidden'
+  } else {
+    document.body.style.overflow = ''
+  }
+}, { immediate: true })
+
+onUnmounted(() => {
+  document.removeEventListener('keydown', handleKeydown)
+  document.body.style.overflow = ''
+})
 
 // Playtest modal state
 const showPlaytest = ref(false)
@@ -130,6 +171,7 @@ function handleClose() {
   // Include deck state if we're in the deck builder phase
   if (deckBuilderRef.value) {
     emit('close', {
+      pool: deckBuilderRef.value.pool || [],
       mainDeck: deckBuilderRef.value.mainDeck || [],
       basicLands: deckBuilderRef.value.basicLands || {},
       basicLandCards: deckBuilderRef.value.basicLandCards || {}

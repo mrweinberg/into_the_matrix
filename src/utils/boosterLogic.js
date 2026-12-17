@@ -10,7 +10,6 @@ function getRandom(arr, count) {
 let _pickUid = 0
 
 export function generateBoosterPackData(allCards) {
-  const lands = allCards.filter(c => c.rarity === "Land" && !c.isBackFace)
   const commons = allCards.filter(c => c.rarity === "Common" && !c.isBackFace)
   const uncommons = allCards.filter(c => c.rarity === "Uncommon" && !c.isBackFace)
   const rares = allCards.filter(c => c.rarity === "Rare" && !c.isBackFace)

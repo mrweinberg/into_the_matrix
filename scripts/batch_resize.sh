@@ -12,7 +12,7 @@ for f in public/cards/*.png; do
     ratio=$(echo "scale=4; $w/$h" | bc 2>/dev/null)
     if [ "$ratio" = "1.2413" ]; then
       echo "[$count] Resizing: $(basename $f)"
-      node resize_art.mjs "$f"
+      node scripts/resize_art.mjs "$f"
       count=$((count + 1))
       # Small delay to avoid rate limiting
       sleep 0.2

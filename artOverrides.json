@@ -36,7 +36,7 @@
     },
     {
         "id": "U052",
-        "character": "Agent Brown. CRITICAL: DO NOT DEPICT HUGO WEAVING. Depicted as a white male with sandy blondeshort hair, small close-set eyes, flushed cheeks. Looks like a middle manager, not a warrior. Black suit straining slightly. Completely different person from Agent Smith.",
+        "character": "Agent Brown. CRITICAL: DO NOT DEPICT HUGO WEAVING. Depicted as a white male with sandy blonde short hair, small close-set eyes, flushed cheeks. Looks like a middle manager, not a warrior. Black suit straining slightly. Completely different person from Agent Smith.",
         "composition": "STOIC MENACE. Standing rigid, hands clasped behind back, emotionless surveillance pose."
     },
     {
@@ -67,8 +67,8 @@
         "setting": "Busy Matrix city street. Crowd of people in background, she stands out in vivid red against grey surroundings."
     },
     {
-        "id": "R068",
-        "character": "Carrie-Anne Moss as Trinity. White female, short slicked-back black hair, angular features, athletic build. Tight black leather/PVC outfit, often on a motorcycle."
+        "id": "M07",
+        "character": "Carrie-Anne Moss as Trinity. White female, short slicked-back black hair, angular features, athletic build. Tight black leather/PVC outfit, often on a motorcycle or behind the wheel."
     },
     {
         "id": "R088",
@@ -110,10 +110,11 @@
     },
     {
         "id": "U117",
-        "subject": "Captain Mifune, a middle-aged black man in a white robe with a red vest. Portrayed by Nathaniel Lees. He has a focused look on his face as he commands his construct.",
-        "setting": "The dock of Zion, under seige by sentinels. The sky is dark and filled with smoke, with the city in the background.",
-        "composition": "Captain Mifune in the foreground, in his construct, leading a group of rebels against the sentinels.",
-        "lighting": "Harsh, dramatic lighting with strong contrasts, highlighting the chaos of the battle.",
+        "subject": "Captain Mifune, a fierce Māori/Pacific Islander commander (Nathaniel Lees) piloting his open-cockpit armored APU mech suit with heavy machine guns, leading Zion's defense.",
+        "setting": "The dock of Zion, under siege by sentinels. The cavernous hangar is dark and filled with smoke, sparks, and tracer fire.",
+        "composition": "Captain Mifune in the foreground inside his APU walker, leading a line of defenders against incoming sentinels.",
+        "lighting": "Harsh, dramatic industrial lighting with strong contrasts, muzzle flashes, and smoke.",
+        "sunglasses": false,
         "character": "Nathaniel Lees as Captain Mifune. Māori/Pacific Islander male, fierce warrior, commanding presence. APU pilot commander."
     },
     {
@@ -164,13 +165,13 @@
         "setting": "The Oracle's Apartment kitchen. Warm, homey, cookies baking, simple modest furnishings, afternoon light."
     },
     {
-        "id": "M09",
+        "id": "M18",
         "character": "Helmut Bakaitis as The Architect. Elderly white male, white hair and beard, stern cold expression. White suit, sits in monitor room.",
         "composition": "COLD CREATOR. Seated in white chair, surrounded by monitors showing infinite possibilities, detached clinical expression.",
         "setting": "The Architect's Monitor Room. Curved wall of hundreds of screens, stark white architecture, clinical and cold."
     },
     {
-        "id": "M10",
+        "id": "M19",
         "character": "Hugo Weaving as Agent Smith. White male, short brown hair with receding hairline, angular face, cold menacing expression. Black suit, black tie, rectangular sunglasses.",
         "composition": "VIRAL THREAT. Multiple Smith copies visible, all with identical cold stares, advancing in synchronized menace."
     },
@@ -207,48 +208,28 @@
         "subject": "Malcolm Kennard as Abel standing guard at the Chateau. Crisp suit, arrogant posture, hint of supernatural strength."
     },
     {
-        "id": "C087",
+        "id": "C106",
         "setting": "A workshop in the real world, near Zion",
         "subject": "A large pot of molten metal, with a sentinel being melted into it."
     },
     {
-        "id": "C019",
+        "id": "U005",
         "setting": "Inside the matrix, a busy urban street at night",
         "subject": "Two plugged-in rebels are behind cover, with agents on the other side. Each has a gun appear in-hand"
-    },
-    {
-        "id": "C089",
-        "setting": "Inside a makeshift tent-shop in Zion",
-        "subject": "A wily old rebel merchant showing off various weapons and gear to a group of new recruits."
     },
     {
         "id": "M01",
         "subject": "The Oracle (an old Black lady with white hair and a warm smile) and The Architect (a middle-aged white man with white hair in a suit) sitting on a bench, engaged in a deep conversation.",
         "setting": "Inside the matrix, but without any digital artifacts. A serene park with lush greenery and a calm pond reflecting the sky.",
-        "artStyle": "Resemble the works of Therese Neilsen",
+        "artStyle": "Resemble the works of Terese Nielsen",
         "composition": "The Oracle and The Architect in the foreground, the city in the background",
         "lighting": "Soft, natural lighting with a warm glow, evoking a sense of peace and contemplation."
-    },
-    {
-        "id": "R092",
-        "subject": "The Logos (Captain Niobe's ship) has a distinct design that sets it apart from the more famous Nebuchadnezzar. While the Nebuchadnezzar is long, skeletal, and vaguely resembles a deep-sea predator, the Logos is compact, stout, and heavily armored. Here is a visual breakdown: Silhouette: It is much shorter and wider than standard hovercraft. It has a squat, beetle-like or horseshoe crab shape. It lacks the long, protruding tail section found on other ships, giving it a dense, bulldog-like appearance. Hull Plating: The exterior is a dark, gunmetal grey with a heavy industrial finish. It looks significantly more solid and encased than other ships, with fewer exposed skeletal gaps. The plating is curved and aerodynamic, suggesting its role as the fleet's fastest and most maneuverable vessel. Propulsion (The Hover Pads): This is its most defining feature. Instead of the Nebuchadnezzar's many smaller pads, the Logos relies on fewer, larger, and very prominent electromagnetic hover discs mounted on thick, articulated struts. When active, these generate the signature crackling blue lightning. Cockpit: The cockpit is integrated smoothly into the front of the main fuselage rather than jutting out on a long neck. It has a sloping, armored front profile. Texture: Like all ships in the Real World, it is covered in a complex layer of conduits, pipes, and cables, but the Logos wears them more tightly against its hull, reinforcing the compact tank aesthetic.In summary: If the Nebuchadnezzar is a jagged spear, the Logos is a polished, heavy stone. It looks built for tight squeezes and high-speed maneuvers in the Mechanical Lines."
     },
     {
         "id": "U008",
         "subject": "A human of Zion, partying down and dancing joyfully with a mass of other humans.",
         "setting": "The Zion party room, as seen early in The Matrix: Reloaded. Some call it the orgy chamber.",
         "composition": "The subject is more brightly colored and placed in the center of the image, but there are tons of others people also celebrating life."
-    },
-    {
-        "id": "C059",
-        "sunglasses": false
-    },
-    {
-        "id": "R051",
-        "subject": "A nude, hairless man (Neo) sitting up for the first time in the pod fields. The pod itself hides all dirty bits.",
-        "setting": "The pod fields, where the machines are incubating humans to use as energy sources. You can see thousands in the background. The pods glow slightly green, the crackle of red around the electricity shows it humming.",
-        "composition": "Neo just sitting up in the foreground, miles of pods reaching to the horizon.",
-        "artStyle": "Stark, expressionist, painting."
     },
     {
         "id": "U001",
@@ -268,7 +249,7 @@
         "composition": "On the left are the two humans, and the rest of the sewer pipe is full of sentinels."
     },
     {
-        "id": "M14",
+        "id": "M20",
         "subject": "The Nebuchadnezzar hovercraft. ICONIC SHIP: Resembling a rugged, metallic beetle, the ship has a bulky, submarine-like hull designed for sewer navigation. Its dark grey surface is encased in industrial plating, exposed pipes, and vents. Instead of wings, it utilizes heavy electromagnetic pads that emit crackling blue lightning for propulsion. The aesthetic is purely functional and scavenged, devoid of sleek lines.",
         "setting": "Real World sewer tunnels. Dark mechanical passages, water below, pipes and cables lining walls.",
         "composition": "The ship in profile or three-quarter view, hovering through massive mechanical tunnels. Blue glow from hover pads illuminating surroundings."
@@ -292,28 +273,10 @@
         "composition": "Imposing view showing scale and weaponry. Sentinel wreckage nearby if space allows."
     },
     {
-        "id": "U139",
-        "subject": "The Mjolnir hovercraft (also called The Hammer of Zion). A heavily armed Zion warship. Large frame with reinforced hull. Multiple weapons systems. Industrial military design. Named for Thor's hammer - looks powerful and unstoppable.",
-        "setting": "Zion Dock or Real World tunnels. Combat-ready atmosphere.",
-        "composition": "Heroic angle emphasizing power and scale. APUs or other military equipment nearby."
-    },
-    {
         "id": "U141",
         "subject": "A Sentinel Trap-Ship. A hovercraft modified or disguised to appear damaged or derelict, used as bait for Sentinels. Deliberate exposed wiring and fake damage. Hidden weapons or EMP charge visible to viewer.",
         "setting": "Real World tunnels. Lying in wait, partially concealed.",
         "composition": "Tense atmosphere. Ship looks abandoned but dangerous. Subtle signs of the trap."
-    },
-    {
-        "id": "C153",
-        "subject": "A standard Zion hovercraft. Generic military transport vessel. Similar skeletal design to Nebuchadnezzar but less distinctive. Functional, battle-worn, mass-produced appearance. Electromagnetic hover pads, exposed framework, cables and pipes.",
-        "setting": "Real World tunnels or Zion dock.",
-        "composition": "Workmanlike framing, emphasizing utility over glamour."
-    },
-    {
-        "id": "C154",
-        "subject": "A scavenged/rebuilt hovercraft chassis. Clearly salvaged from wreckage, patched together from multiple ships. Mismatched plating, improvised repairs, welded sections. Functional but rough. Desperate engineering.",
-        "setting": "Real World junkyard or repair bay. Surrounded by scrap metal.",
-        "composition": "Show the patchwork nature, different colored metal sections welded together."
     },
     {
         "id": "C158",
