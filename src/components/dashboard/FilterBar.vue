@@ -74,19 +74,52 @@
         CLEAR
       </button>
     </div>
+    <div class="filter-row filter-row-secondary">
+      <div class="filter-item mechanics-item">
+        <span class="filter-label">MECHANICS</span>
+        <div class="mech-pills" role="group" aria-label="Filter by set mechanic">
+          <button
+            v-for="mech in mechanicOptions"
+            :key="mech.id"
+            type="button"
+            :aria-pressed="activeMechanics.includes(mech.id)"
+            :class="['mech-pill', { active: activeMechanics.includes(mech.id) }]"
+            @click="$emit('toggle-mechanic', mech.id)"
+          >
+            {{ mech.label }}
+          </button>
+          <button
+            v-if="noteCount > 0 || onlyWithNotes"
+            type="button"
+            :aria-pressed="onlyWithNotes"
+            :class="['mech-pill', 'notes-pill', { active: onlyWithNotes }]"
+            @click="$emit('toggle-only-notes')"
+          >
+            📝 Notes ({{ noteCount }})
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
 <script setup>
 import { computed } from 'vue'
+import { MECHANIC_FILTERS } from '@/composables/useFilters'
+import { useCardNotes } from '@/composables/useCardNotes'
 
 const searchTextModel = defineModel('searchText', { type: String })
 const activeRarities = defineModel('activeRarities', { type: Array })
 const typeTextModel = defineModel('typeText', { type: String })
 const activeColors = defineModel('activeColors', { type: Array })
 const activeMVs = defineModel('activeMVs', { type: Array })
+const activeMechanics = defineModel('activeMechanics', { type: Array, default: () => [] })
+const onlyWithNotes = defineModel('onlyWithNotes', { type: Boolean, default: false })
 
-defineEmits(['toggle-color', 'toggle-rarity', 'toggle-mv', 'reset-filters'])
+defineEmits(['toggle-color', 'toggle-rarity', 'toggle-mv', 'toggle-mechanic', 'toggle-only-notes', 'reset-filters'])
+
+const { noteCount } = useCardNotes()
+const mechanicOptions = MECHANIC_FILTERS
 
 const rarityOptions = ['Common', 'Uncommon', 'Rare', 'Mythic']
 
@@ -106,7 +139,9 @@ const hasActiveFilters = computed(() =>
   activeRarities.value.length > 0 ||
   typeTextModel.value !== '' ||
   activeColors.value.length > 0 ||
-  activeMVs.value.length > 0
+  activeMVs.value.length > 0 ||
+  activeMechanics.value.length > 0 ||
+  onlyWithNotes.value
 )
 </script>
 
@@ -285,6 +320,48 @@ const hasActiveFilters = computed(() =>
   border-color: var(--matrix-green);
   color: var(--matrix-green);
   background: rgba(0, 255, 65, 0.1);
+}
+
+/* Mechanics Pills */
+.mechanics-item {
+  width: 100%;
+}
+
+.mech-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.mech-pill {
+  padding: 5px 10px;
+  border-radius: 4px;
+  border: 1px solid #444;
+  background: rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: bold;
+  color: #999;
+  letter-spacing: 0.5px;
+  transition: all 0.2s;
+}
+
+.mech-pill:hover {
+  border-color: #888;
+  color: #ccc;
+}
+
+.mech-pill.active {
+  border-color: var(--matrix-green);
+  color: var(--matrix-green);
+  background: rgba(0, 255, 65, 0.12);
+}
+
+.notes-pill.active {
+  border-color: #ffc800;
+  color: #ffc800;
+  background: rgba(255, 200, 0, 0.12);
 }
 
 /* Clear Button */

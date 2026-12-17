@@ -15,13 +15,43 @@
             type="text"
             class="search-input"
             placeholder="Search notes..."
+            aria-label="Search notes"
           />
-          <button class="action-btn export-btn" @click="handleExport" :disabled="noteCount === 0">
+          <input
+            ref="fileInputRef"
+            type="file"
+            accept=".json,application/json"
+            class="hidden-file-input"
+            @change="handleFileImport"
+          />
+          <button class="action-btn import-btn" type="button" @click="triggerImport">
+            Import JSON
+          </button>
+          <button class="action-btn export-btn" type="button" @click="handleExport" :disabled="noteCount === 0">
             Export JSON
           </button>
-          <button class="action-btn clear-btn" @click="confirmClearAll" :disabled="noteCount === 0">
+          <button class="action-btn clear-btn" type="button" @click="confirmClearAll" :disabled="noteCount === 0">
             Clear All
           </button>
+        </div>
+      </div>
+
+      <!-- Badge Filter & Import Feedback -->
+      <div class="filter-toolbar">
+        <div class="badge-filters" role="group" aria-label="Filter notes by badge">
+          <button
+            v-for="opt in badgeFilterOptions"
+            :key="opt.value"
+            type="button"
+            class="badge-filter-btn"
+            :class="{ active: badgeFilter === opt.value }"
+            @click="badgeFilter = opt.value"
+          >
+            {{ opt.label }}
+          </button>
+        </div>
+        <div v-if="statusMessage" class="status-banner" :class="statusType">
+          {{ statusMessage }}
         </div>
       </div>
 
@@ -53,7 +83,7 @@
         </div>
       </div>
       <div v-else class="empty-state">
-        <p v-if="searchQuery">No notes match "{{ searchQuery }}"</p>
+        <p v-if="searchQuery || badgeFilter !== 'all'">No notes match the current filter</p>
         <p v-else>No notes yet. Right-click any card to add a note.</p>
       </div>
 
@@ -86,23 +116,39 @@ const props = defineProps({
 
 const emit = defineEmits(['close', 'edit-card'])
 
-const { allNotes, noteCount, exportNotes, deleteNote, clearAllNotes } = useCardNotes()
+const { allNotes, noteCount, exportNotes, importNotes, deleteNote, clearAllNotes } = useCardNotes()
 const cardStore = useCardStore()
 
 const searchQuery = ref('')
+const badgeFilter = ref('all')
 const showClearConfirm = ref(false)
+const fileInputRef = ref(null)
+const statusMessage = ref('')
+const statusType = ref('success')
+
+const badgeFilterOptions = [
+  { value: 'all', label: 'All' },
+  { value: 'red', label: '🔴' },
+  { value: 'yellow', label: '🟡' },
+  { value: 'green', label: '🟢' },
+  { value: 'blue', label: '🔵' },
+  { value: 'none', label: 'No Badge' }
+]
 
 const filteredNotes = computed(() => {
-  if (!searchQuery.value) {
-    return [...allNotes.value].sort((a, b) => b.updatedAt - a.updatedAt)
-  }
-  
-  const query = searchQuery.value.toLowerCase()
+  const query = searchQuery.value.trim().toLowerCase()
   return allNotes.value.filter(note => {
+    if (badgeFilter.value === 'none') {
+      if (note.badge) return false
+    } else if (badgeFilter.value !== 'all') {
+      if (note.badge !== badgeFilter.value) return false
+    }
+
+    if (!query) return true
     const cardName = getCardName(note.cardId).toLowerCase()
-    const noteText = note.text.toLowerCase()
-    return cardName.includes(query) || noteText.includes(query)
-  }).sort((a, b) => b.updatedAt - a.updatedAt)
+    const noteText = (note.text || '').toLowerCase()
+    return cardName.includes(query) || noteText.includes(query) || note.cardId.toLowerCase().includes(query)
+  }).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))
 })
 
 function getCardName(cardId) {
@@ -134,6 +180,33 @@ function removeNote(cardId) {
 
 function handleExport() {
   exportNotes()
+}
+
+function triggerImport() {
+  fileInputRef.value?.click()
+}
+
+async function handleFileImport(event) {
+  const file = event.target.files?.[0]
+  event.target.value = ''
+  if (!file) return
+  try {
+    const content = await file.text()
+    const ok = importNotes(content)
+    if (ok) {
+      statusType.value = 'success'
+      statusMessage.value = `Imported notes from ${file.name}`
+    } else {
+      statusType.value = 'error'
+      statusMessage.value = 'Invalid notes JSON format'
+    }
+  } catch (err) {
+    statusType.value = 'error'
+    statusMessage.value = 'Failed to read file'
+  }
+  setTimeout(() => {
+    statusMessage.value = ''
+  }, 4000)
 }
 
 function confirmClearAll() {
@@ -230,6 +303,76 @@ function handleClose() {
 
 .export-btn:hover:not(:disabled) {
   background: rgba(0, 255, 65, 0.3);
+}
+
+.import-btn {
+  background: rgba(0, 200, 255, 0.1);
+  color: #0cf;
+  border: 1px solid #0cf;
+}
+
+.import-btn:hover {
+  background: rgba(0, 200, 255, 0.25);
+}
+
+.hidden-file-input {
+  display: none;
+}
+
+.filter-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.badge-filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.badge-filter-btn {
+  padding: 4px 10px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid #444;
+  border-radius: 4px;
+  color: #bbb;
+  font-family: 'Courier New', monospace;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.badge-filter-btn:hover {
+  border-color: #888;
+  color: #fff;
+}
+
+.badge-filter-btn.active {
+  border-color: var(--matrix-green);
+  color: var(--matrix-green);
+  background: rgba(0, 255, 65, 0.15);
+}
+
+.status-banner {
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.78rem;
+}
+
+.status-banner.success {
+  background: rgba(0, 255, 65, 0.15);
+  border: 1px solid var(--matrix-green);
+  color: var(--matrix-green);
+}
+
+.status-banner.error {
+  background: rgba(255, 107, 107, 0.15);
+  border: 1px solid #ff6b6b;
+  color: #ff6b6b;
 }
 
 .clear-btn {

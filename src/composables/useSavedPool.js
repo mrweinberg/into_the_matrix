@@ -32,9 +32,10 @@ function loadFromStorage() {
 // Save to localStorage
 function saveToStorage() {
   try {
-    if (savedPool.value && savedPool.value.length > 0) {
+    const hasActiveDraft = !!poolMetadata.value?.inProgress
+    if ((savedPool.value && savedPool.value.length > 0) || hasActiveDraft) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        pool: savedPool.value,
+        pool: savedPool.value || [],
         deck: savedDeck.value,
         basicLands: savedBasicLands.value,
         type: poolType.value,
@@ -53,11 +54,13 @@ function saveToStorage() {
 loadFromStorage()
 
 export function useSavedPool() {
-  function savePool(pool, type, deckState = null) {
-    if (!pool || pool.length === 0) return
+  function savePool(pool, type, deckState = null, metadata = null) {
+    const hasActiveDraft = !!metadata?.inProgress
+    if ((!pool || pool.length === 0) && !hasActiveDraft) return
 
-    savedPool.value = [...pool]
+    savedPool.value = Array.isArray(pool) ? [...pool] : []
     poolType.value = type
+    poolMetadata.value = metadata
 
     // Save deck state if provided
     if (deckState) {
@@ -81,7 +84,7 @@ export function useSavedPool() {
   }
 
   function hasSavedPool() {
-    return savedPool.value && savedPool.value.length > 0
+    return (savedPool.value && savedPool.value.length > 0) || !!poolMetadata.value?.inProgress
   }
 
   function getDeckCardCount() {

@@ -8,7 +8,7 @@
 import { computed } from 'vue'
 import { marked } from 'marked'
 import BaseModal from './BaseModal.vue'
-import { sanitizeHtml } from '@/utils/manaSymbols'
+import { sanitizeHtml, replaceSymbols } from '@/utils/manaSymbols'
 
 const props = defineProps({
   show: {
@@ -23,5 +23,5 @@ const props = defineProps({
 
 defineEmits(['close'])
 
-const parsedNotes = computed(() => sanitizeHtml(marked.parse(props.notes || '')))
+const parsedNotes = computed(() => replaceSymbols(sanitizeHtml(marked.parse(props.notes || ''))))
 </script>

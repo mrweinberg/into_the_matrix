@@ -41,6 +41,12 @@
   position: relative;
 }
 
+.with-cut-guides .print-card {
+  border-radius: 0;
+  outline: 1px dashed #666;
+  outline-offset: -1px;
+}
+
 /* Card Header - Name & Mana Cost */
 .print-card-header {
   display: flex;

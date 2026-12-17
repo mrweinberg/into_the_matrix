@@ -1,10 +1,29 @@
 <template>
   <BaseModal :show="show" title="CARD CHANGELOG" @close="$emit('close')">
+    <div class="changelog-toolbar">
+      <input
+        v-model="searchQuery"
+        type="text"
+        class="changelog-search"
+        placeholder="Filter changelog by card name, ID (e.g. C001), or keyword..."
+        aria-label="Filter changelog"
+      />
+      <button
+        v-if="searchQuery"
+        type="button"
+        class="changelog-clear-btn"
+        @click="searchQuery = ''"
+      >
+        Clear
+      </button>
+      <span class="changelog-hint">Hover or click any [ID] to inspect card</span>
+    </div>
     <div
       class="changelog-container markdown-body"
       v-html="parsedChangelog"
       @mouseover="onHover"
       @mouseout="onHoverEnd"
+      @click="onClickRef"
     ></div>
   </BaseModal>
   <Teleport to="body">
@@ -29,11 +48,12 @@ const props = defineProps({
   }
 })
 
-defineEmits(['close'])
+const emit = defineEmits(['close', 'view-card'])
 
 const cardStore = useCardStore()
 const changelogContent = ref('')
 const hasLoaded = ref(false)
+const searchQuery = ref('')
 const hoverCard = ref(null)
 const previewX = ref(0)
 const previewY = ref(0)
@@ -61,14 +81,70 @@ watch(() => props.show, (isVisible) => {
   }
 }, { immediate: true })
 
+function filterMarkdownByQuery(markdown, query) {
+  const q = query.trim().toLowerCase()
+  if (!q) return markdown
+
+  const lines = markdown.split('\n')
+  const out = []
+  let currentH2 = null
+  let currentH3 = null
+  let pendingH2 = false
+  let pendingH3 = false
+  let matchCount = 0
+
+  for (const line of lines) {
+    if (line.startsWith('## ')) {
+      currentH2 = line
+      currentH3 = null
+      pendingH2 = true
+      pendingH3 = false
+      if (line.toLowerCase().includes(q)) {
+        out.push('', line)
+        pendingH2 = false
+        matchCount++
+      }
+    } else if (line.startsWith('### ')) {
+      currentH3 = line
+      pendingH3 = true
+      if (line.toLowerCase().includes(q)) {
+        if (pendingH2 && currentH2) {
+          out.push('', currentH2)
+          pendingH2 = false
+        }
+        out.push('', line)
+        pendingH3 = false
+        matchCount++
+      }
+    } else if (line.trim() !== '' && line.toLowerCase().includes(q)) {
+      if (pendingH2 && currentH2) {
+        out.push('', currentH2)
+        pendingH2 = false
+      }
+      if (pendingH3 && currentH3) {
+        out.push('', currentH3)
+        pendingH3 = false
+      }
+      out.push(line)
+      matchCount++
+    }
+  }
+
+  if (matchCount === 0) {
+    return `*No changelog entries match "${query.trim()}".*`
+  }
+  return out.join('\n')
+}
+
 const parsedChangelog = computed(() => {
   const raw = changelogContent.value || ''
   const stripped = raw.replace(/^#\s+.*\n+/, '')
-  const html = sanitizeHtml(marked.parse(stripped))
-  // Wrap [C001]-style card IDs in hoverable spans
+  const filtered = filterMarkdownByQuery(stripped, searchQuery.value)
+  const html = sanitizeHtml(marked.parse(filtered))
+  // Wrap [C001]-style card IDs in interactive spans
   return html.replace(
     /\[([CURM]\d+)\]/g,
-    '<span class="changelog-card-ref" data-card-id="$1">[$1]</span>'
+    '<span class="changelog-card-ref" data-card-id="$1" role="button" tabindex="0">[$1]</span>'
   )
 })
 
@@ -101,11 +177,70 @@ function onHoverEnd(e) {
   if (related && related.closest && related.closest('.changelog-card-ref')) return
   hoverCard.value = null
 }
+
+function onClickRef(e) {
+  const target = e.target.closest('.changelog-card-ref')
+  if (!target) return
+  const cardId = target.dataset.cardId
+  if (!cardId) return
+  const card = cardStore.getCardById(cardId)
+  if (!card) return
+  hoverCard.value = null
+  emit('view-card', card)
+}
 </script>
 
 <style scoped>
+.changelog-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(0, 255, 65, 0.2);
+}
+
+.changelog-search {
+  flex: 1;
+  min-width: 220px;
+  padding: 7px 12px;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(0, 255, 65, 0.35);
+  border-radius: 4px;
+  color: #fff;
+  font-family: 'Courier New', monospace;
+  font-size: 0.85rem;
+}
+
+.changelog-search:focus {
+  outline: none;
+  border-color: var(--matrix-green);
+}
+
+.changelog-clear-btn {
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid #ff6b6b;
+  color: #ff6b6b;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.changelog-clear-btn:hover {
+  background: rgba(255, 107, 107, 0.2);
+}
+
+.changelog-hint {
+  color: #888;
+  font-family: 'Courier New', monospace;
+  font-size: 0.75rem;
+}
+
 .changelog-container {
-  max-height: 70vh;
+  max-height: 66vh;
   overflow-y: auto;
   padding-right: 10px;
 }
@@ -137,7 +272,6 @@ function onHoverEnd(e) {
   color: #00ff41;
   text-shadow: 0 0 6px rgba(0, 255, 65, 0.4);
 }
-
 </style>
 
 <style>
@@ -147,6 +281,15 @@ function onHoverEnd(e) {
   pointer-events: none;
   width: 280px;
   transform: translateY(-50%);
+}
+
+/* Override global .hover-preview positioning from draft.css so it sits inside this container */
+.changelog-hover-preview .hover-preview {
+  position: static;
+  right: auto;
+  top: auto;
+  transform: none;
+  width: 100%;
 }
 
 @media (max-width: 900px) {

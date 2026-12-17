@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import { useDeckBuilder } from '@/composables/useDeckBuilder'
+import { useDeckBuilder, countManaPips } from '@/composables/useDeckBuilder'
 
 describe('useDeckBuilder', () => {
     const mockPool = [
@@ -128,6 +128,58 @@ describe('useDeckBuilder', () => {
             expect(mainDeck.value.length).toBe(1)
             expect(basicLands.value.Plains).toBe(3)
             expect(totalMainCount.value).toBe(6)
+        })
+    })
+
+    describe('countManaPips and suggestBasicLands', () => {
+        it('counts regular and hybrid mana pips accurately', () => {
+            const pips = countManaPips([
+                { cost: '{1}{W}{W}' },
+                { cost: '{U}' },
+                { cost: '{W/U}' }
+            ])
+            expect(pips.W).toBe(2.5)
+            expect(pips.U).toBe(1.5)
+            expect(pips.B).toBe(0)
+        })
+
+        it('auto-suggests basic lands to hit 40 cards proportionally to pips', () => {
+            const spellDeck = [
+                ...Array.from({ length: 15 }, (_, i) => ({ id: `W${i}`, name: `White ${i}`, cost: '{1}{W}', type: 'Creature' })),
+                ...Array.from({ length: 8 }, (_, i) => ({ id: `U${i}`, name: `Blue ${i}`, cost: '{1}{U}', type: 'Instant' }))
+            ]
+            const { suggestBasicLands, basicLands, totalMainCount } = useDeckBuilder([], spellDeck)
+
+            suggestBasicLands(40)
+
+            expect(totalMainCount.value).toBe(40)
+            expect(basicLands.value.Plains + basicLands.value.Island).toBe(17)
+            expect(basicLands.value.Plains).toBeGreaterThan(basicLands.value.Island)
+            expect(basicLands.value.Swamp).toBe(0)
+        })
+
+        it('clears deck back to pool and resets basics', () => {
+            const { pool, mainDeck, basicLands, addToDeck, addBasicLand, clearDeck } = useDeckBuilder([...mockPool])
+            addToDeck('C01')
+            addBasicLand('Plains')
+
+            clearDeck()
+
+            expect(mainDeck.value.length).toBe(0)
+            expect(pool.value.length).toBe(3)
+            expect(basicLands.value.Plains).toBe(0)
+        })
+
+        it('formats decklist and includes basics in getDeckCardsWithBasics', () => {
+            const { addToDeck, addBasicLand, formatDeckList, getDeckCardsWithBasics } = useDeckBuilder([...mockPool])
+            addToDeck('C01')
+            addBasicLand('Plains')
+            addBasicLand('Plains')
+
+            const list = formatDeckList()
+            expect(list).toContain('1 Card One')
+            expect(list).toContain('2 Plains')
+            expect(getDeckCardsWithBasics().length).toBe(3)
         })
     })
 })

@@ -1,6 +1,16 @@
 <template>
   <div class="gallery">
-    <template v-if="cards.length === 0">
+    <template v-if="loadError">
+      <div class="empty-gallery error-gallery">
+        SYSTEM ERROR: {{ loadError }}
+      </div>
+    </template>
+    <template v-else-if="isLoading">
+      <div class="empty-gallery loading-gallery">
+        DECRYPTING MATRIX DATABASE...
+      </div>
+    </template>
+    <template v-else-if="cards.length === 0">
       <div class="empty-gallery">NO CARDS FOUND IN THE MATRIX</div>
     </template>
     <template v-else>
@@ -32,6 +42,14 @@ const props = defineProps({
   cards: {
     type: Array,
     required: true
+  },
+  isLoading: {
+    type: Boolean,
+    default: false
+  },
+  loadError: {
+    type: String,
+    default: null
   }
 })
 
@@ -57,6 +75,16 @@ function handleEditNote(card) {
   text-align: center;
   padding: 50px;
   color: #555;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 1px;
+}
+
+.loading-gallery {
+  color: var(--matrix-green);
+}
+
+.error-gallery {
+  color: #ff6b6b;
 }
 </style>
 

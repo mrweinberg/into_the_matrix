@@ -202,6 +202,57 @@ describe('useDraft', () => {
             expect(draft.active.value).toBe(false)
             expect(draft.isReviewingPool.value).toBe(true)
             expect(draft.pool.value.length).toBeGreaterThan(0)
+            expect(draft.botRecap.value.length).toBe(7)
+        })
+    })
+
+    describe('undoLastPick', () => {
+        it('restores pack, pool, and pick number on undo', () => {
+            const draft = useDraft(mockCards)
+            draft.startDraft()
+
+            expect(draft.canUndo.value).toBe(false)
+            const firstCard = draft.currentPack.value[0]
+            const initialPackLength = draft.currentPack.value.length
+
+            draft.pickCard(firstCard.pickId)
+            expect(draft.pick.value).toBe(2)
+            expect(draft.pool.value.length).toBe(1)
+            expect(draft.canUndo.value).toBe(true)
+
+            const undone = draft.undoLastPick()
+            expect(undone).toBe(true)
+            expect(draft.pick.value).toBe(1)
+            expect(draft.pool.value.length).toBe(0)
+            expect(draft.currentPack.value.length).toBe(initialPackLength)
+            expect(draft.currentPack.value[0].pickId).toBe(firstCard.pickId)
+        })
+    })
+
+    describe('mid-draft serialization and restoration', () => {
+        it('serializes and restores active draft state', () => {
+            const draft = useDraft(mockCards)
+            draft.startDraft()
+            draft.pickCard(draft.currentPack.value[0].pickId)
+            draft.pickCard(draft.currentPack.value[0].pickId)
+
+            const snapshotPool = [...draft.pool.value]
+            const meta = draft.serializeDraftState()
+            expect(meta.inProgress).toBe(true)
+            expect(meta.round).toBe(1)
+            expect(meta.pick).toBe(3)
+            expect(meta.bots.length).toBe(7)
+
+            draft.closeDraft()
+
+            const restored = draft.restoreDraftState(snapshotPool, meta)
+            expect(restored).toBe(true)
+            expect(draft.active.value).toBe(true)
+            expect(draft.isOpen.value).toBe(true)
+            expect(draft.round.value).toBe(1)
+            expect(draft.pick.value).toBe(3)
+            expect(draft.pool.value.length).toBe(2)
+            expect(draft.bots.value.length).toBe(7)
         })
     })
 })

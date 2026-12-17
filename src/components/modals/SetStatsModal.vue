@@ -26,47 +26,102 @@
 
       <!-- Rarity Breakdown -->
       <div class="stats-section">
-        <h3>Rarity Distribution</h3>
+        <h3>Rarity Distribution <span class="section-hint">(click to filter gallery)</span></h3>
         <div class="bar-chart">
-          <div v-for="(count, rarity) in stats.rarityBreakdown" :key="rarity" class="bar-row">
+          <button
+            v-for="(count, rarity) in stats.rarityBreakdown"
+            :key="rarity"
+            type="button"
+            class="bar-row interactive-row"
+            @click="$emit('filter-gallery', { rarity })"
+          >
             <span class="bar-label" :class="'rarity-' + rarity.toLowerCase()">{{ rarity }}</span>
             <div class="bar-track">
               <div class="bar-fill" :class="'rarity-' + rarity.toLowerCase()" :style="{ width: getBarWidth(count, maxRarity) + '%' }"></div>
             </div>
             <span class="bar-value">{{ count }}</span>
-          </div>
+          </button>
         </div>
       </div>
 
       <!-- Type Breakdown -->
       <div class="stats-section">
-        <h3>Card Types</h3>
+        <h3>Card Types <span class="section-hint">(click to filter gallery)</span></h3>
         <div class="bar-chart">
-          <div v-for="(count, type) in stats.typeBreakdown" :key="type" class="bar-row">
+          <button
+            v-for="(count, type) in stats.typeBreakdown"
+            :key="type"
+            type="button"
+            class="bar-row interactive-row"
+            @click="$emit('filter-gallery', { type })"
+          >
             <span class="bar-label">{{ type }}</span>
             <div class="bar-track">
               <div class="bar-fill type-fill" :style="{ width: getBarWidth(count, maxType) + '%' }"></div>
             </div>
             <span class="bar-value">{{ count }}</span>
-          </div>
+          </button>
         </div>
       </div>
 
       <!-- Color Distribution -->
       <div class="stats-section">
-        <h3>Color Distribution</h3>
+        <h3>Color Distribution <span class="section-hint">(click to filter gallery)</span></h3>
         <div class="color-grid">
-          <div v-for="color in ['W', 'U', 'B', 'R', 'G']" :key="color" class="color-stat" :class="'color-' + color">
+          <button
+            v-for="color in ['W', 'U', 'B', 'R', 'G']"
+            :key="color"
+            type="button"
+            class="color-stat interactive-stat"
+            :class="'color-' + color"
+            @click="$emit('filter-gallery', { color })"
+          >
             <i :class="'ms ms-' + color.toLowerCase() + ' ms-cost'"></i>
             <span class="color-count">{{ stats.colorCombinations[color] || 0 }}</span>
-          </div>
-          <div class="color-stat color-multi">
+          </button>
+          <button
+            type="button"
+            class="color-stat interactive-stat color-multi"
+            @click="$emit('filter-gallery', { color: 'Gold' })"
+          >
             <i class="ms ms-ci ms-ci-5"></i>
             <span class="color-count">{{ multicolorCount }}</span>
-          </div>
-          <div class="color-stat color-colorless">
+          </button>
+          <button
+            type="button"
+            class="color-stat interactive-stat color-colorless"
+            @click="$emit('filter-gallery', { color: 'Artifact' })"
+          >
             <i class="ms ms-c ms-cost"></i>
             <span class="color-count">{{ stats.colorCombinations['Colorless'] || 0 }}</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Rarity by Color Matrix -->
+      <div class="stats-section" v-if="stats.rarityByColor">
+        <h3>Rarity by Color</h3>
+        <div class="curve-table">
+          <div class="curve-header">
+            <span class="curve-label"></span>
+            <span v-for="rarity in ['Common', 'Uncommon', 'Rare', 'Mythic']" :key="rarity" class="curve-mv" :class="'rarity-' + rarity.toLowerCase()">
+              {{ rarity }}
+            </span>
+          </div>
+          <div v-for="color in ['W', 'U', 'B', 'R', 'G', 'Multicolor', 'Colorless']" :key="'rbc-' + color" class="curve-row">
+            <span class="curve-label">
+              <i v-if="color.length === 1" :class="'ms ms-' + color.toLowerCase() + ' ms-cost'"></i>
+              <i v-else-if="color === 'Multicolor'" class="ms ms-ci ms-ci-5"></i>
+              <i v-else class="ms ms-c ms-cost"></i>
+            </span>
+            <span
+              v-for="rarity in ['Common', 'Uncommon', 'Rare', 'Mythic']"
+              :key="'rbc-' + color + '-' + rarity"
+              class="curve-cell"
+              :class="getCellClass(stats.rarityByColor[color]?.[rarity] || 0)"
+            >
+              {{ stats.rarityByColor[color]?.[rarity] || 0 }}
+            </span>
           </div>
         </div>
       </div>
@@ -116,6 +171,12 @@
           <div class="creature-stat-box">
             <span class="stat-title">Average P/T</span>
             <span class="stat-value">{{ stats.creatureStats.averagePT.power }}/{{ stats.creatureStats.averagePT.toughness }}</span>
+            <div v-if="stats.creatureStats.byRarity" class="creature-rarity-list">
+              <div v-for="rarity in ['Common', 'Uncommon', 'Rare', 'Mythic']" :key="'cr-' + rarity" class="creature-rarity-row">
+                <span :class="'rarity-' + rarity.toLowerCase()">{{ rarity[0] }}:</span>
+                <span>{{ stats.creatureStats.byRarity[rarity] || 0 }}</span>
+              </div>
+            </div>
           </div>
           <div class="creature-stat-box">
             <span class="stat-title">Power Distribution</span>
@@ -146,11 +207,18 @@
 
       <!-- Keywords -->
       <div class="stats-section">
-        <h3>Keyword Frequency</h3>
+        <h3>Keyword Frequency <span class="section-hint">(click to filter gallery)</span></h3>
         <div class="keyword-cloud">
-          <span v-for="(count, keyword) in sortedKeywords" :key="keyword" class="keyword-tag" :style="getKeywordStyle(count)">
+          <button
+            v-for="(count, keyword) in sortedKeywords"
+            :key="keyword"
+            type="button"
+            class="keyword-tag interactive-tag"
+            :style="getKeywordStyle(count)"
+            @click="$emit('filter-gallery', { search: keyword })"
+          >
             {{ keyword }} ({{ count }})
-          </span>
+          </button>
         </div>
       </div>
 
@@ -215,7 +283,7 @@ const props = defineProps({
   }
 })
 
-defineEmits(['close'])
+defineEmits(['close', 'filter-gallery'])
 
 const maxRarity = computed(() => Math.max(0, ...Object.values(props.stats?.rarityBreakdown || {})))
 const maxType = computed(() => Math.max(0, ...Object.values(props.stats?.typeBreakdown || {})))
@@ -292,6 +360,72 @@ function getKeywordStyle(count) {
   letter-spacing: 1px;
   border-bottom: 1px solid rgba(0, 255, 65, 0.2);
   padding-bottom: 8px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.section-hint {
+  font-size: 0.68rem;
+  color: #777;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: normal;
+}
+
+.interactive-row {
+  background: none;
+  border: 1px solid transparent;
+  padding: 2px 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  width: 100%;
+  font-family: inherit;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.interactive-row:hover {
+  background: rgba(0, 255, 65, 0.08);
+  border-color: rgba(0, 255, 65, 0.3);
+}
+
+.interactive-stat {
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.interactive-stat:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 255, 65, 0.25);
+}
+
+.interactive-tag {
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.interactive-tag:hover {
+  background: rgba(0, 255, 65, 0.28);
+  transform: translateY(-1px);
+}
+
+.creature-rarity-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px 10px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: 'Courier New', monospace;
+  font-size: 0.78rem;
+  color: #ccc;
+}
+
+.creature-rarity-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
 }
 
 /* Stat Pills */

@@ -252,4 +252,35 @@ describe('useFilters', () => {
             expect(filteredCards.value[0].name).toBe('Hovercraft Crewman')
         })
     })
+
+    describe('mechanic filters', () => {
+        it('filters DFC cards using DFC mechanic pill', () => {
+            const { toggleMechanic, filteredCards } = useFilters(mockCards, mockCards)
+
+            toggleMechanic('DFC')
+
+            expect(filteredCards.value.length).toBe(1)
+            expect(filteredCards.value[0].name).toBe('Hovercraft Crewman')
+        })
+
+        it('matches Digital on DFC back faces', () => {
+            const { toggleMechanic, filteredCards } = useFilters(mockCards, mockCards)
+
+            toggleMechanic('Digital')
+
+            expect(filteredCards.value.length).toBe(1)
+            expect(filteredCards.value[0].name).toBe('Hovercraft Crewman')
+        })
+
+        it('resets mechanic and notes filters on resetFilters', () => {
+            const { activeMechanics, onlyWithNotes, toggleMechanic, toggleOnlyWithNotes, resetFilters } = useFilters(mockCards, mockCards)
+
+            toggleMechanic('DFC')
+            toggleOnlyWithNotes()
+            resetFilters()
+
+            expect(activeMechanics.value).toEqual([])
+            expect(onlyWithNotes.value).toBe(false)
+        })
+    })
 })

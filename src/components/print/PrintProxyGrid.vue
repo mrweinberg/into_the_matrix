@@ -1,5 +1,5 @@
 <template>
-  <div class="print-grid-container">
+  <div class="print-grid-container" :class="{ 'with-cut-guides': showCutGuides }">
     <div v-for="(page, pageIndex) in pages" :key="pageIndex" class="print-page">
       <PrintProxyCard
         v-for="(card, cardIndex) in page"
@@ -23,6 +23,10 @@ const props = defineProps({
   displayMode: {
     type: String,
     default: 'art'
+  },
+  showCutGuides: {
+    type: Boolean,
+    default: false
   }
 })
 

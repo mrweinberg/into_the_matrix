@@ -55,6 +55,22 @@ describe('generateBoosterPackData', () => {
         const backFaces = pack.filter(c => c.isBackFace)
         expect(backFaces.length).toBe(0)
     })
+
+    it('contains no duplicate card IDs within a single pack', () => {
+        for (let i = 0; i < 20; i++) {
+            const pack = generateBoosterPackData(mockCards)
+            const ids = pack.map(c => c.id)
+            expect(new Set(ids).size).toBe(ids.length)
+        }
+    })
+
+    it('collates commons across all five colors when available', () => {
+        const pack = generateBoosterPackData(mockCards)
+        const commons = pack.filter(c => c.rarity === 'Common')
+        for (const color of ['W', 'U', 'B', 'R', 'G']) {
+            expect(commons.some(c => c.cost.includes(`{${color}}`))).toBe(true)
+        }
+    })
 })
 
 describe('sortPackByRarity', () => {

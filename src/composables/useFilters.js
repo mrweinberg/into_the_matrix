@@ -1,12 +1,28 @@
 import { ref, computed } from 'vue'
 import { determineColorClass, getCardColors, calculateCMC } from '@/utils/cardUtils'
+import { useCardNotes } from '@/composables/useCardNotes'
+
+export const MECHANIC_FILTERS = [
+  { id: 'Digital', label: 'Digital', test: (text) => /\bdigital\b/i.test(text) },
+  { id: 'Jack-in', label: 'Jack-in', test: (text) => /\bjack-in\b/i.test(text) },
+  { id: 'Eject', label: 'Eject', test: (text) => /\beject\b/i.test(text) },
+  { id: 'Energy', label: 'Energy {E}', test: (text) => /\{E\}/i.test(text) },
+  { id: 'Champion', label: 'Champion', test: (text) => /\bchampion\b/i.test(text) },
+  { id: 'Gun Token', label: 'Gun Token', test: (text) => /\bgun tokens?\b/i.test(text) },
+  { id: 'DFC', label: 'Transform', test: (_text, card) => !!card.hasBackFace }
+]
+
+const MECHANIC_BY_ID = new Map(MECHANIC_FILTERS.map(m => [m.id, m]))
 
 export function useFilters(cards, allCards) {
+  const { hasNote } = useCardNotes()
   const searchText = ref('')
   const activeRarities = ref([])
   const typeText = ref('')
   const activeColors = ref([])
   const activeMVs = ref([])
+  const activeMechanics = ref([])
+  const onlyWithNotes = ref(false)
 
   const backFaceById = computed(() => {
     const map = new Map()
@@ -26,21 +42,26 @@ export function useFilters(cards, allCards) {
     const wantsGold = activeColors.value.includes('Gold')
     const hasRarityFilter = activeRarities.value.length > 0
     const hasMVFilter = activeMVs.value.length > 0
+    const hasMechanicFilter = activeMechanics.value.length > 0
+    const requireNotes = onlyWithNotes.value
     const backMap = backFaceById.value
 
     return cards.value.filter(card => {
       if (card.isBackFace) return false
 
+      if (requireNotes && !hasNote(card.id)) {
+        return false
+      }
+
+      const back = card.hasBackFace ? backMap.get(card.id) : null
+
       let matchSearch = searchLower === '' ||
         card.name.toLowerCase().includes(searchLower) ||
         (card.text || []).join(' ').toLowerCase().includes(searchLower)
 
-      if (!matchSearch && card.hasBackFace) {
-        const back = backMap.get(card.id)
-        if (back) {
-          matchSearch = back.name.toLowerCase().includes(searchLower) ||
-            (back.text || []).join(' ').toLowerCase().includes(searchLower)
-        }
+      if (!matchSearch && back) {
+        matchSearch = back.name.toLowerCase().includes(searchLower) ||
+          (back.text || []).join(' ').toLowerCase().includes(searchLower)
       }
       if (!matchSearch) return false
 
@@ -48,8 +69,12 @@ export function useFilters(cards, allCards) {
         return false
       }
 
-      if (typeLower !== '' && !(card.type || '').toLowerCase().includes(typeLower)) {
-        return false
+      if (typeLower !== '') {
+        const frontType = (card.type || '').toLowerCase()
+        const backType = (back?.type || '').toLowerCase()
+        if (!frontType.includes(typeLower) && !backType.includes(typeLower)) {
+          return false
+        }
       }
 
       // Complex Color Logic:
@@ -80,38 +105,42 @@ export function useFilters(cards, allCards) {
         if (!activeMVs.value.includes(cmcKey)) return false
       }
 
+      // Set Mechanics filter (card must match ALL active mechanic filters)
+      if (hasMechanicFilter) {
+        const combinedText = [
+          ...(card.text || []),
+          ...(back?.text || [])
+        ].join(' ')
+        for (const mechId of activeMechanics.value) {
+          const def = MECHANIC_BY_ID.get(mechId)
+          if (def && !def.test(combinedText, card)) {
+            return false
+          }
+        }
+      }
+
       return true
     })
   })
 
   function toggleColor(color) {
-    // Exclusive categories that CLEAR others when selected?
-    // User wants Gold to mix.
-    // Let's keep Land and Artifact exclusive for now as they represent "Types" vs "Colors".
     const exclusive = ['Land', 'Artifact']
 
-    // If clicking an exclusive type
     if (exclusive.includes(color)) {
       if (activeColors.value.includes(color)) {
         activeColors.value = []
       } else {
-        // Clear all filters, set this exclusive one
         activeColors.value = [color]
       }
       return
     }
 
-    // If clicking a Basic Color or Gold
-    // First, clear any exclusive types (Land/Artifact) if strictly switching?
-    // Or just remove them.
     const hasExclusive = activeColors.value.some(c => exclusive.includes(c))
     if (hasExclusive) {
-      // If we were in Land mode, and click W -> Switch to W (clear Land)
       activeColors.value = [color]
       return
     }
 
-    // Standard Toggle
     const index = activeColors.value.indexOf(color)
     if (index > -1) {
       activeColors.value.splice(index, 1)
@@ -138,12 +167,27 @@ export function useFilters(cards, allCards) {
     }
   }
 
+  function toggleMechanic(mechId) {
+    const index = activeMechanics.value.indexOf(mechId)
+    if (index > -1) {
+      activeMechanics.value.splice(index, 1)
+    } else {
+      activeMechanics.value.push(mechId)
+    }
+  }
+
+  function toggleOnlyWithNotes() {
+    onlyWithNotes.value = !onlyWithNotes.value
+  }
+
   function resetFilters() {
     searchText.value = ''
     activeRarities.value = []
     typeText.value = ''
     activeColors.value = []
     activeMVs.value = []
+    activeMechanics.value = []
+    onlyWithNotes.value = false
   }
 
   return {
@@ -152,10 +196,14 @@ export function useFilters(cards, allCards) {
     typeText,
     activeColors,
     activeMVs,
+    activeMechanics,
+    onlyWithNotes,
     filteredCards,
     toggleColor,
     toggleRarity,
     toggleMV,
+    toggleMechanic,
+    toggleOnlyWithNotes,
     resetFilters
   }
 }

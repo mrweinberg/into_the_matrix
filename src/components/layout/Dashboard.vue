@@ -30,9 +30,13 @@
       v-model:type-text="typeTextModel"
       v-model:active-colors="activeColorsModel"
       v-model:active-m-vs="activeMVsModel"
+      v-model:active-mechanics="activeMechanicsModel"
+      v-model:only-with-notes="onlyWithNotesModel"
       @toggle-color="$emit('toggle-color', $event)"
       @toggle-rarity="$emit('toggle-rarity', $event)"
       @toggle-mv="$emit('toggle-mv', $event)"
+      @toggle-mechanic="$emit('toggle-mechanic', $event)"
+      @toggle-only-notes="$emit('toggle-only-notes')"
       @reset-filters="$emit('reset-filters')"
     />
 
@@ -76,6 +80,8 @@ const activeRaritiesModel = defineModel('activeRarities', { type: Array })
 const typeTextModel = defineModel('typeText', { type: String })
 const activeColorsModel = defineModel('activeColors', { type: Array })
 const activeMVsModel = defineModel('activeMVs', { type: Array })
+const activeMechanicsModel = defineModel('activeMechanics', { type: Array })
+const onlyWithNotesModel = defineModel('onlyWithNotes', { type: Boolean })
 
 defineEmits([
   'open-booster',
@@ -86,6 +92,8 @@ defineEmits([
   'toggle-color',
   'toggle-rarity',
   'toggle-mv',
+  'toggle-mechanic',
+  'toggle-only-notes',
   'reset-filters',
   'resume-pool',
   'open-print-proxies',

@@ -93,4 +93,21 @@ export class DraftBot {
     getCardColors(card) {
         return extractCardColors(card).filter(c => this.colors[c] !== undefined)
     }
+
+    toJSON() {
+        return {
+            id: this.id,
+            pool: this.pool.map(c => ({ id: c.id, name: c.name, rarity: c.rarity, cost: c.cost, type: c.type })),
+            colors: { ...this.colors },
+            archetype: [...this.archetype]
+        }
+    }
+
+    static fromJSON(data) {
+        const bot = new DraftBot(data.id)
+        bot.pool = Array.isArray(data.pool) ? [...data.pool] : []
+        bot.colors = { W: 0, U: 0, B: 0, R: 0, G: 0, ...(data.colors || {}) }
+        bot.archetype = Array.isArray(data.archetype) ? [...data.archetype] : []
+        return bot
+    }
 }

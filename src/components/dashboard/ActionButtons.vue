@@ -5,10 +5,18 @@
       <div class="resume-info">
         <span class="resume-icon">&#9654;</span>
         <span class="resume-text">
-          {{ poolType === 'draft' ? 'Draft' : 'Sealed' }} pool saved
-          <span class="resume-details">
-            ({{ savedPool?.length || 0 }} cards{{ deckCardCount > 0 ? ', ' + deckCardCount + ' in deck' : '' }})
-          </span>
+          <template v-if="poolMetadata?.inProgress">
+            Draft in progress
+            <span class="resume-details">
+              (Pack {{ poolMetadata.round }} / Pick {{ poolMetadata.pick }}, {{ savedPool?.length || 0 }} picked)
+            </span>
+          </template>
+          <template v-else>
+            {{ poolType === 'draft' ? 'Draft' : 'Sealed' }} pool saved
+            <span class="resume-details">
+              ({{ savedPool?.length || 0 }} cards{{ deckCardCount > 0 ? ', ' + deckCardCount + ' in deck' : '' }})
+            </span>
+          </template>
         </span>
       </div>
       <div class="resume-actions">
@@ -84,7 +92,7 @@ import { useCardNotes } from '@/composables/useCardNotes'
 
 defineEmits(['open-booster', 'start-draft', 'generate-sealed', 'open-stats', 'open-notes', 'resume-pool', 'open-print-proxies', 'open-archetypes', 'open-notes-manager', 'open-changelog'])
 
-const { savedPool, poolType, clearPool, hasSavedPool: hasSavedPoolFn, getDeckCardCount } = useSavedPool()
+const { savedPool, poolType, poolMetadata, clearPool, hasSavedPool: hasSavedPoolFn, getDeckCardCount } = useSavedPool()
 const { noteCount } = useCardNotes()
 
 const hasSavedPool = computed(() => hasSavedPoolFn())

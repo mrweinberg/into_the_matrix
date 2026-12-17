@@ -12,9 +12,13 @@
       v-model:type-text="typeText"
       v-model:active-colors="activeColors"
       v-model:active-m-vs="activeMVs"
+      v-model:active-mechanics="activeMechanics"
+      v-model:only-with-notes="onlyWithNotes"
       @toggle-color="toggleColor"
       @toggle-rarity="toggleRarity"
       @toggle-mv="toggleMV"
+      @toggle-mechanic="toggleMechanic"
+      @toggle-only-notes="toggleOnlyWithNotes"
       @reset-filters="resetFilters"
       @open-booster="openBooster"
       @start-draft="startDraft"
@@ -46,6 +50,8 @@
 
     <CardGallery
       :cards="sortedFilteredCards"
+      :is-loading="!cardStore.isLoaded"
+      :load-error="cardStore.loadError"
       @card-click="openCardDetail"
       @edit-note="openCardNote"
     />
@@ -54,16 +60,24 @@
     <BoosterModal
       :show="booster.isOpen.value"
       :pack="booster.currentPack.value"
+      :pack-number="booster.packCount.value"
       @close="booster.closePack()"
       @view-card="openCardDetailFromPack"
+      @open-another="openBooster"
     />
 
     <!-- Card Detail Modal -->
     <CardDetailModal
       :show="showCardDetail"
       :card="selectedCard"
+      :has-prev="hasPrevCard"
+      :has-next="hasNextCard"
+      :position-label="cardPositionLabel"
       @close="closeCardDetail"
       @edit-note="openCardNote"
+      @prev="navigateCard(-1)"
+      @next="navigateCard(1)"
+      @print-card="openPrintProxyForCard"
     />
 
     <!-- Design Notes Modal -->
@@ -80,6 +94,10 @@
       :is-reviewing-pool="draft.isReviewingPool.value"
       :round="draft.round.value"
       :pick="draft.pick.value"
+      :pass-direction="draft.passDirection.value"
+      :can-undo="draft.canUndo.value"
+      :bot-recap="draft.botRecap.value"
+      :suppress-escape="showCardDetail"
       :current-pack="draft.currentPack.value"
       :pool="draft.pool.value"
       :sorted-pool="draft.sortedPool.value"
@@ -87,8 +105,10 @@
       :initial-basic-lands="draftInitialBasicLands"
       @close="closeDraft"
       @pick="draft.pickCard"
+      @undo="draft.undoLastPick()"
       @download="draft.downloadDeck()"
       @view-card="openCardDetailFromDraft"
+      @state-change="onDraftDeckStateChange"
     />
 
     <!-- Sealed Pool Modal -->
@@ -107,6 +127,7 @@
       :show="showStats"
       :stats="setInfo.stats"
       @close="showStats = false"
+      @filter-gallery="applyStatsFilter"
     />
 
     <!-- Print Proxy Modal -->
@@ -114,6 +135,7 @@
       :show="showPrintProxy"
       :mode="printProxyMode"
       :initial-cards="printProxyInitialCards"
+      :filtered-gallery-cards="sortedFilteredCards"
       @close="showPrintProxy = false"
     />
 
@@ -142,12 +164,13 @@
     <ChangelogModal
       :show="showChangelog"
       @close="showChangelog = false"
+      @view-card="openCardDetailFromChangelog"
     />
   </div>
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
 import { useCardStore } from '@/stores/cardStore'
 
 import { useFilters } from '@/composables/useFilters'
@@ -174,11 +197,7 @@ import NotesManagerModal from '@/components/modals/NotesManagerModal.vue'
 import ChangelogModal from '@/components/modals/ChangelogModal.vue'
 
 const cardStore = useCardStore()
-
-// Load data on mount
-onMounted(async () => {
-  await cardStore.loadData()
-})
+const urlHydrated = ref(false)
 
 // Computed properties from store
 const setInfo = computed(() => cardStore.setInfo)
@@ -202,10 +221,14 @@ const {
   typeText,
   activeColors,
   activeMVs,
+  activeMechanics,
+  onlyWithNotes,
   filteredCards,
   toggleColor,
   toggleRarity,
   toggleMV,
+  toggleMechanic,
+  toggleOnlyWithNotes,
   resetFilters
 } = useFilters(frontFaceCards, allCards)
 
@@ -220,12 +243,34 @@ const booster = useBooster(allCards)
 const draft = useDraft(allCards)
 
 // Saved pool for resuming
-const { savedPool, savedDeck, savedBasicLands, poolType, savePool } = useSavedPool()
+const { savedPool, savedDeck, savedBasicLands, poolType, poolMetadata, savePool } = useSavedPool()
 
 // Card detail modal state
 const showCardDetail = ref(false)
 const selectedCard = ref(null)
-const returnToModal = ref(null) // 'pack' | 'draft' | 'sealed' | 'archetype' | null
+const returnToModal = ref(null) // 'pack' | 'draft' | 'sealed' | 'archetype' | 'changelog' | null
+
+// Gallery prev/next navigation when viewing from gallery
+const currentGalleryIndex = computed(() => {
+  if (!showCardDetail.value || !selectedCard.value || returnToModal.value !== null) return -1
+  return sortedFilteredCards.value.findIndex(c => c.id === selectedCard.value.id)
+})
+
+const hasPrevCard = computed(() => currentGalleryIndex.value > 0)
+const hasNextCard = computed(() =>
+  currentGalleryIndex.value >= 0 && currentGalleryIndex.value < sortedFilteredCards.value.length - 1
+)
+const cardPositionLabel = computed(() => {
+  if (currentGalleryIndex.value < 0) return ''
+  return `${currentGalleryIndex.value + 1} / ${sortedFilteredCards.value.length}`
+})
+
+function navigateCard(delta) {
+  const nextIndex = currentGalleryIndex.value + delta
+  if (nextIndex >= 0 && nextIndex < sortedFilteredCards.value.length) {
+    selectedCard.value = sortedFilteredCards.value[nextIndex]
+  }
+}
 
 // Sealed pool state
 const showSealedPool = ref(false)
@@ -250,6 +295,67 @@ const showChangelog = ref(false)
 const showPrintProxy = ref(false)
 const printProxyMode = ref('dashboard')
 const printProxyInitialCards = ref([])
+
+// Load data & hydrate filters / deep-linked card from URL query params
+onMounted(async () => {
+  await cardStore.loadData()
+  hydrateFromUrl()
+  urlHydrated.value = true
+})
+
+function hydrateFromUrl() {
+  try {
+    const params = new URLSearchParams(window.location.search)
+    if (params.get('q')) searchText.value = params.get('q')
+    if (params.get('type')) typeText.value = params.get('type')
+    if (params.get('colors')) activeColors.value = params.get('colors').split(',').filter(Boolean)
+    if (params.get('rarities')) activeRarities.value = params.get('rarities').split(',').filter(Boolean)
+    if (params.get('mv')) activeMVs.value = params.get('mv').split(',').filter(Boolean)
+    if (params.get('mech')) activeMechanics.value = params.get('mech').split(',').filter(Boolean)
+    if (params.get('notes') === '1') onlyWithNotes.value = true
+    if (params.get('sort')) sortBy.value = params.get('sort')
+    if (params.get('dir') === 'desc') sortDirection.value = 'desc'
+
+    const cardId = params.get('card')
+    if (cardId) {
+      const target = cardStore.getCardById(cardId)
+      if (target) {
+        selectedCard.value = target
+        returnToModal.value = null
+        showCardDetail.value = true
+      }
+    }
+  } catch {
+    // Ignore malformed query strings
+  }
+}
+
+watch(
+  [searchText, typeText, activeColors, activeRarities, activeMVs, activeMechanics, onlyWithNotes, sortBy, sortDirection, showCardDetail, selectedCard],
+  () => {
+    if (!urlHydrated.value) return
+    try {
+      const params = new URLSearchParams()
+      if (searchText.value) params.set('q', searchText.value)
+      if (typeText.value) params.set('type', typeText.value)
+      if (activeColors.value.length > 0) params.set('colors', activeColors.value.join(','))
+      if (activeRarities.value.length > 0) params.set('rarities', activeRarities.value.join(','))
+      if (activeMVs.value.length > 0) params.set('mv', activeMVs.value.join(','))
+      if (activeMechanics.value.length > 0) params.set('mech', activeMechanics.value.join(','))
+      if (onlyWithNotes.value) params.set('notes', '1')
+      if (sortBy.value !== 'color') params.set('sort', sortBy.value)
+      if (sortDirection.value !== 'asc') params.set('dir', sortDirection.value)
+      if (showCardDetail.value && selectedCard.value) params.set('card', selectedCard.value.id)
+
+      const qs = params.toString()
+      const newUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname
+      window.history.replaceState({}, '', newUrl)
+    } catch {
+      // Ignore history API restrictions
+    }
+  },
+  { deep: true }
+)
 
 function openBooster() {
   booster.openPack()
@@ -306,6 +412,12 @@ function subtractDeckFromPool(fullPool, deck) {
 
 function resumePool() {
   if (poolType.value === 'draft') {
+    if (poolMetadata.value?.inProgress) {
+      draftInitialDeck.value = null
+      draftInitialBasicLands.value = null
+      draft.restoreDraftState(savedPool.value, poolMetadata.value)
+      return
+    }
     const remainingPool = subtractDeckFromPool(savedPool.value, savedDeck.value)
     draft.pool.value = remainingPool
     draftInitialDeck.value = savedDeck.value ? [...savedDeck.value] : null
@@ -322,14 +434,32 @@ function resumePool() {
   }
 }
 
-function closeDraft(deckState) {
-  // Combine remaining pool + deck cards so savedPool always holds the complete pool
-  const fullPool = deckState && (deckState.pool || deckState.mainDeck)
-    ? [...(deckState.pool || []), ...(deckState.mainDeck || [])]
-    : [...draft.pool.value]
-
+function onDraftDeckStateChange(state) {
+  if (!state) return
+  const fullPool = [...(state.pool || []), ...(state.mainDeck || [])]
   if (fullPool.length > 0) {
-    savePool(fullPool, 'draft', deckState)
+    savePool(fullPool, 'draft', {
+      mainDeck: state.mainDeck || [],
+      basicLands: state.basicLands || {}
+    })
+  }
+}
+
+function closeDraft(deckState) {
+  if (draft.active.value) {
+    const draftMeta = draft.serializeDraftState()
+    if (draftMeta) {
+      savePool([...draft.pool.value], 'draft', null, draftMeta)
+    }
+  } else {
+    // Combine remaining pool + deck cards so savedPool always holds the complete pool
+    const fullPool = deckState && (deckState.pool || deckState.mainDeck)
+      ? [...(deckState.pool || []), ...(deckState.mainDeck || [])]
+      : [...draft.pool.value]
+
+    if (fullPool.length > 0) {
+      savePool(fullPool, 'draft', deckState, null)
+    }
   }
   draftInitialDeck.value = null
   draftInitialBasicLands.value = null
@@ -338,7 +468,6 @@ function closeDraft(deckState) {
 
 function closeSealed() {
   // Saving is now handled automatically by SealedModal on state changes
-  // Clear initial deck state
   sealedInitialDeck.value = null
   sealedInitialBasicLands.value = null
   showSealedPool.value = false
@@ -367,14 +496,21 @@ function openCardDetailFromSealed(card) {
   selectedCard.value = card
   returnToModal.value = 'sealed'
   showCardDetail.value = true
-  showSealedPool.value = false // Temporarily hide to show modal
+  showSealedPool.value = false
 }
 
 function openCardDetailFromArchetype(card) {
   selectedCard.value = card
   returnToModal.value = 'archetype'
   showCardDetail.value = true
-  showArchetypes.value = false // Temporarily hide to show modal
+  showArchetypes.value = false
+}
+
+function openCardDetailFromChangelog(card) {
+  selectedCard.value = card
+  returnToModal.value = 'changelog'
+  showCardDetail.value = true
+  showChangelog.value = false
 }
 
 function openCardNote(card) {
@@ -395,7 +531,18 @@ function closeCardDetail() {
     showSealedPool.value = true
   } else if (target === 'archetype') {
     showArchetypes.value = true
+  } else if (target === 'changelog') {
+    showChangelog.value = true
   }
+}
+
+function applyStatsFilter(filter) {
+  resetFilters()
+  if (filter.rarity) activeRarities.value = [filter.rarity]
+  if (filter.type) typeText.value = filter.type
+  if (filter.color) activeColors.value = [filter.color]
+  if (filter.search) searchText.value = filter.search
+  showStats.value = false
 }
 
 function openPrintProxiesFromDashboard() {
@@ -407,6 +554,14 @@ function openPrintProxiesFromDashboard() {
 function openPrintProxiesFromDeck(cards) {
   printProxyMode.value = 'deck'
   printProxyInitialCards.value = cards
+  showPrintProxy.value = true
+}
+
+function openPrintProxyForCard(card) {
+  if (!card) return
+  showCardDetail.value = false
+  printProxyMode.value = 'deck'
+  printProxyInitialCards.value = [card]
   showPrintProxy.value = true
 }
 </script>

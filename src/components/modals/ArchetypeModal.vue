@@ -31,6 +31,21 @@
 
         <p class="arch-description" v-html="replaceSymbols(selectedArchetype.description)"></p>
 
+        <!-- Signpost & Gold Cards Section -->
+        <div class="arch-section" v-if="signpostCards.length > 0">
+          <h4>Gold Signposts & Payoffs ({{ signpostCards.length }})</h4>
+          <div class="signpost-grid">
+            <div
+              v-for="card in signpostCards"
+              :key="'signpost-' + card.id"
+              class="card-item"
+              @click="$emit('view-card', card)"
+            >
+              <CardItem :card="card" :clickable="true" />
+            </div>
+          </div>
+        </div>
+
         <!-- Keywords Section -->
         <div class="arch-section" v-if="Object.keys(selectedArchetype.keywords).length > 0">
           <h4>Key Mechanics</h4>
@@ -144,6 +159,14 @@ const archetypes = computed(() => allArchetypes.value)
 
 const selectedArchetype = computed(() => {
   return archetypes.value.find(a => a.id === selectedId.value)
+})
+
+const signpostCards = computed(() => {
+  if (!selectedArchetype.value) return []
+  const rarityOrder = { Uncommon: 0, Rare: 1, Mythic: 2, Common: 3 }
+  return selectedArchetype.value.onColorCards
+    .filter(c => getCardColors(c).length === 2)
+    .sort((a, b) => (rarityOrder[a.rarity] ?? 9) - (rarityOrder[b.rarity] ?? 9))
 })
 
 const filteredCards = computed(() => {
@@ -413,6 +436,16 @@ function getKeywordClass(keyword) {
   overflow-y: auto;
   padding: 8px;
   background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+.signpost-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+  padding: 10px;
+  background: rgba(212, 175, 55, 0.06);
+  border: 1px solid rgba(212, 175, 55, 0.3);
   border-radius: 4px;
 }
 

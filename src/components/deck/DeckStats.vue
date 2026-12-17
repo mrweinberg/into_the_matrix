@@ -19,9 +19,9 @@
         </div>
       </div>
 
-      <!-- Color Breakdown -->
+      <!-- Mana Pips vs Sources -->
       <div class="stat-module color-module">
-        <h4>Color Identity</h4>
+        <h4>Mana Pips vs Sources</h4>
         <div class="color-list">
           <div v-for="color in colorBreakdown" :key="color.symbol" class="color-row">
             <i :class="['ms', 'ms-' + color.symbol.toLowerCase(), 'ms-cost']"></i>
@@ -29,11 +29,18 @@
               <div 
                 class="color-bar-fill"
                 :class="'bg-' + color.symbol"
-                :style="{ width: getColorPercent(color.count) + '%' }"
+                :style="{ width: getColorPercent(color.pips) + '%' }"
               ></div>
             </div>
-            <span class="color-count">{{ color.count }}</span>
+            <span class="color-count" :title="`${formatPips(color.pips)} mana pips / ${color.sources} land sources`">
+              {{ formatPips(color.pips) }}p / {{ color.sources }}s
+            </span>
           </div>
+        </div>
+        <div class="deck-summary-row">
+          <span>Avg MV: <strong>{{ averageMV }}</strong></span>
+          <span>Creatures: <strong>{{ creatureCount }}</strong></span>
+          <span>Lands: <strong>{{ landCount }}</strong></span>
         </div>
       </div>
     </div>
@@ -53,7 +60,8 @@
 
 <script setup>
 import { computed } from 'vue'
-import { calculateCMC, getCardColors } from '@/utils/cardUtils'
+import { calculateCMC } from '@/utils/cardUtils'
+import { countManaPips } from '@/composables/useDeckBuilder'
 
 const props = defineProps({
   deck: {
@@ -88,33 +96,69 @@ function getBarHeight(count) {
   return (count / maxCurveCount.value) * 100
 }
 
-// Color Breakdown Calculation (Counts Pips? Or Cards? Let's do Cards for now)
+const BASIC_COLOR_MAP = {
+  W: 'Plains',
+  U: 'Island',
+  B: 'Swamp',
+  R: 'Mountain',
+  G: 'Forest'
+}
+
+// Count mana pips vs mana sources (basic + nonbasic lands)
 const colorBreakdown = computed(() => {
-  const counts = { W: 0, U: 0, B: 0, R: 0, G: 0 }
-  
-  props.deck.forEach(card => {
-    const colors = getCardColors(card)
-    colors.forEach(c => {
-      if (counts[c] !== undefined) counts[c]++
-    })
+  const pips = countManaPips(props.deck)
+  const sources = { W: 0, U: 0, B: 0, R: 0, G: 0 }
+
+  Object.entries(BASIC_COLOR_MAP).forEach(([sym, landName]) => {
+    sources[sym] += props.basicLands?.[landName] || 0
   })
 
-  return [
-    { symbol: 'W', count: counts.W },
-    { symbol: 'U', count: counts.U },
-    { symbol: 'B', count: counts.B },
-    { symbol: 'R', count: counts.R },
-    { symbol: 'G', count: counts.G }
-  ]
+  props.deck.forEach(card => {
+    if (!(card.type || '').toLowerCase().includes('land')) return
+    const text = (card.text || []).join(' ')
+    const isAnyColor = /add one mana of any color/i.test(text)
+    for (const sym of ['W', 'U', 'B', 'R', 'G']) {
+      if (isAnyColor || text.includes(`{${sym}}`)) {
+        sources[sym]++
+      }
+    }
+  })
+
+  return ['W', 'U', 'B', 'R', 'G'].map(symbol => ({
+    symbol,
+    pips: pips[symbol] || 0,
+    sources: sources[symbol] || 0
+  }))
 })
 
-const totalColorCount = computed(() => {
-  return colorBreakdown.value.reduce((sum, c) => sum + c.count, 0) || 1
+const totalPipCount = computed(() => {
+  return colorBreakdown.value.reduce((sum, c) => sum + c.pips, 0) || 1
 })
 
-function getColorPercent(count) {
-  return (count / totalColorCount.value) * 100
+function getColorPercent(pipCount) {
+  return (pipCount / totalPipCount.value) * 100
 }
+
+function formatPips(pips) {
+  return Number.isInteger(pips) ? String(pips) : pips.toFixed(1)
+}
+
+const averageMV = computed(() => {
+  const nonLands = props.deck.filter(c => !(c.type || '').toLowerCase().includes('land'))
+  if (nonLands.length === 0) return '0.00'
+  const total = nonLands.reduce((sum, c) => sum + calculateCMC(c.cost), 0)
+  return (total / nonLands.length).toFixed(2)
+})
+
+const creatureCount = computed(() =>
+  props.deck.filter(c => (c.type || '').toLowerCase().includes('creature')).length
+)
+
+const landCount = computed(() => {
+  const nonBasicLands = props.deck.filter(c => (c.type || '').toLowerCase().includes('land')).length
+  const basics = Object.values(props.basicLands || {}).reduce((sum, n) => sum + (n || 0), 0)
+  return nonBasicLands + basics
+})
 
 // Type Breakdown
 const typeBreakdown = computed(() => {
@@ -245,10 +289,25 @@ h4 {
 }
 
 .color-count {
-  font-size: 0.8rem;
-  min-width: 15px;
+  font-size: 0.78rem;
+  min-width: 68px;
   text-align: right;
   color: #ccc;
+}
+
+.deck-summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(0, 255, 65, 0.2);
+  font-size: 0.76rem;
+  color: #aaa;
+}
+
+.deck-summary-row strong {
+  color: var(--matrix-green);
 }
 
 .bg-W { background: #F0F2C0; }

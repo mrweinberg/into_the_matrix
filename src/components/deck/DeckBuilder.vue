@@ -103,7 +103,18 @@
 
       <!-- Divider with Land Picker -->
       <div class="builder-divider">
-        <BasicLandPicker :counts="basicLands" @add="addBasicLand" @remove="removeBasicLand" />
+        <div class="land-controls">
+          <BasicLandPicker :counts="basicLands" @add="addBasicLand" @remove="removeBasicLand" />
+          <button
+            type="button"
+            class="auto-lands-btn"
+            :disabled="mainDeck.length === 0"
+            title="Auto-fill basic lands to 40 cards based on mana pips"
+            @click="handleAutoLands"
+          >
+            Auto Lands
+          </button>
+        </div>
         <div class="deck-actions">
           <div class="deck-counts">
             <span class="count-label">Main Deck:</span>
@@ -117,6 +128,15 @@
           >
             <i class="ms ms-planeswalker"></i> Stats
           </button>
+          <button
+            type="button"
+            class="copy-btn"
+            :disabled="totalMainCount === 0"
+            title="Copy decklist to clipboard"
+            @click="handleCopyDeck"
+          >
+            {{ copiedFeedback ? 'Copied!' : 'Copy' }}
+          </button>
           <button class="export-btn" @click="exportDeck" title="Download deck list">
             Export
           </button>
@@ -125,6 +145,15 @@
           </button>
           <button class="playtest-btn" @click="openPlaytest" title="Test your deck">
             Playtest
+          </button>
+          <button
+            type="button"
+            class="clear-deck-btn"
+            :disabled="totalMainCount === 0"
+            title="Return all cards to pool"
+            @click="clearDeck"
+          >
+            Clear
           </button>
         </div>
       </div>
@@ -237,10 +266,16 @@ const {
   removeFromDeck: deckRemove,
   addBasicLand,
   removeBasicLand,
+  clearDeck,
+  suggestBasicLands,
   deckByCMC,
   totalMainCount,
+  getDeckCardsWithBasics,
+  formatDeckList,
   exportDeck
 } = useDeckBuilder(props.initialPool, props.initialDeck, props.initialBasicLands)
+
+const copiedFeedback = ref(false)
 
 // Emit state changes for parent to track
 watch([pool, mainDeck, basicLands], () => {
@@ -441,8 +476,24 @@ function getCmcCount(cards) {
   return cards.reduce((sum, c) => sum + c.count, 0)
 }
 
+function handleAutoLands() {
+  suggestBasicLands(40)
+}
+
+async function handleCopyDeck() {
+  const text = formatDeckList()
+  if (!text) return
+  try {
+    await navigator.clipboard.writeText(text)
+    copiedFeedback.value = true
+    setTimeout(() => { copiedFeedback.value = false }, 2000)
+  } catch {
+    exportDeck()
+  }
+}
+
 function openPrintProxies() {
-  emit('open-print-proxies', mainDeck.value)
+  emit('open-print-proxies', getDeckCardsWithBasics())
 }
 
 function openPlaytest() {
@@ -732,11 +783,79 @@ defineExpose({
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
   padding: 2px 6px;
   background: rgba(0, 255, 65, 0.05);
   border-radius: 3px;
   border: 1px solid rgba(0, 255, 65, 0.1);
   flex-shrink: 0;
+}
+
+.land-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.auto-lands-btn {
+  padding: 4px 10px;
+  background: rgba(0, 255, 65, 0.12);
+  color: var(--matrix-green);
+  border: 1px solid rgba(0, 255, 65, 0.5);
+  border-radius: 3px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.72rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.auto-lands-btn:hover:not(:disabled) {
+  background: var(--matrix-green);
+  color: #000;
+}
+
+.auto-lands-btn:disabled,
+.copy-btn:disabled,
+.clear-deck-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.copy-btn {
+  padding: 3px 10px;
+  background: transparent;
+  color: #ccc;
+  border: 1px solid #666;
+  border-radius: 2px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.copy-btn:hover:not(:disabled) {
+  border-color: var(--matrix-green);
+  color: var(--matrix-green);
+}
+
+.clear-deck-btn {
+  padding: 3px 8px;
+  background: transparent;
+  color: #ff6b6b;
+  border: 1px solid rgba(255, 107, 107, 0.5);
+  border-radius: 2px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.clear-deck-btn:hover:not(:disabled) {
+  background: rgba(255, 107, 107, 0.2);
+  border-color: #ff6b6b;
 }
 
 .deck-actions {
