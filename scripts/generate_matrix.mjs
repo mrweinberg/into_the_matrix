@@ -526,7 +526,7 @@ class Card {
       safeId += "a";
     }
 
-    return this.id ? `${safeId}_${safeName}.png` : `${safeName}.png`;
+    return this.id ? `${safeId}_${safeName}.webp` : `${safeName}.webp`;
   }
 }
 
@@ -646,11 +646,14 @@ async function main() {
     console.log("------------------------------------------");
     console.log("🧹  CLEANUP MODE INITIATED");
     console.log("------------------------------------------");
-    const validFilenames = new Set(allCards.map(c => c.getFileName()));
+    const validFilenames = new Set([
+      ...allCards.map(c => c.getFileName()),
+      'plains.webp', 'island.webp', 'swamp.webp', 'mountain.webp', 'forest.webp'
+    ]);
     const filesInDir = fs.readdirSync(OUTPUT_DIR);
     let deletedCount = 0;
     filesInDir.forEach(file => {
-      if (file.endsWith(".png")) {
+      if (file.endsWith(".png") || file.endsWith(".webp")) {
         if (!validFilenames.has(file)) {
           console.log(`   🗑️  Deleting orphan file: ${file}`);
           fs.unlinkSync(path.join(OUTPUT_DIR, file));

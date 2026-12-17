@@ -57,7 +57,7 @@ class Card {
             safeId += "a";
         }
 
-        return this.id ? `${safeId}_${safeName}.png` : `${safeName}.png`;
+        return this.id ? `${safeId}_${safeName}.webp` : `${safeName}.webp`;
     }
 
     extractStats() {

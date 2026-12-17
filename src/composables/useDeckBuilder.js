@@ -14,11 +14,11 @@ export function useDeckBuilder(initialPool = [], initialDeck = null, initialBasi
     })
 
     const basicLandCards = {
-        Plains: { id: 'PL', name: 'Plains', type: 'Basic Land — Plains', displayType: 'Basic Land — Plains', rarity: 'Land', cost: '', cmc: 0, colorIndicator: 'w', fileName: 'plains.jpg' },
-        Island: { id: 'IS', name: 'Island', type: 'Basic Land — Island', displayType: 'Basic Land — Island', rarity: 'Land', cost: '', cmc: 0, colorIndicator: 'u', fileName: 'island.jpg' },
-        Swamp: { id: 'SW', name: 'Swamp', type: 'Basic Land — Swamp', displayType: 'Basic Land — Swamp', rarity: 'Land', cost: '', cmc: 0, colorIndicator: 'b', fileName: 'swamp.jpg' },
-        Mountain: { id: 'MO', name: 'Mountain', type: 'Basic Land — Mountain', displayType: 'Basic Land — Mountain', rarity: 'Land', cost: '', cmc: 0, colorIndicator: 'r', fileName: 'mountain.jpg' },
-        Forest: { id: 'FO', name: 'Forest', type: 'Basic Land — Forest', displayType: 'Basic Land — Forest', rarity: 'Land', cost: '', cmc: 0, colorIndicator: 'g', fileName: 'forest.jpg' }
+        Plains: { id: 'PL', name: 'Plains', type: 'Basic Land — Plains', displayType: 'Basic Land — Plains', rarity: 'Land', cost: '', cmc: 0, colorIndicator: 'w', fileName: 'plains.webp' },
+        Island: { id: 'IS', name: 'Island', type: 'Basic Land — Island', displayType: 'Basic Land — Island', rarity: 'Land', cost: '', cmc: 0, colorIndicator: 'u', fileName: 'island.webp' },
+        Swamp: { id: 'SW', name: 'Swamp', type: 'Basic Land — Swamp', displayType: 'Basic Land — Swamp', rarity: 'Land', cost: '', cmc: 0, colorIndicator: 'b', fileName: 'swamp.webp' },
+        Mountain: { id: 'MO', name: 'Mountain', type: 'Basic Land — Mountain', displayType: 'Basic Land — Mountain', rarity: 'Land', cost: '', cmc: 0, colorIndicator: 'r', fileName: 'mountain.webp' },
+        Forest: { id: 'FO', name: 'Forest', type: 'Basic Land — Forest', displayType: 'Basic Land — Forest', rarity: 'Land', cost: '', cmc: 0, colorIndicator: 'g', fileName: 'forest.webp' }
     }
 
     const addToDeck = (cardId) => {

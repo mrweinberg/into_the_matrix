@@ -15,7 +15,7 @@
     "hasBackFace": true,
     "pt": "2/2",
     "colorIndicator": null,
-    "fileName": "C001a_hovercraft_crewman_front.png"
+    "fileName": "C001a_hovercraft_crewman_front.webp"
   },
   {
     "id": "C001",
@@ -34,7 +34,7 @@
     "hasBackFace": false,
     "pt": "2/2",
     "colorIndicator": "w",
-    "fileName": "C001b_digital_avatar_back.png"
+    "fileName": "C001b_digital_avatar_back.webp"
   },
   {
     "id": "C002",
@@ -52,7 +52,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C002_rebellious_crowd.png"
+    "fileName": "C002_rebellious_crowd.webp"
   },
   {
     "id": "C003",
@@ -69,7 +69,7 @@
     "hasBackFace": false,
     "pt": "2/2",
     "colorIndicator": null,
-    "fileName": "C003_community_organizer.png"
+    "fileName": "C003_community_organizer.webp"
   },
   {
     "id": "C004",
@@ -86,7 +86,7 @@
     "hasBackFace": true,
     "pt": "1/2",
     "colorIndicator": null,
-    "fileName": "C004a_zion_neophyte_front.png"
+    "fileName": "C004a_zion_neophyte_front.webp"
   },
   {
     "id": "C004",
@@ -105,7 +105,7 @@
     "hasBackFace": false,
     "pt": "1/2",
     "colorIndicator": "w",
-    "fileName": "C004b_awakened_student_back.png"
+    "fileName": "C004b_awakened_student_back.webp"
   },
   {
     "id": "C006",
@@ -125,7 +125,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C006_stasis_field.png"
+    "fileName": "C006_stasis_field.webp"
   },
   {
     "id": "C007",
@@ -143,7 +143,7 @@
     "hasBackFace": false,
     "pt": "3/2",
     "colorIndicator": null,
-    "fileName": "C007_dock_defender.png"
+    "fileName": "C007_dock_defender.webp"
   },
   {
     "id": "C008",
@@ -160,7 +160,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C008_purged_by_the_firewall.png"
+    "fileName": "C008_purged_by_the_firewall.webp"
   },
   {
     "id": "C009",
@@ -178,7 +178,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C009_deja_vu.png"
+    "fileName": "C009_deja_vu.webp"
   },
   {
     "id": "C010",
@@ -196,7 +196,7 @@
     "hasBackFace": false,
     "pt": "3/2",
     "colorIndicator": null,
-    "fileName": "C010_council_of_elders.png"
+    "fileName": "C010_council_of_elders.webp"
   },
   {
     "id": "C014",
@@ -214,7 +214,7 @@
     "hasBackFace": false,
     "pt": "3/5",
     "colorIndicator": null,
-    "fileName": "C014_prophesizing_elder.png"
+    "fileName": "C014_prophesizing_elder.webp"
   },
   {
     "id": "C015",
@@ -231,7 +231,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C015_operator_support.png"
+    "fileName": "C015_operator_support.webp"
   },
   {
     "id": "C016",
@@ -248,7 +248,7 @@
     "hasBackFace": false,
     "pt": "3/1",
     "colorIndicator": null,
-    "fileName": "C016_zion_volunteer.png"
+    "fileName": "C016_zion_volunteer.webp"
   },
   {
     "id": "C017",
@@ -268,7 +268,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C017_forceful_disarmament.png"
+    "fileName": "C017_forceful_disarmament.webp"
   },
   {
     "id": "C018",
@@ -285,7 +285,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C018_captain_s_speech.png"
+    "fileName": "C018_captain_s_speech.webp"
   },
   {
     "id": "C019",
@@ -302,7 +302,7 @@
     "hasBackFace": true,
     "pt": "1/4",
     "colorIndicator": null,
-    "fileName": "C019a_peace_advocate_front.png"
+    "fileName": "C019a_peace_advocate_front.webp"
   },
   {
     "id": "C019",
@@ -321,7 +321,7 @@
     "hasBackFace": false,
     "pt": "2/4",
     "colorIndicator": "w",
-    "fileName": "C019b_system_guardian_back.png"
+    "fileName": "C019b_system_guardian_back.webp"
   },
   {
     "id": "U001",
@@ -339,7 +339,7 @@
     "hasBackFace": false,
     "pt": "2/2",
     "colorIndicator": null,
-    "fileName": "U001_guardian_of_the_future.png"
+    "fileName": "U001_guardian_of_the_future.webp"
   },
   {
     "id": "U002",
@@ -356,7 +356,7 @@
     "hasBackFace": false,
     "pt": "3/2",
     "colorIndicator": null,
-    "fileName": "U002_doomed_duo.png"
+    "fileName": "U002_doomed_duo.webp"
   },
   {
     "id": "U003",
@@ -374,7 +374,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U003_communal_unity.png"
+    "fileName": "U003_communal_unity.webp"
   },
   {
     "id": "U004",
@@ -391,7 +391,7 @@
     "hasBackFace": false,
     "pt": "2/2",
     "colorIndicator": null,
-    "fileName": "U004_scrap_metal_tactician.png"
+    "fileName": "U004_scrap_metal_tactician.webp"
   },
   {
     "id": "U005",
@@ -408,7 +408,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U005_weapon_drop.png"
+    "fileName": "U005_weapon_drop.webp"
   },
   {
     "id": "U006",
@@ -426,7 +426,7 @@
     "hasBackFace": false,
     "pt": "2/2",
     "colorIndicator": null,
-    "fileName": "U006_zion_drill_sergeant.png"
+    "fileName": "U006_zion_drill_sergeant.webp"
   },
   {
     "id": "U007",
@@ -444,7 +444,7 @@
     "hasBackFace": true,
     "pt": "1/1",
     "colorIndicator": null,
-    "fileName": "U007a_restless_sleeper_front.png"
+    "fileName": "U007a_restless_sleeper_front.webp"
   },
   {
     "id": "U007",
@@ -462,7 +462,7 @@
     "hasBackFace": false,
     "pt": "3/2",
     "colorIndicator": "w",
-    "fileName": "U007b_awakened_rebel_back.png"
+    "fileName": "U007b_awakened_rebel_back.webp"
   },
   {
     "id": "U008",
@@ -479,7 +479,7 @@
     "hasBackFace": false,
     "pt": "2/3",
     "colorIndicator": null,
-    "fileName": "U008_life_celebrant.png"
+    "fileName": "U008_life_celebrant.webp"
   },
   {
     "id": "U009",
@@ -497,7 +497,7 @@
     "hasBackFace": false,
     "pt": "3/4",
     "colorIndicator": null,
-    "fileName": "U009_morpheus__seeker_of_potential.png"
+    "fileName": "U009_morpheus__seeker_of_potential.webp"
   },
   {
     "id": "U010",
@@ -515,7 +515,7 @@
     "hasBackFace": true,
     "pt": "1/1",
     "colorIndicator": null,
-    "fileName": "U010a_field_medic_front.png"
+    "fileName": "U010a_field_medic_front.webp"
   },
   {
     "id": "U010",
@@ -534,7 +534,7 @@
     "hasBackFace": false,
     "pt": "1/2",
     "colorIndicator": "w",
-    "fileName": "U010b_system_mender_back.png"
+    "fileName": "U010b_system_mender_back.webp"
   },
   {
     "id": "U011",
@@ -553,7 +553,7 @@
     "hasBackFace": false,
     "pt": "2/4",
     "colorIndicator": null,
-    "fileName": "U011_hoversuit_striker.png"
+    "fileName": "U011_hoversuit_striker.webp"
   },
   {
     "id": "U012",
@@ -571,7 +571,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U012_disposal_subroutine.png"
+    "fileName": "U012_disposal_subroutine.webp"
   },
   {
     "id": "U013",
@@ -588,7 +588,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U013_extraction_mission.png"
+    "fileName": "U013_extraction_mission.webp"
   },
   {
     "id": "U014",
@@ -605,7 +605,7 @@
     "hasBackFace": false,
     "pt": "2/1",
     "colorIndicator": null,
-    "fileName": "U014_youthful_welder.png"
+    "fileName": "U014_youthful_welder.webp"
   },
   {
     "id": "U015",
@@ -623,7 +623,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U015_stand_together.png"
+    "fileName": "U015_stand_together.webp"
   },
   {
     "id": "R001",
@@ -643,7 +643,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "R001_emergency_protocol.png"
+    "fileName": "R001_emergency_protocol.webp"
   },
   {
     "id": "R002",
@@ -660,7 +660,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "R002_grid_collapse.png"
+    "fileName": "R002_grid_collapse.webp"
   },
   {
     "id": "R003",
@@ -678,7 +678,7 @@
     "hasBackFace": true,
     "pt": "2/2",
     "colorIndicator": null,
-    "fileName": "R003a_switch__faithful_defender_front.png"
+    "fileName": "R003a_switch__faithful_defender_front.webp"
   },
   {
     "id": "R003",
@@ -698,7 +698,7 @@
     "hasBackFace": false,
     "pt": "2/2",
     "colorIndicator": "w",
-    "fileName": "R003b_switch__digital_guardian_back.png"
+    "fileName": "R003b_switch__digital_guardian_back.webp"
   },
   {
     "id": "R004",
@@ -715,7 +715,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "R004_guns__lots_of_guns_.png"
+    "fileName": "R004_guns__lots_of_guns_.webp"
   },
   {
     "id": "R005",
@@ -733,7 +733,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "R005_rooftop_rescue.png"
+    "fileName": "R005_rooftop_rescue.webp"
   },
   {
     "id": "R006",
@@ -751,7 +751,7 @@
     "hasBackFace": false,
     "pt": "3/3",
     "colorIndicator": null,
-    "fileName": "R006_zion_frontline_hero.png"
+    "fileName": "R006_zion_frontline_hero.webp"
   },
   {
     "id": "R007",
@@ -769,7 +769,7 @@
     "hasBackFace": false,
     "pt": "2/4",
     "colorIndicator": null,
-    "fileName": "R007_escape_tactician.png"
+    "fileName": "R007_escape_tactician.webp"
   },
   {
     "id": "R008",
@@ -788,7 +788,7 @@
     "hasBackFace": true,
     "pt": "2/3",
     "colorIndicator": null,
-    "fileName": "R008a_trinity__tactical_leader_front.png"
+    "fileName": "R008a_trinity__tactical_leader_front.webp"
   },
   {
     "id": "R008",
@@ -808,7 +808,7 @@
     "hasBackFace": false,
     "pt": "3/3",
     "colorIndicator": "wr",
-    "fileName": "R008b_trinity__digital_savior_back.png"
+    "fileName": "R008b_trinity__digital_savior_back.webp"
   },
   {
     "id": "M01",
@@ -826,7 +826,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "M01_the_truce.png"
+    "fileName": "M01_the_truce.webp"
   },
   {
     "id": "M08",
@@ -844,7 +844,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "M08_weapons_cache.png"
+    "fileName": "M08_weapons_cache.webp"
   },
   {
     "id": "C030",
@@ -863,7 +863,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C030_follow_the_white_rabbit.png"
+    "fileName": "C030_follow_the_white_rabbit.webp"
   },
   {
     "id": "C031",
@@ -881,7 +881,7 @@
     "hasBackFace": true,
     "pt": "1/1",
     "colorIndicator": null,
-    "fileName": "C031a_code_hack_splicer_front.png"
+    "fileName": "C031a_code_hack_splicer_front.webp"
   },
   {
     "id": "C031",
@@ -900,7 +900,7 @@
     "hasBackFace": false,
     "pt": "2/1",
     "colorIndicator": "u",
-    "fileName": "C031b_deep_dive_hacker_back.png"
+    "fileName": "C031b_deep_dive_hacker_back.webp"
   },
   {
     "id": "C032",
@@ -918,7 +918,7 @@
     "hasBackFace": true,
     "pt": "1/3",
     "colorIndicator": null,
-    "fileName": "C032a_keymaker_s_guide_front.png"
+    "fileName": "C032a_keymaker_s_guide_front.webp"
   },
   {
     "id": "C032",
@@ -937,7 +937,7 @@
     "hasBackFace": false,
     "pt": "2/2",
     "colorIndicator": "u",
-    "fileName": "C032b_backdoor_accessor_back.png"
+    "fileName": "C032b_backdoor_accessor_back.webp"
   },
   {
     "id": "C035",
@@ -956,7 +956,7 @@
     "hasBackFace": false,
     "pt": "3/2",
     "colorIndicator": null,
-    "fileName": "C035_data_courier.png"
+    "fileName": "C035_data_courier.webp"
   },
   {
     "id": "C037",
@@ -974,7 +974,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C037_compile_error.png"
+    "fileName": "C037_compile_error.webp"
   },
   {
     "id": "C039",
@@ -991,7 +991,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C039_physics_override.png"
+    "fileName": "C039_physics_override.webp"
   },
   {
     "id": "C040",
@@ -1009,7 +1009,7 @@
     "hasBackFace": false,
     "pt": "3/2",
     "colorIndicator": null,
-    "fileName": "C040_system_patcher.png"
+    "fileName": "C040_system_patcher.webp"
   },
   {
     "id": "C041",
@@ -1026,7 +1026,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C041_rapid_learning.png"
+    "fileName": "C041_rapid_learning.webp"
   },
   {
     "id": "C042",
@@ -1043,7 +1043,7 @@
     "hasBackFace": false,
     "pt": "1/4",
     "colorIndicator": null,
-    "fileName": "C042_deep_web_miner.png"
+    "fileName": "C042_deep_web_miner.webp"
   },
   {
     "id": "C043",
@@ -1060,7 +1060,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C043_access_denied.png"
+    "fileName": "C043_access_denied.webp"
   },
   {
     "id": "C044",
@@ -1080,7 +1080,7 @@
     "hasBackFace": false,
     "pt": "2/5",
     "colorIndicator": null,
-    "fileName": "C044_logic_stream_serpent.png"
+    "fileName": "C044_logic_stream_serpent.webp"
   },
   {
     "id": "C045",
@@ -1098,7 +1098,7 @@
     "hasBackFace": false,
     "pt": "3/2",
     "colorIndicator": null,
-    "fileName": "C045_code_prowler.png"
+    "fileName": "C045_code_prowler.webp"
   },
   {
     "id": "C046",
@@ -1117,7 +1117,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C046_take_the_blue_pill.png"
+    "fileName": "C046_take_the_blue_pill.webp"
   },
   {
     "id": "C047",
@@ -1137,7 +1137,7 @@
     "hasBackFace": false,
     "pt": "0/4",
     "colorIndicator": null,
-    "fileName": "C047_archive_interface.png"
+    "fileName": "C047_archive_interface.webp"
   },
   {
     "id": "C048",
@@ -1154,7 +1154,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C048_glitch_trap.png"
+    "fileName": "C048_glitch_trap.webp"
   },
   {
     "id": "U020",
@@ -1173,7 +1173,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U020_code_freeze.png"
+    "fileName": "U020_code_freeze.webp"
   },
   {
     "id": "U021",
@@ -1193,7 +1193,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U021_recursive_search.png"
+    "fileName": "U021_recursive_search.webp"
   },
   {
     "id": "U022",
@@ -1210,7 +1210,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U022_reality_bend.png"
+    "fileName": "U022_reality_bend.webp"
   },
   {
     "id": "U023",
@@ -1227,7 +1227,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U023_subroutine_optimization.png"
+    "fileName": "U023_subroutine_optimization.webp"
   },
   {
     "id": "U024",
@@ -1246,7 +1246,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U024_profile_erasure.png"
+    "fileName": "U024_profile_erasure.webp"
   },
   {
     "id": "U025",
@@ -1264,7 +1264,7 @@
     "hasBackFace": false,
     "pt": "1/3",
     "colorIndicator": null,
-    "fileName": "U025_data_harvester.png"
+    "fileName": "U025_data_harvester.webp"
   },
   {
     "id": "U026",
@@ -1281,7 +1281,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U026_fact_or_fiction.png"
+    "fileName": "U026_fact_or_fiction.webp"
   },
   {
     "id": "U027",
@@ -1299,7 +1299,7 @@
     "hasBackFace": true,
     "pt": "1/2",
     "colorIndicator": null,
-    "fileName": "U027a_hardline_searcher_front.png"
+    "fileName": "U027a_hardline_searcher_front.webp"
   },
   {
     "id": "U027",
@@ -1319,7 +1319,7 @@
     "hasBackFace": false,
     "pt": "2/3",
     "colorIndicator": "u",
-    "fileName": "U027b_data_stream_surfer_back.png"
+    "fileName": "U027b_data_stream_surfer_back.webp"
   },
   {
     "id": "U028",
@@ -1338,7 +1338,7 @@
     "hasBackFace": false,
     "pt": "1/2",
     "colorIndicator": null,
-    "fileName": "U028_surveillance_agent.png"
+    "fileName": "U028_surveillance_agent.webp"
   },
   {
     "id": "U029",
@@ -1357,7 +1357,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U029_viral_overwrite.png"
+    "fileName": "U029_viral_overwrite.webp"
   },
   {
     "id": "U030",
@@ -1375,7 +1375,7 @@
     "hasBackFace": false,
     "pt": "2/1",
     "colorIndicator": null,
-    "fileName": "U030_subroutine_analyst.png"
+    "fileName": "U030_subroutine_analyst.webp"
   },
   {
     "id": "U031",
@@ -1392,7 +1392,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U031_copy_and_paste.png"
+    "fileName": "U031_copy_and_paste.webp"
   },
   {
     "id": "U032",
@@ -1411,7 +1411,7 @@
     "hasBackFace": false,
     "pt": "2/1",
     "colorIndicator": null,
-    "fileName": "U032_local_beat_cop.png"
+    "fileName": "U032_local_beat_cop.webp"
   },
   {
     "id": "U033",
@@ -1430,7 +1430,7 @@
     "hasBackFace": false,
     "pt": "2/1",
     "colorIndicator": null,
-    "fileName": "U033_link_monitor.png"
+    "fileName": "U033_link_monitor.webp"
   },
   {
     "id": "U035",
@@ -1448,7 +1448,7 @@
     "hasBackFace": true,
     "pt": "2/3",
     "colorIndicator": null,
-    "fileName": "U035a_broadcast_intruder_front.png"
+    "fileName": "U035a_broadcast_intruder_front.webp"
   },
   {
     "id": "U035",
@@ -1467,7 +1467,7 @@
     "hasBackFace": false,
     "pt": "3/2",
     "colorIndicator": "u",
-    "fileName": "U035b_pirate_signal_back.png"
+    "fileName": "U035b_pirate_signal_back.webp"
   },
   {
     "id": "R021",
@@ -1487,7 +1487,7 @@
     "hasBackFace": false,
     "pt": "2/2",
     "colorIndicator": null,
-    "fileName": "R021_code_runner.png"
+    "fileName": "R021_code_runner.webp"
   },
   {
     "id": "R022",
@@ -1505,7 +1505,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "R022_residual_self_image.png"
+    "fileName": "R022_residual_self_image.webp"
   },
   {
     "id": "R023",
@@ -1524,7 +1524,7 @@
     "hasBackFace": false,
     "pt": "1/3",
     "colorIndicator": null,
-    "fileName": "R023_the_keymaker.png"
+    "fileName": "R023_the_keymaker.webp"
   },
   {
     "id": "R024",
@@ -1543,7 +1543,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "R024_paradise_failed.png"
+    "fileName": "R024_paradise_failed.webp"
   },
   {
     "id": "R025",
@@ -1562,7 +1562,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "R025_confiscation_coup.png"
+    "fileName": "R025_confiscation_coup.webp"
   },
   {
     "id": "R026",
@@ -1581,7 +1581,7 @@
     "hasBackFace": false,
     "pt": "1/2",
     "colorIndicator": null,
-    "fileName": "R026_thomas_anderson.png"
+    "fileName": "R026_thomas_anderson.webp"
   },
   {
     "id": "R027",
@@ -1598,7 +1598,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "R027_there_is_no_spoon.png"
+    "fileName": "R027_there_is_no_spoon.webp"
   },
   {
     "id": "R028",
@@ -1618,7 +1618,7 @@
     "hasBackFace": false,
     "pt": "3/4",
     "colorIndicator": null,
-    "fileName": "R028_seraph__guardian_of_the_oracle.png"
+    "fileName": "R028_seraph__guardian_of_the_oracle.webp"
   },
   {
     "id": "M02",
@@ -1638,7 +1638,7 @@
     "hasBackFace": false,
     "pt": "2/3",
     "colorIndicator": null,
-    "fileName": "M02_the_analyst.png"
+    "fileName": "M02_the_analyst.webp"
   },
   {
     "id": "M04",
@@ -1659,7 +1659,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "M04_see_the_matrix.png"
+    "fileName": "M04_see_the_matrix.webp"
   },
   {
     "id": "C060",
@@ -1678,7 +1678,7 @@
     "hasBackFace": false,
     "pt": "3/4",
     "colorIndicator": null,
-    "fileName": "C060_battery_farm_cultivator.png"
+    "fileName": "C060_battery_farm_cultivator.webp"
   },
   {
     "id": "C061",
@@ -1697,7 +1697,7 @@
     "hasBackFace": false,
     "pt": "1/1",
     "colorIndicator": null,
-    "fileName": "C061_disposable_informant.png"
+    "fileName": "C061_disposable_informant.webp"
   },
   {
     "id": "C062",
@@ -1716,7 +1716,7 @@
     "hasBackFace": false,
     "pt": "2/1",
     "colorIndicator": null,
-    "fileName": "C062_glitched_citizen.png"
+    "fileName": "C062_glitched_citizen.webp"
   },
   {
     "id": "C063",
@@ -1733,7 +1733,7 @@
     "hasBackFace": false,
     "pt": "2/3",
     "colorIndicator": null,
-    "fileName": "C063_pod_harvester.png"
+    "fileName": "C063_pod_harvester.webp"
   },
   {
     "id": "C065",
@@ -1751,7 +1751,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C065_terminal_extraction.png"
+    "fileName": "C065_terminal_extraction.webp"
   },
   {
     "id": "C066",
@@ -1769,7 +1769,7 @@
     "hasBackFace": false,
     "pt": "1/1",
     "colorIndicator": null,
-    "fileName": "C066_search_protocol_bot.png"
+    "fileName": "C066_search_protocol_bot.webp"
   },
   {
     "id": "C068",
@@ -1786,7 +1786,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C068_merovingian_s_indulgence.png"
+    "fileName": "C068_merovingian_s_indulgence.webp"
   },
   {
     "id": "C070",
@@ -1803,7 +1803,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C070_code_siphon.png"
+    "fileName": "C070_code_siphon.webp"
   },
   {
     "id": "C071",
@@ -1822,7 +1822,7 @@
     "hasBackFace": false,
     "pt": "2/3",
     "colorIndicator": null,
-    "fileName": "C071_system_parasite.png"
+    "fileName": "C071_system_parasite.webp"
   },
   {
     "id": "C072",
@@ -1840,7 +1840,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C072_reinitialize_soul.png"
+    "fileName": "C072_reinitialize_soul.webp"
   },
   {
     "id": "C073",
@@ -1858,7 +1858,7 @@
     "hasBackFace": false,
     "pt": "4/5",
     "colorIndicator": null,
-    "fileName": "C073_sewer_dredger.png"
+    "fileName": "C073_sewer_dredger.webp"
   },
   {
     "id": "C074",
@@ -1875,7 +1875,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C074_mind_rot_protocol.png"
+    "fileName": "C074_mind_rot_protocol.webp"
   },
   {
     "id": "C076",
@@ -1894,7 +1894,7 @@
     "hasBackFace": false,
     "pt": "1/3",
     "colorIndicator": null,
-    "fileName": "C076_chateau_vampire.png"
+    "fileName": "C076_chateau_vampire.webp"
   },
   {
     "id": "C077",
@@ -1912,7 +1912,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C077_desperate_insight.png"
+    "fileName": "C077_desperate_insight.webp"
   },
   {
     "id": "C078",
@@ -1930,7 +1930,7 @@
     "hasBackFace": false,
     "pt": "1/4",
     "colorIndicator": null,
-    "fileName": "C078_blood_fuel_converter.png"
+    "fileName": "C078_blood_fuel_converter.webp"
   },
   {
     "id": "U040",
@@ -1948,7 +1948,7 @@
     "hasBackFace": false,
     "pt": "2/1",
     "colorIndicator": null,
-    "fileName": "U040_recycled_data.png"
+    "fileName": "U040_recycled_data.webp"
   },
   {
     "id": "U041",
@@ -1966,7 +1966,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U041_system_purge.png"
+    "fileName": "U041_system_purge.webp"
   },
   {
     "id": "U042",
@@ -1985,7 +1985,7 @@
     "hasBackFace": false,
     "pt": "2/1",
     "colorIndicator": null,
-    "fileName": "U042_information_leech.png"
+    "fileName": "U042_information_leech.webp"
   },
   {
     "id": "U043",
@@ -2003,7 +2003,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U043_waste_management.png"
+    "fileName": "U043_waste_management.webp"
   },
   {
     "id": "U044",
@@ -2021,7 +2021,7 @@
     "hasBackFace": false,
     "pt": "4/2",
     "colorIndicator": null,
-    "fileName": "U044_abel__chateau_bouncer.png"
+    "fileName": "U044_abel__chateau_bouncer.webp"
   },
   {
     "id": "U045",
@@ -2040,7 +2040,7 @@
     "hasBackFace": false,
     "pt": "2/3",
     "colorIndicator": null,
-    "fileName": "U045_meter_reader.png"
+    "fileName": "U045_meter_reader.webp"
   },
   {
     "id": "U046",
@@ -2057,7 +2057,7 @@
     "hasBackFace": false,
     "pt": "2/2",
     "colorIndicator": null,
-    "fileName": "U046_incubation_overseer.png"
+    "fileName": "U046_incubation_overseer.webp"
   },
   {
     "id": "U047",
@@ -2075,7 +2075,7 @@
     "hasBackFace": false,
     "pt": "2/2",
     "colorIndicator": null,
-    "fileName": "U047_machine_city_enforcer.png"
+    "fileName": "U047_machine_city_enforcer.webp"
   },
   {
     "id": "U049",
@@ -2093,7 +2093,7 @@
     "hasBackFace": false,
     "pt": "3/2",
     "colorIndicator": null,
-    "fileName": "U049_biomatter_repurposer.png"
+    "fileName": "U049_biomatter_repurposer.webp"
   },
   {
     "id": "U050",
@@ -2111,7 +2111,7 @@
     "hasBackFace": false,
     "pt": "3/3",
     "colorIndicator": null,
-    "fileName": "U050_sentinel_scavenger.png"
+    "fileName": "U050_sentinel_scavenger.webp"
   },
   {
     "id": "U051",
@@ -2129,7 +2129,7 @@
     "hasBackFace": true,
     "pt": "2/2",
     "colorIndicator": null,
-    "fileName": "U051a_unplugged_operative_front.png"
+    "fileName": "U051a_unplugged_operative_front.webp"
   },
   {
     "id": "U051",
@@ -2148,7 +2148,7 @@
     "hasBackFace": false,
     "pt": "3/2",
     "colorIndicator": "b",
-    "fileName": "U051b_shadow_network_agent_back.png"
+    "fileName": "U051b_shadow_network_agent_back.webp"
   },
   {
     "id": "U052",
@@ -2167,7 +2167,7 @@
     "hasBackFace": false,
     "pt": "3/3",
     "colorIndicator": null,
-    "fileName": "U052_agent_brown__enforcer.png"
+    "fileName": "U052_agent_brown__enforcer.webp"
   },
   {
     "id": "U053",
@@ -2184,7 +2184,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U053_inevitable_deletion.png"
+    "fileName": "U053_inevitable_deletion.webp"
   },
   {
     "id": "U054",
@@ -2203,7 +2203,7 @@
     "hasBackFace": false,
     "pt": "2/1",
     "colorIndicator": null,
-    "fileName": "U054_unplugged_neophyte.png"
+    "fileName": "U054_unplugged_neophyte.webp"
   },
   {
     "id": "U055",
@@ -2221,7 +2221,7 @@
     "hasBackFace": false,
     "pt": "2/2",
     "colorIndicator": null,
-    "fileName": "U055_sentinel_fabricator.png"
+    "fileName": "U055_sentinel_fabricator.webp"
   },
   {
     "id": "R040",
@@ -2240,7 +2240,7 @@
     "hasBackFace": false,
     "pt": "2/3",
     "colorIndicator": null,
-    "fileName": "R040_sentinel_swarm.png"
+    "fileName": "R040_sentinel_swarm.webp"
   },
   {
     "id": "R041",
@@ -2259,7 +2259,7 @@
     "hasBackFace": false,
     "pt": "2/5",
     "colorIndicator": null,
-    "fileName": "R041_cain__loyal_exile.png"
+    "fileName": "R041_cain__loyal_exile.webp"
   },
   {
     "id": "R042",
@@ -2277,7 +2277,7 @@
     "hasBackFace": false,
     "pt": "2/3",
     "colorIndicator": null,
-    "fileName": "R042_the_trainman.png"
+    "fileName": "R042_the_trainman.webp"
   },
   {
     "id": "R043",
@@ -2296,7 +2296,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "R043_scorched_skies.png"
+    "fileName": "R043_scorched_skies.webp"
   },
   {
     "id": "R044",
@@ -2314,7 +2314,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "R044_death_harvest_protocol.png"
+    "fileName": "R044_death_harvest_protocol.webp"
   },
   {
     "id": "R045",
@@ -2331,7 +2331,7 @@
     "hasBackFace": true,
     "pt": "1/1",
     "colorIndicator": null,
-    "fileName": "R045a_copper_top_rebel_front.png"
+    "fileName": "R045a_copper_top_rebel_front.webp"
   },
   {
     "id": "R045",
@@ -2350,7 +2350,7 @@
     "hasBackFace": false,
     "pt": "3/3",
     "colorIndicator": "b",
-    "fileName": "R045b_unshackled_virus_back.png"
+    "fileName": "R045b_unshackled_virus_back.webp"
   },
   {
     "id": "R046",
@@ -2368,7 +2368,7 @@
     "hasBackFace": false,
     "pt": "4/4",
     "colorIndicator": null,
-    "fileName": "R046_harvester_unit.png"
+    "fileName": "R046_harvester_unit.webp"
   },
   {
     "id": "R047",
@@ -2386,7 +2386,7 @@
     "hasBackFace": false,
     "pt": "3/2",
     "colorIndicator": null,
-    "fileName": "R047_bane__sleeper_agent.png"
+    "fileName": "R047_bane__sleeper_agent.webp"
   },
   {
     "id": "M05",
@@ -2403,7 +2403,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "M05_nightmare_matrix.png"
+    "fileName": "M05_nightmare_matrix.webp"
   },
   {
     "id": "C090",
@@ -2420,7 +2420,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C090_electrobolt.png"
+    "fileName": "C090_electrobolt.webp"
   },
   {
     "id": "C091",
@@ -2437,7 +2437,7 @@
     "hasBackFace": false,
     "pt": "1/3",
     "colorIndicator": null,
-    "fileName": "C091_signal_hijacker.png"
+    "fileName": "C091_signal_hijacker.webp"
   },
   {
     "id": "C092",
@@ -2454,7 +2454,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C092_memory_wipe.png"
+    "fileName": "C092_memory_wipe.webp"
   },
   {
     "id": "C093",
@@ -2472,7 +2472,7 @@
     "hasBackFace": false,
     "pt": "2/3",
     "colorIndicator": null,
-    "fileName": "C093_static_charged_hacker.png"
+    "fileName": "C093_static_charged_hacker.webp"
   },
   {
     "id": "C095",
@@ -2490,7 +2490,7 @@
     "hasBackFace": true,
     "pt": "2/1",
     "colorIndicator": null,
-    "fileName": "C095a_avid_marksman_front.png"
+    "fileName": "C095a_avid_marksman_front.webp"
   },
   {
     "id": "C095",
@@ -2509,7 +2509,7 @@
     "hasBackFace": false,
     "pt": "2/2",
     "colorIndicator": "r",
-    "fileName": "C095b_expert_sniper_back.png"
+    "fileName": "C095b_expert_sniper_back.webp"
   },
   {
     "id": "C096",
@@ -2528,7 +2528,7 @@
     "hasBackFace": false,
     "pt": "4/3",
     "colorIndicator": null,
-    "fileName": "C096_zealous_jammer.png"
+    "fileName": "C096_zealous_jammer.webp"
   },
   {
     "id": "C098",
@@ -2545,7 +2545,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C098_lock_and_load.png"
+    "fileName": "C098_lock_and_load.webp"
   },
   {
     "id": "C100",
@@ -2563,7 +2563,7 @@
     "hasBackFace": false,
     "pt": "1/1",
     "colorIndicator": null,
-    "fileName": "C100_explosive_drone.png"
+    "fileName": "C100_explosive_drone.webp"
   },
   {
     "id": "C101",
@@ -2582,7 +2582,7 @@
     "hasBackFace": false,
     "pt": "6/4",
     "colorIndicator": null,
-    "fileName": "C101_dockside_loader.png"
+    "fileName": "C101_dockside_loader.webp"
   },
   {
     "id": "C102",
@@ -2599,7 +2599,7 @@
     "hasBackFace": false,
     "pt": "5/4",
     "colorIndicator": null,
-    "fileName": "C102_sentinel_breaker.png"
+    "fileName": "C102_sentinel_breaker.webp"
   },
   {
     "id": "C103",
@@ -2617,7 +2617,7 @@
     "hasBackFace": false,
     "pt": "3/2",
     "colorIndicator": null,
-    "fileName": "C103_magma_code_brawler.png"
+    "fileName": "C103_magma_code_brawler.webp"
   },
   {
     "id": "C104",
@@ -2635,7 +2635,7 @@
     "hasBackFace": false,
     "pt": "4/2",
     "colorIndicator": null,
-    "fileName": "C104_zion_shocktrooper.png"
+    "fileName": "C104_zion_shocktrooper.webp"
   },
   {
     "id": "C106",
@@ -2654,7 +2654,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C106_slag_melt.png"
+    "fileName": "C106_slag_melt.webp"
   },
   {
     "id": "C108",
@@ -2671,7 +2671,7 @@
     "hasBackFace": false,
     "pt": "2/2",
     "colorIndicator": null,
-    "fileName": "C108_independent_trader.png"
+    "fileName": "C108_independent_trader.webp"
   },
   {
     "id": "C158",
@@ -2689,7 +2689,7 @@
     "hasBackFace": false,
     "pt": "5/3",
     "colorIndicator": null,
-    "fileName": "C158_combat_hovercraft.png"
+    "fileName": "C158_combat_hovercraft.webp"
   },
   {
     "id": "U060",
@@ -2708,7 +2708,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U060_take_the_red_pill.png"
+    "fileName": "U060_take_the_red_pill.webp"
   },
   {
     "id": "U061",
@@ -2725,7 +2725,7 @@
     "hasBackFace": false,
     "pt": "2/3",
     "colorIndicator": null,
-    "fileName": "U061_munitions_specialist.png"
+    "fileName": "U061_munitions_specialist.webp"
   },
   {
     "id": "U062",
@@ -2742,7 +2742,7 @@
     "hasBackFace": false,
     "pt": "2/3",
     "colorIndicator": null,
-    "fileName": "U062_surge_channeler.png"
+    "fileName": "U062_surge_channeler.webp"
   },
   {
     "id": "U063",
@@ -2762,7 +2762,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U063_overclock.png"
+    "fileName": "U063_overclock.webp"
   },
   {
     "id": "U064",
@@ -2781,7 +2781,7 @@
     "hasBackFace": false,
     "pt": "2/2",
     "colorIndicator": null,
-    "fileName": "U064_akimbo_specialist.png"
+    "fileName": "U064_akimbo_specialist.webp"
   },
   {
     "id": "U065",
@@ -2798,7 +2798,7 @@
     "hasBackFace": false,
     "pt": "3/2",
     "colorIndicator": null,
-    "fileName": "U065_turret_maniac.png"
+    "fileName": "U065_turret_maniac.webp"
   },
   {
     "id": "U066",
@@ -2817,7 +2817,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U066_channeled_surge.png"
+    "fileName": "U066_channeled_surge.webp"
   },
   {
     "id": "U067",
@@ -2835,7 +2835,7 @@
     "hasBackFace": true,
     "pt": "2/1",
     "colorIndicator": null,
-    "fileName": "U067a_adrenaline_junkie_front.png"
+    "fileName": "U067a_adrenaline_junkie_front.webp"
   },
   {
     "id": "U067",
@@ -2854,7 +2854,7 @@
     "hasBackFace": false,
     "pt": "3/1",
     "colorIndicator": "r",
-    "fileName": "U067b_bullet_hose_avatar_back.png"
+    "fileName": "U067b_bullet_hose_avatar_back.webp"
   },
   {
     "id": "U068",
@@ -2871,7 +2871,7 @@
     "hasBackFace": false,
     "pt": "1/3",
     "colorIndicator": null,
-    "fileName": "U068_conduit_overloader.png"
+    "fileName": "U068_conduit_overloader.webp"
   },
   {
     "id": "U069",
@@ -2888,7 +2888,7 @@
     "hasBackFace": false,
     "pt": "3/2",
     "colorIndicator": null,
-    "fileName": "U069_volatile_fabricator.png"
+    "fileName": "U069_volatile_fabricator.webp"
   },
   {
     "id": "U070",
@@ -2906,7 +2906,7 @@
     "hasBackFace": false,
     "pt": "4/3",
     "colorIndicator": null,
-    "fileName": "U070_sentinel_charger.png"
+    "fileName": "U070_sentinel_charger.webp"
   },
   {
     "id": "U071",
@@ -2925,7 +2925,7 @@
     "hasBackFace": false,
     "pt": "4/3",
     "colorIndicator": null,
-    "fileName": "U071_draconic_sentinel.png"
+    "fileName": "U071_draconic_sentinel.webp"
   },
   {
     "id": "U072",
@@ -2943,7 +2943,7 @@
     "hasBackFace": false,
     "pt": "2/3",
     "colorIndicator": null,
-    "fileName": "U072_overclocking_hacker.png"
+    "fileName": "U072_overclocking_hacker.webp"
   },
   {
     "id": "U073",
@@ -2961,7 +2961,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U073_righteous_charge.png"
+    "fileName": "U073_righteous_charge.webp"
   },
   {
     "id": "U074",
@@ -2979,7 +2979,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U074_shrapnel_ejection.png"
+    "fileName": "U074_shrapnel_ejection.webp"
   },
   {
     "id": "R060",
@@ -2997,7 +2997,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "R060_system_override.png"
+    "fileName": "R060_system_override.webp"
   },
   {
     "id": "R061",
@@ -3016,7 +3016,7 @@
     "hasBackFace": false,
     "pt": "3/2",
     "colorIndicator": null,
-    "fileName": "R061_hunter_killer_sentinel.png"
+    "fileName": "R061_hunter_killer_sentinel.webp"
   },
   {
     "id": "R062",
@@ -3034,7 +3034,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "R062_emp_blast.png"
+    "fileName": "R062_emp_blast.webp"
   },
   {
     "id": "R063",
@@ -3053,7 +3053,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "R063_the_machine_war.png"
+    "fileName": "R063_the_machine_war.webp"
   },
   {
     "id": "R064",
@@ -3071,7 +3071,7 @@
     "hasBackFace": false,
     "pt": "2/2",
     "colorIndicator": null,
-    "fileName": "R064_cypher__reality_skeptic.png"
+    "fileName": "R064_cypher__reality_skeptic.webp"
   },
   {
     "id": "R067",
@@ -3089,7 +3089,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "R067_dynavolt_core.png"
+    "fileName": "R067_dynavolt_core.webp"
   },
   {
     "id": "R065",
@@ -3109,7 +3109,7 @@
     "hasBackFace": false,
     "pt": "1/1",
     "colorIndicator": null,
-    "fileName": "R065_the_red_woman.png"
+    "fileName": "R065_the_red_woman.webp"
   },
   {
     "id": "R069",
@@ -3129,7 +3129,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "R069_electrical_burst.png"
+    "fileName": "R069_electrical_burst.webp"
   },
   {
     "id": "M06",
@@ -3147,7 +3147,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "M06_system_instability.png"
+    "fileName": "M06_system_instability.webp"
   },
   {
     "id": "M07",
@@ -3165,7 +3165,7 @@
     "hasBackFace": false,
     "pt": "3/2",
     "colorIndicator": null,
-    "fileName": "M07_trinity__combat_driver.png"
+    "fileName": "M07_trinity__combat_driver.webp"
   },
   {
     "id": "C120",
@@ -3182,7 +3182,7 @@
     "hasBackFace": false,
     "pt": "4/3",
     "colorIndicator": null,
-    "fileName": "C120_apu_operator.png"
+    "fileName": "C120_apu_operator.webp"
   },
   {
     "id": "C121",
@@ -3200,7 +3200,7 @@
     "hasBackFace": false,
     "pt": "1/1",
     "colorIndicator": null,
-    "fileName": "C121_bio_metric_technician.png"
+    "fileName": "C121_bio_metric_technician.webp"
   },
   {
     "id": "C122",
@@ -3219,7 +3219,7 @@
     "hasBackFace": false,
     "pt": "2/1",
     "colorIndicator": null,
-    "fileName": "C122_exterminator_jammer.png"
+    "fileName": "C122_exterminator_jammer.webp"
   },
   {
     "id": "C125",
@@ -3236,7 +3236,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C125_sift_through_rubble.png"
+    "fileName": "C125_sift_through_rubble.webp"
   },
   {
     "id": "C126",
@@ -3253,7 +3253,7 @@
     "hasBackFace": false,
     "pt": "3/2",
     "colorIndicator": null,
-    "fileName": "C126_rust_plague_shaman.png"
+    "fileName": "C126_rust_plague_shaman.webp"
   },
   {
     "id": "C127",
@@ -3271,7 +3271,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C127_coordinated_takedown.png"
+    "fileName": "C127_coordinated_takedown.webp"
   },
   {
     "id": "C129",
@@ -3290,7 +3290,7 @@
     "hasBackFace": false,
     "pt": "2/1",
     "colorIndicator": null,
-    "fileName": "C129_dojo_program.png"
+    "fileName": "C129_dojo_program.webp"
   },
   {
     "id": "C131",
@@ -3307,7 +3307,7 @@
     "hasBackFace": false,
     "pt": "3/3",
     "colorIndicator": null,
-    "fileName": "C131_teachable_pupil.png"
+    "fileName": "C131_teachable_pupil.webp"
   },
   {
     "id": "C132",
@@ -3325,7 +3325,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C132_unlikely_growth.png"
+    "fileName": "C132_unlikely_growth.webp"
   },
   {
     "id": "C133",
@@ -3343,7 +3343,7 @@
     "hasBackFace": false,
     "pt": "3/2",
     "colorIndicator": null,
-    "fileName": "C133_geothermal_scout.png"
+    "fileName": "C133_geothermal_scout.webp"
   },
   {
     "id": "C134",
@@ -3361,7 +3361,7 @@
     "hasBackFace": false,
     "pt": "6/6",
     "colorIndicator": null,
-    "fileName": "C134_rampaging_beastbot.png"
+    "fileName": "C134_rampaging_beastbot.webp"
   },
   {
     "id": "C135",
@@ -3378,7 +3378,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C135_natural_code.png"
+    "fileName": "C135_natural_code.webp"
   },
   {
     "id": "C137",
@@ -3395,7 +3395,7 @@
     "hasBackFace": false,
     "pt": "1/2",
     "colorIndicator": null,
-    "fileName": "C137_sifter_of_ruins.png"
+    "fileName": "C137_sifter_of_ruins.webp"
   },
   {
     "id": "C138",
@@ -3413,7 +3413,7 @@
     "hasBackFace": false,
     "pt": "3/2",
     "colorIndicator": null,
-    "fileName": "C138_witness_of_the_fallen.png"
+    "fileName": "C138_witness_of_the_fallen.webp"
   },
   {
     "id": "C139",
@@ -3430,7 +3430,7 @@
     "hasBackFace": false,
     "pt": "1/3",
     "colorIndicator": null,
-    "fileName": "C139_deep_earth_cultivator.png"
+    "fileName": "C139_deep_earth_cultivator.webp"
   },
   {
     "id": "U080",
@@ -3448,7 +3448,7 @@
     "hasBackFace": false,
     "pt": "2/3",
     "colorIndicator": null,
-    "fileName": "U080_aether_weaver.png"
+    "fileName": "U080_aether_weaver.webp"
   },
   {
     "id": "U081",
@@ -3467,7 +3467,7 @@
     "hasBackFace": false,
     "pt": "0/4",
     "colorIndicator": null,
-    "fileName": "U081_nutrient_silo.png"
+    "fileName": "U081_nutrient_silo.webp"
   },
   {
     "id": "U082",
@@ -3485,7 +3485,7 @@
     "hasBackFace": false,
     "pt": "2/3",
     "colorIndicator": null,
-    "fileName": "U082_conductive_mycelium.png"
+    "fileName": "U082_conductive_mycelium.webp"
   },
   {
     "id": "U083",
@@ -3502,7 +3502,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U083_combat_module_download.png"
+    "fileName": "U083_combat_module_download.webp"
   },
   {
     "id": "U084",
@@ -3522,7 +3522,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U084_burst_of_renewal.png"
+    "fileName": "U084_burst_of_renewal.webp"
   },
   {
     "id": "U085",
@@ -3541,7 +3541,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U085_code_vision.png"
+    "fileName": "U085_code_vision.webp"
   },
   {
     "id": "U086",
@@ -3559,7 +3559,7 @@
     "hasBackFace": false,
     "pt": "5/6",
     "colorIndicator": null,
-    "fileName": "U086_nourishing_construct.png"
+    "fileName": "U086_nourishing_construct.webp"
   },
   {
     "id": "U087",
@@ -3577,7 +3577,7 @@
     "hasBackFace": true,
     "pt": "1/3",
     "colorIndicator": null,
-    "fileName": "U087a_hydroponics_tender_front.png"
+    "fileName": "U087a_hydroponics_tender_front.webp"
   },
   {
     "id": "U087",
@@ -3596,7 +3596,7 @@
     "hasBackFace": false,
     "pt": "6/6",
     "colorIndicator": "g",
-    "fileName": "U087b_overgrown_simulation_back.png"
+    "fileName": "U087b_overgrown_simulation_back.webp"
   },
   {
     "id": "U088",
@@ -3614,7 +3614,7 @@
     "hasBackFace": false,
     "pt": "4/4",
     "colorIndicator": null,
-    "fileName": "U088_augmented_brawler.png"
+    "fileName": "U088_augmented_brawler.webp"
   },
   {
     "id": "U089",
@@ -3633,7 +3633,7 @@
     "hasBackFace": false,
     "pt": "2/4",
     "colorIndicator": null,
-    "fileName": "U089_matrix_watcher.png"
+    "fileName": "U089_matrix_watcher.webp"
   },
   {
     "id": "U090",
@@ -3652,7 +3652,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U090_reality_check.png"
+    "fileName": "U090_reality_check.webp"
   },
   {
     "id": "U091",
@@ -3670,7 +3670,7 @@
     "hasBackFace": false,
     "pt": "7/7",
     "colorIndicator": null,
-    "fileName": "U091_ravenous_construct.png"
+    "fileName": "U091_ravenous_construct.webp"
   },
   {
     "id": "U092",
@@ -3689,7 +3689,7 @@
     "hasBackFace": false,
     "pt": "1/3",
     "colorIndicator": null,
-    "fileName": "U092_system_root_weaver.png"
+    "fileName": "U092_system_root_weaver.webp"
   },
   {
     "id": "U093",
@@ -3706,7 +3706,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U093_restore_the_code.png"
+    "fileName": "U093_restore_the_code.webp"
   },
   {
     "id": "U094",
@@ -3724,7 +3724,7 @@
     "hasBackFace": false,
     "pt": "2/1",
     "colorIndicator": null,
-    "fileName": "U094_hydroponics_recycler.png"
+    "fileName": "U094_hydroponics_recycler.webp"
   },
   {
     "id": "R082",
@@ -3743,7 +3743,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "R082_founding_of_zion.png"
+    "fileName": "R082_founding_of_zion.webp"
   },
   {
     "id": "R083",
@@ -3763,7 +3763,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "R083_system_purge_virus.png"
+    "fileName": "R083_system_purge_virus.webp"
   },
   {
     "id": "R084",
@@ -3782,7 +3782,7 @@
     "hasBackFace": false,
     "pt": "4/4",
     "colorIndicator": null,
-    "fileName": "R084_tunnel_path_finder.png"
+    "fileName": "R084_tunnel_path_finder.webp"
   },
   {
     "id": "R085",
@@ -3800,7 +3800,7 @@
     "hasBackFace": false,
     "pt": "2/3",
     "colorIndicator": null,
-    "fileName": "R085_zion_archivist.png"
+    "fileName": "R085_zion_archivist.webp"
   },
   {
     "id": "R086",
@@ -3819,7 +3819,7 @@
     "hasBackFace": false,
     "pt": "1/2",
     "colorIndicator": null,
-    "fileName": "R086_zion_mystic.png"
+    "fileName": "R086_zion_mystic.webp"
   },
   {
     "id": "R087",
@@ -3838,7 +3838,7 @@
     "hasBackFace": false,
     "pt": "5/4",
     "colorIndicator": null,
-    "fileName": "R087_persistent_defender.png"
+    "fileName": "R087_persistent_defender.webp"
   },
   {
     "id": "R088",
@@ -3856,7 +3856,7 @@
     "hasBackFace": false,
     "pt": "3/3",
     "colorIndicator": null,
-    "fileName": "R088_dozer__freeborn_operator.png"
+    "fileName": "R088_dozer__freeborn_operator.webp"
   },
   {
     "id": "M09",
@@ -3873,7 +3873,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "M09_reclaim_the_surface.png"
+    "fileName": "M09_reclaim_the_surface.webp"
   },
   {
     "id": "M10",
@@ -3892,7 +3892,7 @@
     "hasBackFace": false,
     "pt": "6/6",
     "colorIndicator": null,
-    "fileName": "M10_bio_spark_behemoth.png"
+    "fileName": "M10_bio_spark_behemoth.webp"
   },
   {
     "id": "U100",
@@ -3911,7 +3911,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U100_mind_body_sync.png"
+    "fileName": "U100_mind_body_sync.webp"
   },
   {
     "id": "U101",
@@ -3930,7 +3930,7 @@
     "hasBackFace": true,
     "pt": "2/2",
     "colorIndicator": null,
-    "fileName": "U101a_nebuchadnezzar_s_ace_front.png"
+    "fileName": "U101a_nebuchadnezzar_s_ace_front.webp"
   },
   {
     "id": "U101",
@@ -3950,7 +3950,7 @@
     "hasBackFace": false,
     "pt": "3/3",
     "colorIndicator": "wu",
-    "fileName": "U101b_ace_pilot_avatar_back.png"
+    "fileName": "U101b_ace_pilot_avatar_back.webp"
   },
   {
     "id": "U104",
@@ -3969,7 +3969,7 @@
     "hasBackFace": false,
     "pt": "2/3",
     "colorIndicator": null,
-    "fileName": "U104_agent_jones.png"
+    "fileName": "U104_agent_jones.webp"
   },
   {
     "id": "U105",
@@ -3988,7 +3988,7 @@
     "hasBackFace": false,
     "pt": "1/3",
     "colorIndicator": null,
-    "fileName": "U105_mouse__software_prodigy.png"
+    "fileName": "U105_mouse__software_prodigy.webp"
   },
   {
     "id": "U106",
@@ -4005,7 +4005,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U106_fatal_exception.png"
+    "fileName": "U106_fatal_exception.webp"
   },
   {
     "id": "U107",
@@ -4024,7 +4024,7 @@
     "hasBackFace": false,
     "pt": "3/4",
     "colorIndicator": null,
-    "fileName": "U107_automaton_recycler.png"
+    "fileName": "U107_automaton_recycler.webp"
   },
   {
     "id": "U108",
@@ -4042,7 +4042,7 @@
     "hasBackFace": false,
     "pt": "3/4",
     "colorIndicator": null,
-    "fileName": "U108_scrap_repurposer.png"
+    "fileName": "U108_scrap_repurposer.webp"
   },
   {
     "id": "U110",
@@ -4060,7 +4060,7 @@
     "hasBackFace": false,
     "pt": "3/2",
     "colorIndicator": null,
-    "fileName": "U110_swarm_commander.png"
+    "fileName": "U110_swarm_commander.webp"
   },
   {
     "id": "U111",
@@ -4077,7 +4077,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U111_docking_bay_alarms.png"
+    "fileName": "U111_docking_bay_alarms.webp"
   },
   {
     "id": "U112",
@@ -4096,7 +4096,7 @@
     "hasBackFace": false,
     "pt": "2/3",
     "colorIndicator": null,
-    "fileName": "U112_tank__the_operator.png"
+    "fileName": "U112_tank__the_operator.webp"
   },
   {
     "id": "U113",
@@ -4116,7 +4116,7 @@
     "hasBackFace": false,
     "pt": "3/3",
     "colorIndicator": null,
-    "fileName": "U113_agent_grey__suppressor.png"
+    "fileName": "U113_agent_grey__suppressor.webp"
   },
   {
     "id": "U114",
@@ -4135,7 +4135,7 @@
     "hasBackFace": false,
     "pt": "3/1",
     "colorIndicator": null,
-    "fileName": "U114_the_twins__ghost_programs.png"
+    "fileName": "U114_the_twins__ghost_programs.webp"
   },
   {
     "id": "U115",
@@ -4154,7 +4154,7 @@
     "hasBackFace": false,
     "pt": "2/3",
     "colorIndicator": null,
-    "fileName": "U115_persephone__disillusioned_wife.png"
+    "fileName": "U115_persephone__disillusioned_wife.webp"
   },
   {
     "id": "U117",
@@ -4172,7 +4172,7 @@
     "hasBackFace": false,
     "pt": "2/2",
     "colorIndicator": null,
-    "fileName": "U117_captain_mifune.png"
+    "fileName": "U117_captain_mifune.webp"
   },
   {
     "id": "U118",
@@ -4190,7 +4190,7 @@
     "hasBackFace": true,
     "pt": "2/2",
     "colorIndicator": null,
-    "fileName": "U118a_uploaded_vanguard_front.png"
+    "fileName": "U118a_uploaded_vanguard_front.webp"
   },
   {
     "id": "U118",
@@ -4209,7 +4209,7 @@
     "hasBackFace": false,
     "pt": "3/3",
     "colorIndicator": "wr",
-    "fileName": "U118b_vanguard_avatar_back.png"
+    "fileName": "U118b_vanguard_avatar_back.webp"
   },
   {
     "id": "U119",
@@ -4228,7 +4228,7 @@
     "hasBackFace": false,
     "pt": "4/4",
     "colorIndicator": null,
-    "fileName": "U119_zion_heavy_loader.png"
+    "fileName": "U119_zion_heavy_loader.webp"
   },
   {
     "id": "U120",
@@ -4246,7 +4246,7 @@
     "hasBackFace": false,
     "pt": "2/2",
     "colorIndicator": null,
-    "fileName": "U120_bio_current_technician.png"
+    "fileName": "U120_bio_current_technician.webp"
   },
   {
     "id": "U121",
@@ -4264,7 +4264,7 @@
     "hasBackFace": false,
     "pt": "3/3",
     "colorIndicator": null,
-    "fileName": "U121_code_stream_stabilizer.png"
+    "fileName": "U121_code_stream_stabilizer.webp"
   },
   {
     "id": "U122",
@@ -4283,7 +4283,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U122_bio_energy_convertor.png"
+    "fileName": "U122_bio_energy_convertor.webp"
   },
   {
     "id": "U123",
@@ -4301,7 +4301,7 @@
     "hasBackFace": false,
     "pt": "1/3",
     "colorIndicator": null,
-    "fileName": "U123_resistance_coordinator.png"
+    "fileName": "U123_resistance_coordinator.webp"
   },
   {
     "id": "R118",
@@ -4319,7 +4319,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "R118_the_source_s_defense.png"
+    "fileName": "R118_the_source_s_defense.webp"
   },
   {
     "id": "R101",
@@ -4338,7 +4338,7 @@
     "hasBackFace": true,
     "pt": "3/3",
     "colorIndicator": null,
-    "fileName": "R101a_morpheus__uniter_front.png"
+    "fileName": "R101a_morpheus__uniter_front.webp"
   },
   {
     "id": "R101",
@@ -4357,7 +4357,7 @@
     "hasBackFace": false,
     "pt": "3/3",
     "colorIndicator": "wu",
-    "fileName": "R101b_morpheus__commander_back.png"
+    "fileName": "R101b_morpheus__commander_back.webp"
   },
   {
     "id": "R100",
@@ -4376,7 +4376,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "R100_welcome_to_the_real_world.png"
+    "fileName": "R100_welcome_to_the_real_world.webp"
   },
   {
     "id": "R102",
@@ -4395,7 +4395,7 @@
     "hasBackFace": false,
     "pt": "0/0",
     "colorIndicator": null,
-    "fileName": "R102_prime_biomass.png"
+    "fileName": "R102_prime_biomass.webp"
   },
   {
     "id": "R103",
@@ -4413,7 +4413,7 @@
     "hasBackFace": false,
     "pt": "2/3",
     "colorIndicator": null,
-    "fileName": "R103_the_caretaker__field_overseer.png"
+    "fileName": "R103_the_caretaker__field_overseer.webp"
   },
   {
     "id": "R104",
@@ -4431,7 +4431,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "R104_endless_pursuit.png"
+    "fileName": "R104_endless_pursuit.webp"
   },
   {
     "id": "R105",
@@ -4449,7 +4449,7 @@
     "hasBackFace": false,
     "pt": "4/4",
     "colorIndicator": null,
-    "fileName": "R105_pirate_signal_broadcaster.png"
+    "fileName": "R105_pirate_signal_broadcaster.webp"
   },
   {
     "id": "R106",
@@ -4467,7 +4467,7 @@
     "hasBackFace": false,
     "pt": "3/4",
     "colorIndicator": null,
-    "fileName": "R106_commander_lock.png"
+    "fileName": "R106_commander_lock.webp"
   },
   {
     "id": "R107",
@@ -4487,7 +4487,7 @@
     "hasBackFace": false,
     "pt": "2/4",
     "colorIndicator": null,
-    "fileName": "R107_niobe__logos_commander.png"
+    "fileName": "R107_niobe__logos_commander.webp"
   },
   {
     "id": "R108",
@@ -4505,7 +4505,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "R108_the_virtual_armory.png"
+    "fileName": "R108_the_virtual_armory.webp"
   },
   {
     "id": "R109",
@@ -4524,7 +4524,7 @@
     "hasBackFace": false,
     "pt": "3/3",
     "colorIndicator": null,
-    "fileName": "R109_morpheus__revealer.png"
+    "fileName": "R109_morpheus__revealer.webp"
   },
   {
     "id": "R111",
@@ -4542,7 +4542,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "R111_one_against_many.png"
+    "fileName": "R111_one_against_many.webp"
   },
   {
     "id": "R112",
@@ -4561,7 +4561,7 @@
     "hasBackFace": false,
     "pt": "1/1",
     "colorIndicator": null,
-    "fileName": "R112_neo__newly_awakened.png"
+    "fileName": "R112_neo__newly_awakened.webp"
   },
   {
     "id": "R113",
@@ -4579,7 +4579,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "R113_bullet_time_physics.png"
+    "fileName": "R113_bullet_time_physics.webp"
   },
   {
     "id": "R114",
@@ -4598,7 +4598,7 @@
     "hasBackFace": false,
     "pt": "2/3",
     "colorIndicator": null,
-    "fileName": "R114_the_merovingian__trafficker.png"
+    "fileName": "R114_the_merovingian__trafficker.webp"
   },
   {
     "id": "R115",
@@ -4617,7 +4617,7 @@
     "hasBackFace": false,
     "pt": "2/4",
     "colorIndicator": null,
-    "fileName": "R115_apoc__system_breaker.png"
+    "fileName": "R115_apoc__system_breaker.webp"
   },
   {
     "id": "R116",
@@ -4637,7 +4637,7 @@
     "hasBackFace": false,
     "pt": "4/4",
     "colorIndicator": null,
-    "fileName": "R116_agent_smith__antivirus.png"
+    "fileName": "R116_agent_smith__antivirus.webp"
   },
   {
     "id": "M03",
@@ -4658,7 +4658,7 @@
     "hasBackFace": false,
     "pt": "1/5",
     "colorIndicator": null,
-    "fileName": "M03_the_oracle__destiny_planner.png"
+    "fileName": "M03_the_oracle__destiny_planner.webp"
   },
   {
     "id": "M17",
@@ -4677,7 +4677,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "M17_root_access.png"
+    "fileName": "M17_root_access.webp"
   },
   {
     "id": "M18",
@@ -4697,7 +4697,7 @@
     "hasBackFace": false,
     "pt": "3/6",
     "colorIndicator": null,
-    "fileName": "M18_the_architect__system_creator.png"
+    "fileName": "M18_the_architect__system_creator.webp"
   },
   {
     "id": "M19",
@@ -4717,7 +4717,7 @@
     "hasBackFace": false,
     "pt": "3/3",
     "colorIndicator": null,
-    "fileName": "M19_agent_smith__system_anomaly.png"
+    "fileName": "M19_agent_smith__system_anomaly.webp"
   },
   {
     "id": "M14",
@@ -4736,7 +4736,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "M14_the_grand_equation.png"
+    "fileName": "M14_the_grand_equation.webp"
   },
   {
     "id": "M11",
@@ -4755,7 +4755,7 @@
     "hasBackFace": false,
     "pt": "1/2",
     "colorIndicator": null,
-    "fileName": "M11_sati__the_sunrise.png"
+    "fileName": "M11_sati__the_sunrise.webp"
   },
   {
     "id": "M12",
@@ -4774,7 +4774,7 @@
     "hasBackFace": true,
     "pt": "3/4",
     "colorIndicator": null,
-    "fileName": "M12a_neo__humanity_s_inspiration_front.png"
+    "fileName": "M12a_neo__humanity_s_inspiration_front.webp"
   },
   {
     "id": "M12",
@@ -4793,7 +4793,7 @@
     "hasBackFace": false,
     "pt": "4/4",
     "colorIndicator": "wur",
-    "fileName": "M12b_neo__the_one_back.png"
+    "fileName": "M12b_neo__the_one_back.webp"
   },
   {
     "id": "M13",
@@ -4813,7 +4813,7 @@
     "hasBackFace": false,
     "pt": "7/6",
     "colorIndicator": null,
-    "fileName": "M13_the_hammer__heavy_hovercraft.png"
+    "fileName": "M13_the_hammer__heavy_hovercraft.webp"
   },
   {
     "id": "M16",
@@ -4833,7 +4833,7 @@
     "hasBackFace": false,
     "pt": "4/4",
     "colorIndicator": null,
-    "fileName": "M16_agent_smith__unshackled.png"
+    "fileName": "M16_agent_smith__unshackled.webp"
   },
   {
     "id": "C150",
@@ -4851,7 +4851,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C150_the_oracle_s_cookie.png"
+    "fileName": "C150_the_oracle_s_cookie.webp"
   },
   {
     "id": "C155",
@@ -4868,7 +4868,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C155_simulated_steak.png"
+    "fileName": "C155_simulated_steak.webp"
   },
   {
     "id": "C157",
@@ -4887,7 +4887,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C157_prism_interface.png"
+    "fileName": "C157_prism_interface.webp"
   },
   {
     "id": "U136",
@@ -4905,7 +4905,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U136_decoction_module.png"
+    "fileName": "U136_decoction_module.webp"
   },
   {
     "id": "U137",
@@ -4924,7 +4924,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U137_scavenged_parts.png"
+    "fileName": "U137_scavenged_parts.webp"
   },
   {
     "id": "U138",
@@ -4943,7 +4943,7 @@
     "hasBackFace": false,
     "pt": "2/2",
     "colorIndicator": null,
-    "fileName": "U138_machine_city_guard.png"
+    "fileName": "U138_machine_city_guard.webp"
   },
   {
     "id": "U140",
@@ -4961,7 +4961,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U140_mag_lev_harpoon.png"
+    "fileName": "U140_mag_lev_harpoon.webp"
   },
   {
     "id": "U141",
@@ -4981,7 +4981,7 @@
     "hasBackFace": false,
     "pt": "4/4",
     "colorIndicator": null,
-    "fileName": "U141_sentinel_trap_ship.png"
+    "fileName": "U141_sentinel_trap_ship.webp"
   },
   {
     "id": "U142",
@@ -4998,7 +4998,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U142_the_liquid_mirror.png"
+    "fileName": "U142_the_liquid_mirror.webp"
   },
   {
     "id": "U144",
@@ -5015,7 +5015,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U144_portable_emp.png"
+    "fileName": "U144_portable_emp.webp"
   },
   {
     "id": "R130",
@@ -5034,7 +5034,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "R130_apu_gatling_cannon.png"
+    "fileName": "R130_apu_gatling_cannon.webp"
   },
   {
     "id": "R131",
@@ -5053,7 +5053,7 @@
     "hasBackFace": false,
     "pt": "3/4",
     "colorIndicator": null,
-    "fileName": "R131_the_logos.png"
+    "fileName": "R131_the_logos.webp"
   },
   {
     "id": "R132",
@@ -5073,7 +5073,7 @@
     "hasBackFace": false,
     "pt": "3/2",
     "colorIndicator": null,
-    "fileName": "R132_the_ducati.png"
+    "fileName": "R132_the_ducati.webp"
   },
   {
     "id": "M20",
@@ -5093,7 +5093,7 @@
     "hasBackFace": false,
     "pt": "4/5",
     "colorIndicator": null,
-    "fileName": "M20_the_nebuchadnezzar.png"
+    "fileName": "M20_the_nebuchadnezzar.webp"
   },
   {
     "id": "M15",
@@ -5113,7 +5113,7 @@
     "hasBackFace": false,
     "pt": "8/8",
     "colorIndicator": null,
-    "fileName": "M15_deus_ex_machina.png"
+    "fileName": "M15_deus_ex_machina.webp"
   },
   {
     "id": "C170",
@@ -5132,7 +5132,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C170_simulated_skyline.png"
+    "fileName": "C170_simulated_skyline.webp"
   },
   {
     "id": "C171",
@@ -5151,7 +5151,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C171_rain_slicked_alley.png"
+    "fileName": "C171_rain_slicked_alley.webp"
   },
   {
     "id": "C172",
@@ -5170,7 +5170,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C172_scorched_surface.png"
+    "fileName": "C172_scorched_surface.webp"
   },
   {
     "id": "C173",
@@ -5189,7 +5189,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C173_bio_electric_field.png"
+    "fileName": "C173_bio_electric_field.webp"
   },
   {
     "id": "C174",
@@ -5208,7 +5208,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C174_zion_living_quarters.png"
+    "fileName": "C174_zion_living_quarters.webp"
   },
   {
     "id": "C175",
@@ -5227,7 +5227,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C175_administrative_hall.png"
+    "fileName": "C175_administrative_hall.webp"
   },
   {
     "id": "C176",
@@ -5246,7 +5246,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C176_hardline_terminal.png"
+    "fileName": "C176_hardline_terminal.webp"
   },
   {
     "id": "C177",
@@ -5265,7 +5265,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C177_waste_conduit.png"
+    "fileName": "C177_waste_conduit.webp"
   },
   {
     "id": "C178",
@@ -5284,7 +5284,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C178_hangar_deck.png"
+    "fileName": "C178_hangar_deck.webp"
   },
   {
     "id": "C179",
@@ -5303,7 +5303,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "C179_construct_loading_zone.png"
+    "fileName": "C179_construct_loading_zone.webp"
   },
   {
     "id": "U160",
@@ -5321,7 +5321,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U160_broadcast_node.png"
+    "fileName": "U160_broadcast_node.webp"
   },
   {
     "id": "U162",
@@ -5339,7 +5339,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "U162_the_pod_fields.png"
+    "fileName": "U162_the_pod_fields.webp"
   },
   {
     "id": "R150",
@@ -5358,7 +5358,7 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "R150_01__the_machine_city.png"
+    "fileName": "R150_01__the_machine_city.webp"
   },
   {
     "id": "R151",
@@ -5377,6 +5377,6 @@
     "hasBackFace": false,
     "pt": "",
     "colorIndicator": null,
-    "fileName": "R151_club_hel.png"
+    "fileName": "R151_club_hel.webp"
   }
 ]

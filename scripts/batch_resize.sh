@@ -5,7 +5,7 @@ echo "🔄 Starting batch resize of 5:4 images to 4:3..."
 echo ""
 
 count=0
-for f in public/cards/*.png; do
+for f in public/cards/*.webp; do
   w=$(sips -g pixelWidth "$f" 2>/dev/null | awk '/pixelWidth/{print $2}')
   h=$(sips -g pixelHeight "$f" 2>/dev/null | awk '/pixelHeight/{print $2}')
   if [ -n "$w" ] && [ -n "$h" ]; then

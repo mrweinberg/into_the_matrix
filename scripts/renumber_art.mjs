@@ -119,7 +119,7 @@ function main() {
     console.log(`   ✅ Loaded ${newCards.length} card definitions.`);
 
     // 2. Read existing files
-    const existingFiles = fs.readdirSync(OUTPUT_DIR).filter(f => f.endsWith(".png"));
+    const existingFiles = fs.readdirSync(OUTPUT_DIR).filter(f => f.endsWith(".webp"));
     console.log(`   📂 Found ${existingFiles.length} images in output directory.`);
 
     let renameCount = 0;
@@ -134,7 +134,7 @@ function main() {
         // Format: [CODE][ab]_[safeName][suffix].png
         // We look for a file that ENDS WITH: _[safeName][suffix].png
 
-        const expectedEnd = `_${safeName}${nameSuffix}.png`;
+        const expectedEnd = `_${safeName}${nameSuffix}.webp`;
         const expectedNewFilename = `${card.id}${idSuffix}${expectedEnd}`;
 
         // Find a file that matches the name part
