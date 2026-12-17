@@ -6,6 +6,7 @@
         <h4>Mana Curve</h4>
         <div class="curve-chart">
           <div v-for="(count, cmc) in manaCurve" :key="cmc" class="curve-bar-container">
+            <div class="curve-count">{{ count > 0 ? count : '' }}</div>
             <div class="curve-bar-wrapper">
               <div 
                 class="curve-bar" 
@@ -14,7 +15,6 @@
               ></div>
             </div>
             <div class="curve-label">{{ cmc }}</div>
-            <div class="curve-count">{{ count }}</div>
           </div>
         </div>
       </div>
@@ -177,9 +177,8 @@ h4 {
 .curve-chart {
   display: flex;
   gap: 6px;
-  height: 120px;
-  align-items: flex-end;
-  padding-bottom: 20px; /* Space for labels */
+  height: 130px;
+  align-items: stretch;
 }
 
 .curve-bar-container {
@@ -188,7 +187,7 @@ h4 {
   flex-direction: column;
   align-items: center;
   height: 100%;
-  position: relative;
+  gap: 4px;
 }
 
 .curve-bar-wrapper {
@@ -202,27 +201,22 @@ h4 {
 .curve-bar {
   width: 80%;
   background: var(--matrix-green);
-  min-height: 1px;
+  min-height: 2px;
+  border-radius: 2px 2px 0 0;
   transition: height 0.3s;
-  opacity: 0.8;
+  opacity: 0.85;
 }
 
 .curve-label {
-  position: absolute;
-  bottom: -20px;
   font-size: 0.75rem;
-  color: #888;
+  color: #a0a0a0;
 }
 
 .curve-count {
-  position: absolute;
-  top: -15px; /* Above bar? Might overlap if full. */
-  font-size: 0.7rem;
+  font-size: 0.72rem;
+  min-height: 14px;
   color: #fff;
-  display: none; /* Show on hover maybe? */
-}
-.curve-bar-container:hover .curve-count {
-  display: block;
+  font-weight: bold;
 }
 
 /* Color List */

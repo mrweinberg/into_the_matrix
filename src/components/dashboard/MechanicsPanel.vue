@@ -5,16 +5,29 @@
       :key="mechanic.name"
       class="mechanic-item"
       :class="{ active: activeMechanic === mechanic.originalIndex }"
-      @click="toggleMechanic(mechanic.originalIndex)"
     >
-      <div class="mechanic-header">
+      <button
+        type="button"
+        class="mechanic-header"
+        :aria-expanded="activeMechanic === mechanic.originalIndex"
+        @click="toggleMechanic(mechanic.originalIndex)"
+      >
         <span class="mechanic-name" v-html="formatMechanic(mechanic.name)"></span>
-        <span class="mechanic-toggle">{{ activeMechanic === mechanic.originalIndex ? '×' : '+' }}</span>
-      </div>
+        <span class="mechanic-toggle" aria-hidden="true">{{ activeMechanic === mechanic.originalIndex ? '×' : '+' }}</span>
+      </button>
       <div v-if="activeMechanic === mechanic.originalIndex" class="mechanic-details">
-        <p class="mechanic-text" v-html="formatMechanic(mechanic.text.join(' '))"></p>
-        <p v-if="mechanic.notes?.length" class="mechanic-note">
-          {{ mechanic.notes.join(' ') }}
+        <p
+          v-for="(line, lineIdx) in mechanic.text"
+          :key="lineIdx"
+          class="mechanic-text"
+          v-html="formatMechanic(line)"
+        ></p>
+        <p
+          v-for="(note, noteIdx) in (mechanic.notes || [])"
+          :key="'note-' + noteIdx"
+          class="mechanic-note"
+        >
+          {{ note }}
         </p>
       </div>
     </div>
@@ -92,6 +105,11 @@ function formatMechanic(text) {
 }
 
 .mechanic-header {
+  width: 100%;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  text-align: left;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -119,16 +137,20 @@ function formatMechanic(text) {
 }
 
 .mechanic-text {
-  margin: 0;
+  margin: 0 0 6px 0;
   font-size: 0.85rem;
   color: #ccc;
-  line-height: 1.6;
+  line-height: 1.5;
+}
+
+.mechanic-text:last-of-type {
+  margin-bottom: 0;
 }
 
 .mechanic-note {
   margin: 10px 0 0;
   font-size: 0.8rem;
-  color: #888;
+  color: #a0a0a0;
   font-style: italic;
   padding-top: 10px;
   border-top: 1px dashed #444;

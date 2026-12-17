@@ -2,9 +2,13 @@
   <div
     class="deck-card-row"
     :class="[colorClass, { 'is-hovered': isHovered }]"
+    role="button"
+    tabindex="0"
     @mouseenter="$emit('hover', card)"
     @mouseleave="$emit('hover', null)"
     @click="$emit('click', card)"
+    @keydown.enter.prevent="$emit('click', card)"
+    @keydown.space.prevent="$emit('click', card)"
   >
     <span class="card-count" v-if="count > 1">{{ count }}</span>
     <div class="card-info">
@@ -72,7 +76,7 @@ const fullType = computed(() => {
 
 .deck-card-row.color-W { border-left-color: #F0F2C0; }
 .deck-card-row.color-U { border-left-color: #0E68AB; }
-.deck-card-row.color-B { border-left-color: #150B00; background: rgba(30, 20, 20, 0.4); }
+.deck-card-row.color-B { border-left-color: #7c688a; background: rgba(50, 35, 60, 0.35); }
 .deck-card-row.color-R { border-left-color: #D3202A; }
 .deck-card-row.color-G { border-left-color: #00733E; }
 .deck-card-row.color-Gold { border-left-color: #D4AF37; }

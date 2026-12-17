@@ -4,6 +4,7 @@
 
     <Dashboard
       :visible-count="filteredCards.length"
+      :total-count="totalCards"
       :mechanics="setInfo.mechanics"
       :stats="setInfo.stats"
       v-model:search-text="searchText"
@@ -25,18 +26,23 @@
       @open-archetypes="showArchetypes = true"
       @open-notes-manager="showNotesManager = true"
       @open-changelog="showChangelog = true"
-    />
-
-    <div class="filter-status">
-      <span>SHOWING <strong>{{ filteredCards.length }}</strong> / {{ totalCards }} DATA ENTRIES</span>
-      <div class="sort-controls">
-        <SortSelect v-model="sortBy" />
-        <button class="btn-sort-dir" @click="toggleSortDirection" :title="'Sort ' + (sortDirection === 'asc' ? 'Descending' : 'Ascending')">
-          <i :class="sortDirection === 'asc' ? 'ms ms-planeswalker' : 'ms ms-planeswalker ms-b'"></i>
-          {{ sortDirection === 'asc' ? 'ASC' : 'DESC' }}
-        </button>
-      </div>
-    </div>
+    >
+      <template #results-actions>
+        <div class="sort-controls">
+          <SortSelect v-model="sortBy" />
+          <button
+            class="btn-sort-dir"
+            type="button"
+            @click="toggleSortDirection"
+            :aria-label="'Sort ' + (sortDirection === 'asc' ? 'Descending' : 'Ascending')"
+            :title="'Sort ' + (sortDirection === 'asc' ? 'Descending' : 'Ascending')"
+          >
+            <span aria-hidden="true">{{ sortDirection === 'asc' ? '↑' : '↓' }}</span>
+            {{ sortDirection === 'asc' ? 'ASC' : 'DESC' }}
+          </button>
+        </div>
+      </template>
+    </Dashboard>
 
     <CardGallery
       :cards="sortedFilteredCards"
@@ -57,6 +63,7 @@
       :show="showCardDetail"
       :card="selectedCard"
       @close="closeCardDetail"
+      @edit-note="openCardNote"
     />
 
     <!-- Design Notes Modal -->
@@ -409,19 +416,6 @@ function openPrintProxiesFromDeck(cards) {
   min-height: 100vh;
 }
 
-.filter-status {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 15px 30px;
-  background-color: var(--card-bg);
-  border-bottom: 1px solid var(--matrix-green);
-  border-top: 1px solid var(--matrix-green);
-  color: var(--matrix-green);
-  font-family: 'Courier New', monospace;
-  margin-bottom: 20px;
-}
-
 .sort-controls {
   display: flex;
   align-items: center;
@@ -431,11 +425,13 @@ function openPrintProxiesFromDeck(cards) {
 .btn-sort-dir {
   background: transparent;
   border: 1px solid var(--matrix-green);
+  border-radius: 4px;
   color: var(--matrix-green);
   padding: 5px 10px;
   cursor: pointer;
   font-family: inherit;
   font-weight: bold;
+  font-size: 0.85rem;
   display: flex;
   align-items: center;
   gap: 5px;
@@ -447,10 +443,6 @@ function openPrintProxiesFromDeck(cards) {
 }
 
 @media (max-width: 600px) {
-  .filter-status {
-    padding: 10px 12px;
-  }
-
   .sort-controls {
     gap: 8px;
   }

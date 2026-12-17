@@ -2,8 +2,9 @@
   <div class="filter-bar">
     <div class="filter-row">
       <div class="filter-item search-item">
-        <label class="filter-label">SEARCH</label>
+        <label class="filter-label" for="filter-search">SEARCH</label>
         <input
+          id="filter-search"
           type="text"
           class="filter-input"
           placeholder="Name or text..."
@@ -11,11 +12,13 @@
         />
       </div>
       <div class="filter-item rarity-item">
-        <label class="filter-label">RARITY</label>
-        <div class="rarity-pills">
+        <span class="filter-label">RARITY</span>
+        <div class="rarity-pills" role="group" aria-label="Filter by rarity">
           <button
             v-for="r in rarityOptions"
             :key="r"
+            type="button"
+            :aria-pressed="activeRarities.includes(r)"
             :class="['rarity-pill', { active: activeRarities.includes(r) }]"
             @click="$emit('toggle-rarity', r)"
           >
@@ -24,8 +27,9 @@
         </div>
       </div>
       <div class="filter-item">
-        <label class="filter-label">TYPE</label>
+        <label class="filter-label" for="filter-type">TYPE</label>
         <input
+          id="filter-type"
           type="text"
           class="filter-input"
           placeholder="Creature, Artifact..."
@@ -35,25 +39,30 @@
     </div>
     <div class="filter-row filter-row-secondary">
       <div class="filter-item colors-item">
-        <label class="filter-label">COLOR</label>
-        <div class="color-pills">
+        <span class="filter-label">COLOR</span>
+        <div class="color-pills" role="group" aria-label="Filter by color">
           <button
             v-for="color in colorOptions"
             :key="color.id"
+            type="button"
+            :aria-label="color.name"
+            :aria-pressed="activeColors.includes(color.id)"
             :class="['color-pill', 'pill-' + color.id, { active: activeColors.includes(color.id) }]"
             :title="color.name"
             @click="$emit('toggle-color', color.id)"
           >
-            <i :class="color.icon"></i>
+            <i :class="color.icon" aria-hidden="true"></i>
           </button>
         </div>
       </div>
       <div class="filter-item mv-item">
-        <label class="filter-label">MV</label>
-        <div class="mv-pills">
+        <span class="filter-label">MV</span>
+        <div class="mv-pills" role="group" aria-label="Filter by mana value">
           <button
             v-for="mv in ['0', '1', '2', '3', '4', '5+']"
             :key="mv"
+            type="button"
+            :aria-pressed="activeMVs.includes(mv)"
             :class="['mv-pill', { active: activeMVs.includes(mv) }]"
             @click="$emit('toggle-mv', mv)"
           >
@@ -61,7 +70,7 @@
           </button>
         </div>
       </div>
-      <button v-if="hasActiveFilters" class="clear-btn" @click="$emit('reset-filters')">
+      <button v-if="hasActiveFilters" type="button" class="clear-btn" @click="$emit('reset-filters')">
         CLEAR
       </button>
     </div>
@@ -173,8 +182,8 @@ const hasActiveFilters = computed(() =>
 }
 
 .color-pill {
-  width: 36px;
-  height: 32px;
+  width: 38px;
+  height: 36px;
   border-radius: 4px;
   border: 1px solid #444;
   background: rgba(0, 0, 0, 0.5);
@@ -183,17 +192,20 @@ const hasActiveFilters = computed(() =>
   align-items: center;
   justify-content: center;
   transition: all 0.2s;
-  font-size: 1.1rem;
-  color: #666;
+  font-size: 1.15rem;
+  color: #999;
+  opacity: 0.55;
 }
 
 .color-pill:hover {
   border-color: #888;
+  opacity: 0.9;
 }
 
 .color-pill.active {
   border-color: var(--matrix-green);
-  box-shadow: 0 0 8px rgba(0, 255, 65, 0.3);
+  box-shadow: 0 0 8px rgba(0, 255, 65, 0.35);
+  opacity: 1;
 }
 
 .pill-W.active { background: rgba(240, 242, 192, 0.3); }
@@ -216,15 +228,15 @@ const hasActiveFilters = computed(() =>
 }
 
 .mv-pill {
-  width: 36px;
-  height: 32px;
+  width: 38px;
+  height: 36px;
   border-radius: 4px;
   border: 1px solid #444;
   background: rgba(0, 0, 0, 0.5);
   cursor: pointer;
   font-size: 0.85rem;
   font-weight: bold;
-  color: #666;
+  color: #999;
   transition: all 0.2s;
 }
 
@@ -251,15 +263,15 @@ const hasActiveFilters = computed(() =>
 
 .rarity-pill {
   padding: 0 10px;
-  height: 32px;
+  height: 36px;
   border-radius: 4px;
   border: 1px solid #444;
   background: rgba(0, 0, 0, 0.5);
   cursor: pointer;
   font-family: inherit;
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: bold;
-  color: #666;
+  color: #999;
   letter-spacing: 0.5px;
   transition: all 0.2s;
 }
@@ -338,15 +350,15 @@ const hasActiveFilters = computed(() =>
   }
 
   .color-pill {
-    width: 32px;
-    height: 28px;
-    font-size: 1rem;
+    width: 38px;
+    height: 36px;
+    font-size: 1.05rem;
   }
 
   .mv-pill {
-    width: 32px;
-    height: 28px;
-    font-size: 0.8rem;
+    width: 38px;
+    height: 36px;
+    font-size: 0.85rem;
   }
 
   .clear-btn {

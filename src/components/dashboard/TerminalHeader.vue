@@ -7,8 +7,8 @@
     </div>
     <div class="terminal-title">ZION MAINFRAME // CARD DATABASE v4.5.0</div>
     <div class="terminal-status">
-      <span class="status-indicator"></span>
-      CONNECTED
+      <span class="status-indicator" aria-hidden="true"></span>
+      <span class="status-text">CONNECTED</span>
     </div>
   </div>
 </template>
@@ -97,7 +97,7 @@
     font-size: 0.65rem;
   }
 
-  .terminal-status span:last-child {
+  .terminal-status .status-text {
     display: none;
   }
 }

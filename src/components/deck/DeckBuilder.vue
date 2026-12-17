@@ -498,7 +498,8 @@ defineExpose({
 .deck-builder {
   display: flex;
   gap: 10px;
-  height: 94vh;
+  height: calc(92vh - 40px);
+  max-height: 100%;
   padding: 4px;
   overflow: hidden;
 }
@@ -930,32 +931,29 @@ defineExpose({
   flex-shrink: 0;
 }
 
-/* DFC Preview Styles - side by side, scaled down */
+/* DFC Preview Styles - stacked vertically so both faces stay readable */
 .dfc-preview {
   display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  gap: 4px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
   width: 100%;
 }
 
 .dfc-face {
-  flex: 1;
-  min-width: 0;
-  transform: scale(0.95);
-  transform-origin: top center;
+  width: 100%;
 }
 
 .dfc-face .card {
-  font-size: 0.75em;
+  font-size: 0.85em;
 }
 
 .dfc-face-label {
   color: var(--matrix-green);
-  font-size: 0.6rem;
+  font-size: 0.65rem;
   font-family: 'Courier New', monospace;
   text-align: center;
-  margin-bottom: 2px;
+  margin-bottom: 3px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -963,7 +961,7 @@ defineExpose({
 .dfc-transform-icon {
   color: var(--matrix-green);
   font-size: 0.9rem;
-  opacity: 0.6;
+  opacity: 0.7;
   align-self: center;
   flex-shrink: 0;
 }

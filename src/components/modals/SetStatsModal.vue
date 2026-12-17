@@ -121,9 +121,11 @@
             <span class="stat-title">Power Distribution</span>
             <div class="mini-bar-chart">
               <div v-for="p in ['0', '1', '2', '3', '4', '5+']" :key="'p-' + p" class="mini-bar">
-                <span class="mini-label">{{ p }}</span>
-                <div class="mini-fill" :style="{ height: getBarWidth(stats.creatureStats.powerDistribution[p] || 0, maxPower) + '%' }"></div>
                 <span class="mini-value">{{ stats.creatureStats.powerDistribution[p] || 0 }}</span>
+                <div class="mini-track">
+                  <div class="mini-fill" :style="{ height: getBarWidth(stats.creatureStats.powerDistribution[p] || 0, maxPower) + '%' }"></div>
+                </div>
+                <span class="mini-label">{{ p }}</span>
               </div>
             </div>
           </div>
@@ -131,9 +133,11 @@
             <span class="stat-title">Toughness Distribution</span>
             <div class="mini-bar-chart">
               <div v-for="t in ['0', '1', '2', '3', '4', '5+']" :key="'t-' + t" class="mini-bar">
-                <span class="mini-label">{{ t }}</span>
-                <div class="mini-fill" :style="{ height: getBarWidth(stats.creatureStats.toughnessDistribution[t] || 0, maxToughness) + '%' }"></div>
                 <span class="mini-value">{{ stats.creatureStats.toughnessDistribution[t] || 0 }}</span>
+                <div class="mini-track">
+                  <div class="mini-fill" :style="{ height: getBarWidth(stats.creatureStats.toughnessDistribution[t] || 0, maxToughness) + '%' }"></div>
+                </div>
+                <span class="mini-label">{{ t }}</span>
               </div>
             </div>
           </div>
@@ -213,11 +217,11 @@ const props = defineProps({
 
 defineEmits(['close'])
 
-const maxRarity = computed(() => Math.max(...Object.values(props.stats?.rarityBreakdown || {})))
-const maxType = computed(() => Math.max(...Object.values(props.stats?.typeBreakdown || {})))
-const maxPower = computed(() => Math.max(...Object.values(props.stats?.creatureStats?.powerDistribution || {})))
-const maxToughness = computed(() => Math.max(...Object.values(props.stats?.creatureStats?.toughnessDistribution || {})))
-const maxKeyword = computed(() => Math.max(...Object.values(props.stats?.keywords || {})))
+const maxRarity = computed(() => Math.max(0, ...Object.values(props.stats?.rarityBreakdown || {})))
+const maxType = computed(() => Math.max(0, ...Object.values(props.stats?.typeBreakdown || {})))
+const maxPower = computed(() => Math.max(0, ...Object.values(props.stats?.creatureStats?.powerDistribution || {})))
+const maxToughness = computed(() => Math.max(0, ...Object.values(props.stats?.creatureStats?.toughnessDistribution || {})))
+const maxKeyword = computed(() => Math.max(0, ...Object.values(props.stats?.keywords || {})))
 
 const multicolorCount = computed(() => {
   if (!props.stats?.colorCombinations) return 0
@@ -252,8 +256,9 @@ function getCellClass(value) {
 }
 
 function getKeywordStyle(count) {
-  const scale = 0.7 + (count / maxKeyword.value) * 0.6
-  const opacity = 0.5 + (count / maxKeyword.value) * 0.5
+  const ratio = maxKeyword.value > 0 ? count / maxKeyword.value : 0
+  const scale = 0.75 + ratio * 0.55
+  const opacity = 0.6 + ratio * 0.4
   return {
     fontSize: `${scale}rem`,
     opacity
@@ -498,9 +503,9 @@ function getKeywordStyle(count) {
 
 .mini-bar-chart {
   display: flex;
-  gap: 4px;
-  height: 80px;
-  align-items: flex-end;
+  gap: 6px;
+  height: 96px;
+  align-items: stretch;
 }
 
 .mini-bar {
@@ -509,12 +514,20 @@ function getKeywordStyle(count) {
   flex-direction: column;
   align-items: center;
   height: 100%;
+  gap: 3px;
+}
+
+.mini-track {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
 }
 
 .mini-label {
   font-size: 0.7rem;
-  color: #888;
-  margin-bottom: 4px;
+  color: #a0a0a0;
 }
 
 .mini-fill {
@@ -527,7 +540,6 @@ function getKeywordStyle(count) {
 .mini-value {
   font-size: 0.7rem;
   color: var(--matrix-green);
-  margin-top: 2px;
 }
 
 /* Keywords */

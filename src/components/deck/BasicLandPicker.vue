@@ -2,9 +2,20 @@
   <div class="basic-land-picker">
     <div v-for="type in landTypes" :key="type" class="land-btn-group">
       <i :class="getIcon(type)" class="land-icon"></i>
-      <button class="small-btn" @click="$emit('remove', type)" :disabled="counts[type] === 0">-</button>
+      <button
+        type="button"
+        class="small-btn"
+        :aria-label="'Remove ' + type"
+        @click="$emit('remove', type)"
+        :disabled="counts[type] === 0"
+      >-</button>
       <span class="land-count">{{ counts[type] }}</span>
-      <button class="small-btn" @click="$emit('add', type)">+</button>
+      <button
+        type="button"
+        class="small-btn"
+        :aria-label="'Add ' + type"
+        @click="$emit('add', type)"
+      >+</button>
     </div>
   </div>
 </template>
@@ -69,8 +80,9 @@ function getIcon(type) {
   background: rgba(0, 255, 65, 0.1);
   border: 1px solid var(--matrix-green);
   color: var(--matrix-green);
-  width: 16px;
-  height: 16px;
+  width: 24px;
+  height: 24px;
+  font-size: 0.9rem;
   display: flex;
   align-items: center;
   justify-content: center;

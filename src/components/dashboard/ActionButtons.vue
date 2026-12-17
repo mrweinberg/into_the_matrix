@@ -13,7 +13,7 @@
       </div>
       <div class="resume-actions">
         <button class="resume-btn" @click="$emit('resume-pool')">RESUME</button>
-        <button class="clear-pool-btn" @click="clearPool">×</button>
+        <button type="button" class="clear-pool-btn" aria-label="Discard saved pool" title="Discard saved pool" @click="clearPool">×</button>
       </div>
     </div>
 

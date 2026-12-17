@@ -36,7 +36,11 @@
       @reset-filters="$emit('reset-filters')"
     />
 
-    <ResultsBar :count="visibleCount" />
+    <ResultsBar :count="visibleCount" :total-count="totalCount">
+      <template #actions>
+        <slot name="results-actions"></slot>
+      </template>
+    </ResultsBar>
   </div>
 </template>
 
@@ -52,6 +56,10 @@ defineProps({
   visibleCount: {
     type: Number,
     required: true
+  },
+  totalCount: {
+    type: Number,
+    default: null
   },
   mechanics: {
     type: Array,

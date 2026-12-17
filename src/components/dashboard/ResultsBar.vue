@@ -2,7 +2,12 @@
   <div class="results-bar">
     <div class="results-text">
       <span class="prompt">&gt;</span>
-      QUERY RESULTS: <strong>{{ count }}</strong> RECORDS FOUND
+      QUERY RESULTS: <strong>{{ count }}</strong>
+      <template v-if="totalCount !== null"> / {{ totalCount }}</template>
+      RECORDS
+    </div>
+    <div v-if="$slots.actions" class="results-actions">
+      <slot name="actions"></slot>
     </div>
   </div>
 </template>
@@ -12,12 +17,21 @@ defineProps({
   count: {
     type: Number,
     required: true
+  },
+  totalCount: {
+    type: Number,
+    default: null
   }
 })
 </script>
 
 <style scoped>
 .results-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
   background: rgba(0, 255, 65, 0.05);
   border: 1px solid var(--matrix-green);
   border-top: none;
@@ -36,8 +50,20 @@ defineProps({
   text-shadow: 0 0 10px var(--matrix-green);
 }
 
+.results-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .prompt {
   color: var(--matrix-green);
   margin-right: 8px;
+}
+
+@media (max-width: 600px) {
+  .results-bar {
+    padding: 10px 12px;
+  }
 }
 </style>

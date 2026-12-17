@@ -210,9 +210,11 @@ const contextMenu = reactive({
   cardIndex: -1
 })
 
-// Start playtest when modal opens with deck data
+// Start playtest when modal opens with deck or basic lands
 watch(() => props.show, (newShow) => {
-  if (newShow && props.deck.length > 0) {
+  if (!newShow) return
+  const basicCount = Object.values(props.basicLands || {}).reduce((sum, n) => sum + (n || 0), 0)
+  if (props.deck.length > 0 || basicCount > 0) {
     startPlaytest(props.deck, props.basicLands, props.basicLandCards)
   }
 }, { immediate: true })
@@ -245,8 +247,8 @@ function handleHandCardClick(index, event) {
 function showCardMenu(zone, index, event) {
   event.stopPropagation()
   contextMenu.visible = true
-  contextMenu.x = event.clientX
-  contextMenu.y = event.clientY
+  contextMenu.x = Math.min(Math.max(event.clientX, 12), window.innerWidth - 180)
+  contextMenu.y = Math.min(Math.max(event.clientY, 12), window.innerHeight - 160)
   contextMenu.zone = zone
   contextMenu.cardIndex = index
 }
@@ -281,6 +283,8 @@ function handleReturnFromGraveyard() {
 }
 
 function handleClose() {
+  graveyardExpanded.value = false
+  contextMenu.visible = false
   endPlaytest()
   emit('close')
 }

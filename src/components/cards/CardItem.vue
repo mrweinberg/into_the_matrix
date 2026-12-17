@@ -4,19 +4,29 @@
     :data-color="colorClass"
     :data-digital="digital || undefined"
     :data-pt="card.pt ? 'yes' : 'no'"
+    :role="clickable ? 'button' : undefined"
+    :tabindex="clickable ? 0 : undefined"
     @click="handleClick($event)"
+    @keydown.enter.prevent="clickable && handleClick($event)"
+    @keydown.space.prevent="clickable && handleClick($event)"
     @contextmenu="handleRightClick"
   >
-    <!-- Note Indicator -->
-    <div v-if="noteInfo" class="note-indicator" :title="noteInfo.text">
-      {{ getBadgeIcon(noteInfo.badge) || '📝' }}
-    </div>
-    
     <div class="card-header">
       <span class="card-name">{{ card.name }}</span>
       <span class="mana-cost" v-html="formattedCost"></span>
     </div>
     <div class="art-container">
+      <!-- Note Indicator positioned on art corner so it never overlaps mana cost -->
+      <button
+        v-if="noteInfo"
+        type="button"
+        class="note-indicator"
+        :title="noteInfo.text"
+        :aria-label="'Edit note for ' + card.name"
+        @click.stop="$emit('edit-note', card)"
+      >
+        {{ getBadgeIcon(noteInfo.badge) || '📝' }}
+      </button>
       <div class="art-missing">{{ imageError ? 'Art Missing' : 'Loading...' }}<br>{{ card.fileName }}</div>
       <img
         v-show="!imageError"
@@ -126,14 +136,21 @@ function onImageError() {
 <style scoped>
 .note-indicator {
   position: absolute;
-  top: 4px;
-  right: 4px;
-  z-index: 10;
+  top: 6px;
+  left: 6px;
+  z-index: 12;
   font-size: 0.9rem;
-  background: rgba(0, 0, 0, 0.7);
-  padding: 2px 4px;
-  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.78);
+  border: 1px solid rgba(0, 255, 65, 0.45);
+  padding: 2px 5px;
+  border-radius: 4px;
   cursor: pointer;
+  line-height: 1.2;
+}
+
+.note-indicator:hover {
+  border-color: var(--matrix-green);
+  background: rgba(0, 0, 0, 0.92);
 }
 </style>
 

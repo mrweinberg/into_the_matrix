@@ -24,10 +24,10 @@
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
 }
 
-/* Individual card sizing */
+/* Individual card sizing (exact standard MTG 2.5" x 3.5") */
 .print-card {
-  width: 2.25in;
-  height: 3.15in;
+  width: 2.5in;
+  height: 3.5in;
   box-sizing: border-box;
   border: 1px solid #000;
   border-radius: 10px;

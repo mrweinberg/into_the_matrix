@@ -22,13 +22,26 @@
       <!-- Card Selector (Dashboard Mode Only) -->
       <div v-if="mode === 'dashboard'" class="print-card-selector no-print">
         <div class="selector-available">
-          <div class="selector-header">Available Cards (click to add)</div>
+          <div class="selector-header selector-header-row">
+            <span>Available Cards ({{ filteredAvailableCards.length }})</span>
+            <input
+              v-model="searchQuery"
+              type="text"
+              class="selector-search"
+              placeholder="Filter by name or ID..."
+              aria-label="Filter available cards"
+            />
+          </div>
           <div class="selector-grid">
             <div
-              v-for="card in availableCards"
+              v-for="card in filteredAvailableCards"
               :key="card.id"
               class="selector-card"
+              role="button"
+              tabindex="0"
               @click="addCard(card)"
+              @keydown.enter.prevent="addCard(card)"
+              @keydown.space.prevent="addCard(card)"
             >
               <span class="selector-card-name">{{ card.name }}</span>
               <span class="selector-card-cost" v-html="formatCost(card.cost)"></span>
@@ -36,7 +49,17 @@
           </div>
         </div>
         <div class="selector-selected">
-          <div class="selector-header">Selected ({{ totalCards }})</div>
+          <div class="selector-header selector-header-row">
+            <span>Selected ({{ totalCards }})</span>
+            <button
+              v-if="selectedCards.length > 0"
+              type="button"
+              class="selector-clear-btn"
+              @click="clearSelection"
+            >
+              Clear All
+            </button>
+          </div>
           <div v-if="selectedCards.length === 0" class="empty-selection">
             Click cards to add them
           </div>
@@ -87,7 +110,7 @@
 
   <!-- Teleport print content to body for clean printing -->
   <Teleport to="body">
-    <div v-if="show && expandedCards.length > 0" class="print-only-container">
+    <div v-if="show && expandedCards.length > 0" ref="printContainerRef" class="print-only-container">
       <PrintProxyGrid
         :cards="expandedCards"
         :display-mode="displayMode"
@@ -123,6 +146,8 @@ defineEmits(['close'])
 const cardStore = useCardStore()
 const displayMode = ref('art')
 const selectedCards = ref([])
+const searchQuery = ref('')
+const printContainerRef = ref(null)
 
 // Helper to check if a card is a basic land
 function isBasicLand(card) {
@@ -133,6 +158,14 @@ function isBasicLand(card) {
 // Available cards for dashboard mode (excluding basic lands)
 const availableCards = computed(() => {
   return cardStore.frontFaceCards.filter(card => !isBasicLand(card))
+})
+
+const filteredAvailableCards = computed(() => {
+  const q = searchQuery.value.trim().toLowerCase()
+  if (!q) return availableCards.value
+  return availableCards.value.filter(card =>
+    card.name.toLowerCase().includes(q) || card.id.toLowerCase().includes(q)
+  )
 })
 
 // Initialize selected cards when modal opens or initialCards changes
@@ -163,6 +196,7 @@ watch(
   (show) => {
     if (!show) {
       displayMode.value = 'art'
+      searchQuery.value = ''
     }
   }
 )
@@ -217,43 +251,55 @@ function decreaseQuantity(cardId) {
   }
 }
 
+function clearSelection() {
+  selectedCards.value = []
+}
+
 function formatCost(cost) {
   return replaceSymbols(cost || '')
 }
 
-const PRINT_IMAGE_WIDTH = 750
-const PRINT_JPEG_QUALITY = 0.85
-
-async function handlePrint() {
-  const container = document.querySelector('.print-only-container')
-  if (!container) { window.print(); return }
-
-  const images = container.querySelectorAll('img')
-  const originals = []
-
-  // Downscale each image via canvas to reduce PDF size
-  await Promise.all(Array.from(images).map((img) => {
-    return new Promise((resolve) => {
-      if (!img.naturalWidth) { resolve(); return }
-      originals.push({ el: img, src: img.src })
-
-      const scale = PRINT_IMAGE_WIDTH / img.naturalWidth
-      const canvas = document.createElement('canvas')
-      canvas.width = PRINT_IMAGE_WIDTH
-      canvas.height = Math.round(img.naturalHeight * scale)
-
-      const ctx = canvas.getContext('2d')
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
-      img.src = canvas.toDataURL('image/jpeg', PRINT_JPEG_QUALITY)
-      resolve()
-    })
-  }))
-
-  // Small delay for DOM to settle, then print
-  await new Promise(r => setTimeout(r, 50))
+function handlePrint() {
   window.print()
-
-  // Restore original high-res srcs after print dialog closes
-  originals.forEach(({ el, src }) => { el.src = src })
 }
 </script>
+
+<style scoped>
+.selector-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.selector-search {
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(0, 255, 65, 0.35);
+  border-radius: 3px;
+  color: #fff;
+  padding: 4px 8px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+  width: 190px;
+}
+
+.selector-search:focus {
+  outline: none;
+  border-color: var(--matrix-green);
+}
+
+.selector-clear-btn {
+  background: rgba(255, 107, 107, 0.12);
+  border: 1px solid #ff6b6b;
+  color: #ff6b6b;
+  border-radius: 3px;
+  padding: 2px 8px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.selector-clear-btn:hover {
+  background: rgba(255, 107, 107, 0.3);
+}
+</style>
