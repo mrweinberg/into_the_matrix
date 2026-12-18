@@ -1,6 +1,8 @@
 import { GoogleGenAI } from "@google/genai";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import 'dotenv/config';
 import { parseDesignBible as parseSharedDesignBible } from "./generate_data.mjs";
 
@@ -13,16 +15,6 @@ const MODEL_ID = process.env.GEMINI_IMAGE_MODEL || "gemini-2.5-flash-image";
 const INPUT_FILE = "MTG INTO THE MATRIX.txt";
 const OVERRIDE_FILE = "artOverrides.json";
 const OUTPUT_DIR = "public/cards";
-
-const SESSION_SEED = Date.now();
-
-const MTG_ARTISTS = [
-  "Kev Walker", "John Avon", "Rebecca Guay", "Terese Nielsen", "Christopher Rush",
-  "Dan Frazier", "Mark Tedin", "Rob Alexander", "Seb McKinnon", "Chris Rahn",
-  "Magali Villeneuve", "Johannes Voss", "Raymond Swanland", "Wayne Reynolds",
-  "Steve Argyle", "Jason Chan", "Ryan Pancoast", "Adam Paquette", "Zoltan Boros",
-  "Richard Kane Ferguson"
-];
 
 let artOverrides = {};
 if (fs.existsSync(OVERRIDE_FILE)) {
@@ -58,19 +50,27 @@ class Card {
   }
 
   // --- 1. KEYWORD PARSING ---
-  getVisualKeywords() {
+  getVisualKeywords(isRealWorld = false) {
     const fullText = this.text.join(" ").toLowerCase();
+    const typeLower = this.type.toLowerCase();
     let cues = [];
 
-    if (fullText.includes("flying")) cues.push("Subject is AIRBORNE / LEVITATING.");
-    if (fullText.includes("haste")) cues.push("Use MOTION BLUR to convey high speed.");
-    if (fullText.includes("deathtouch")) cues.push("Subject's attacks trail GREEN CODE GLITCHES or POISON.");
-    if (fullText.includes("trample")) cues.push("Subject looks MASSIVE, breaking through obstacles/walls.");
-    if (fullText.includes("vigilance")) cues.push("Subject is ALERT, in a defensive martial arts stance.");
-    if (fullText.includes("stealth") || fullText.includes("hexproof") || fullText.includes("shroud")) cues.push("Subject is partially obscured by shadows or 'bending' light.");
-    if (fullText.includes("flash")) cues.push("Subject is bursting into the scene from code/nothingness.");
-    if (fullText.includes("fight")) cues.push("Action shot: Mid-combat impact.");
-    if (fullText.includes("crew")) cues.push("Show scale relative to human pilots/drivers.");
+    const isHuman = typeLower.includes("human") && !typeLower.includes("vehicle");
+    if (fullText.includes("flying")) {
+      if (isRealWorld && isHuman) {
+        cues.push("Subject is piloting or rappelling from elevated industrial catwalks/rigging (humans in the Real World CANNOT levitate or fly like superheroes).");
+      } else {
+        cues.push("Subject is AIRBORNE / FLYING.");
+      }
+    }
+    if (fullText.includes("haste")) cues.push("Use dynamic motion and kinetic energy to convey high speed.");
+    if (fullText.includes("deathtouch")) cues.push(isRealWorld ? "Lethal precision and dangerous industrial/tactical menace." : "Subject's attacks trail subtle green code distortion.");
+    if (fullText.includes("trample")) cues.push("Subject looks powerful and imposing, crashing through obstacles.");
+    if (fullText.includes("vigilance")) cues.push("Subject is alert and braced in a disciplined defensive stance.");
+    if (fullText.includes("stealth") || fullText.includes("hexproof") || fullText.includes("shroud")) cues.push("Subject is partially obscured by deep shadows.");
+    if (fullText.includes("flash") && !isRealWorld) cues.push("Subject is materializing swiftly into the scene from green code distortion.");
+    if (fullText.includes("fight")) cues.push("Action shot: mid-combat physical impact.");
+    if (fullText.includes("crew")) cues.push("Show scale clearly relative to human crew or surroundings.");
 
     return cues.join(" ");
   }
@@ -163,7 +163,9 @@ class Card {
       return "Appearance: Uniform Male Agent, caucasian, identical suit and sunglasses.";
     }
 
-    const uniqueString = this.id + SESSION_SEED;
+    // Deterministic hash on card ID (shared across DFC front/back faces)
+    // so double-faced humans preserve the same gender and ethnicity across transforms.
+    const uniqueString = this.id;
     let hash = 0;
     for (let i = 0; i < uniqueString.length; i++) {
       hash = uniqueString.charCodeAt(i) + ((hash << 5) - hash);
@@ -179,7 +181,7 @@ class Card {
     const randomGender = genders[seed % genders.length];
     const randomEthnicity = ethnicities[(seed * 3) % ethnicities.length];
 
-    return `Character Appearance: ${randomGender}, ${randomEthnicity}. (Consistent Identity).`;
+    return `Character Appearance: ${randomGender}, ${randomEthnicity}. Keep consistent facial features and identity across both faces if double-faced.`;
   }
 
   // --- 4. VEHICLE LOGIC (New in V34) ---
@@ -189,9 +191,14 @@ class Card {
 
     if (!typeLower.includes("vehicle")) return "";
 
-    // A. LEGENDARY VEHICLES (Strict Movie Accuracy)
+    // A. MATRIX MOTORCYCLES / 1999 VEHICLES (check before generic legendary hovercraft rule)
+    if (nameLower.includes("ducati") || nameLower.includes("bike") || nameLower.includes("motorcycle")) {
+      return "VEHICLE APPEARANCE: Glossy late-1990s Ducati 996 Italian sportbike (sleek dark green/black bodywork, chrome exhaust, realistic wheeled street motorcycle—NOT rusted, NO hover pads).";
+    }
+
+    // B. LEGENDARY REAL WORLD HOVERCRAFTS (Strict Movie Accuracy)
     if (typeLower.includes("legendary")) {
-      return "VEHICLE APPEARANCE: This is a LEGENDARY vehicle. It must STRICTLY resemble the specific ship/vehicle from The Matrix films as identified by the card name (e.g., The Nebuchadnezzar, The Logos). Use rusted metal textures, heavy industrial cables, and hovering magnetic pads.";
+      return "VEHICLE APPEARANCE: This is a LEGENDARY Real World Matrix hovercraft. Strictly match its movie silhouette (elongated industrial fuselage studded with circular glowing blue electrostatic hover-pads, dark weathered steel, cables—NO walker legs, NO Warhammer dropship bricks, NO space marines).";
     }
 
     // B. GENERIC VEHICLES (Category Detection)
@@ -225,53 +232,66 @@ class Card {
     // If it's a vehicle, defer to getVehicleVisuals
     if (typeLower.includes("vehicle")) return this.getVehicleVisuals();
 
+    if (typeLower.includes("plant")) {
+      return "PLANT CREATURE APPEARANCE: Must clearly depict organic botanical vines, roots, moss, or bioluminescent hydroponic flora—NOT a standalone human without dominant plant anatomy.";
+    }
+
     const isMachine = typeLower.includes("artifact creature") || typeLower.includes("robot") || typeLower.includes("construct") || typeLower.includes("thopter") || typeLower.includes("juggernaut") || typeLower.includes("horror");
 
     if (!isMachine) return "";
 
     if (nameLower.includes("sentinel") || nameLower.includes("squid") || nameLower.includes("swarm")) {
-      return "ROBOT APPEARANCE: Movie-Accurate Sentinel. A floating machine with a central sensory pod (multiple red eyes) and trailing metallic tentacles. NO humanoid legs/arms.";
+      return "ROBOT APPEARANCE: Movie-Accurate Matrix Sentinel. A floating machine with a central black-metallic sensory pod (multiple glowing red eyes) and trailing articulated metallic tentacles. STRICTLY NO humanoid legs, arms, torso, or skull head.";
     }
 
-    return "ROBOT APPEARANCE: NON-HUMANOID. Industrial, insectoid, or arachnid machinery. Use heavy cables, hydraulics, and sensor eyes. Do NOT depict as a human-shaped android or man in a suit.";
+    return "ROBOT APPEARANCE: STRICTLY NON-HUMANOID Matrix machine. Industrial, insectoid, arachnid, or cephalopod machinery with rusted dark metal, heavy cables, hydraulics, and glowing red sensor eyes. NEVER depict a human-shaped android, Terminator, Ultron, Iron Man, or bipedal armored mech.";
   }
 
-  getCompositionType() {
+  getCompositionType(isRealWorld = false) {
     if (!this.type.toLowerCase().includes("creature")) return "";
 
     const typeLower = this.type.toLowerCase();
     const isRobot = typeLower.includes("robot") || typeLower.includes("construct");
 
-    const roll = Math.floor(Math.random() * 100);
+    // Deterministic roll from card ID so prompt inspection and regeneration are reproducible
+    let hash = 0;
+    for (let i = 0; i < this.id.length; i++) {
+      hash = this.id.charCodeAt(i) + ((hash << 5) - hash);
+    }
+    const roll = Math.abs(hash) % 100;
 
     // Robots get machine-appropriate compositions (no coats, no martial arts)
     if (isRobot) {
       if (roll < 25) {
-        return "COMPOSITION: MENACING APPROACH. The machine advancing toward the viewer, tentacles/arms extended, red sensor eyes glowing.";
+        return "COMPOSITION: MENACING APPROACH. The machine advancing toward the viewer, tentacles/claws extended, red sensor eyes glowing.";
       } else if (roll < 50) {
         return "COMPOSITION: SWARM FORMATION. Multiple units in coordinated pattern, emphasizing their mechanical precision and numbers.";
       } else if (roll < 75) {
-        return "COMPOSITION: MECHANICAL DETAIL. Close-up on joints, sensors, or weapons systems. Industrial texture and cold metal.";
+        return "COMPOSITION: MECHANICAL DETAIL. Close-up on hydraulic limbs, sensors, or industrial weapon assemblies.";
       } else {
-        return "COMPOSITION: HUNTING/SEARCHING. The machine scanning an environment, sensor pod rotating, searching for targets.";
+        return "COMPOSITION: HUNTING/SEARCHING. The machine scanning a dim environment, sensor pod rotating, searching for targets.";
       }
     }
 
     // Humanoid creatures get varied compositions
     if (roll < 35) {
-      return "COMPOSITION: Use the context of the card to determine the composition.";
+      return "COMPOSITION: Use the context of the card to determine a natural, grounded cinematic composition.";
     } else if (roll < 45) {
-      return "COMPOSITION: DYNAMIC ACTION. High kinetic energy. Mid-air kick, dodging bullets, or diving while shooting. Use motion blur and Dutch angles.";
+      return isRealWorld
+        ? "COMPOSITION: DYNAMIC ACTION. High kinetic energy in gritty Real World combat—bracing a weapon, diving behind rusted cover, or holding a barricade."
+        : "COMPOSITION: DYNAMIC ACTION. High kinetic energy. Mid-air martial arts strike, dodging bullets, or diving across a rooftop.";
     } else if (roll < 55) {
-      return "COMPOSITION: HEROIC STANCE. The subject is standing tall, centered, looking cool and collected. Coat billowing in the wind. Iconic movie poster vibe.";
+      return isRealWorld
+        ? "COMPOSITION: HEROIC STANCE. The subject stands resolute and grounded in worn Zion fatigues/knitwear amid industrial architecture."
+        : "COMPOSITION: HEROIC STANCE. The subject stands tall, centered, composed. Long Matrix coat catching the wind.";
     } else if (roll < 65) {
-      return "COMPOSITION: INTENSE CLOSE-UP. Focus on the face, eyes, or specific cybernetic details. Shallow depth of field, high emotion or focus.";
+      return "COMPOSITION: INTENSE CLOSE-UP. Focus on the face, expression, and character details with shallow depth of field.";
     } else if (roll < 80) {
-      return "COMPOSITION: IMPOSING LOW ANGLE. The camera looks up at the subject, making them appear powerful and dominant. Noir lighting, strong shadows.";
+      return "COMPOSITION: IMPOSING LOW ANGLE. Camera looks up at the subject, creating strong silhouette and dramatic shadows.";
     } else if (roll < 90) {
-      return "COMPOSITION: ENVIRONMENTAL WIDE SHOT. The subject is placed within a massive, impressive setting. Emphasize the scale of the world.";
+      return "COMPOSITION: ENVIRONMENTAL WIDE SHOT. The subject is anchored within a massive, atmospheric Matrix or Zion setting.";
     } else {
-      return "COMPOSITION: STEALTH / TENSION. The subject is taking cover behind a wall, peeking around a corner, or moving through shadows. Suspenseful atmosphere.";
+      return "COMPOSITION: STEALTH / TENSION. The subject takes cover behind a pillar or moves quietly through shadows.";
     }
   }
 
@@ -282,9 +302,11 @@ class Card {
     const flavorLower = this.flavor.toLowerCase();
     const combinedText = nameLower + " " + textLower + " " + flavorLower;
 
-    const TECH_1999 = "TECHNOLOGY LEVEL: Late 1990s Contemporary. Standard wheeled cars, helicopters, CRT monitors. NO hovercars. NO spaceships.";
-    const TECH_SCIFI = "TECHNOLOGY LEVEL: Post-Apocalyptic Sci-Fi. Hovercrafts with magnetic pads, walkers (APUs), lightning rifles, tesla coils, rusted heavy machinery.";
-    const TECH_SURREAL = "TECHNOLOGY LEVEL: Surreal/Digital. Abstract code, glitch effects, impossible geometry.";
+    // Avoid mentioning "CRT monitors" or "hovercrafts/walkers" globally so they
+    // don't randomly photobomb unrelated outdoor scenes.
+    const TECH_1999 = "TECHNOLOGY LEVEL: Grounded Late-1990s Contemporary (1999). Standard 1990s wheeled cars and architecture ONLY. NO hovercars, NO spaceships, NO futuristic armor, NO cyberpunk neon billboards, NO random CRT monitors outdoors.";
+    const TECH_SCIFI = "TECHNOLOGY LEVEL: Gritty Post-Apocalyptic Real World (The Matrix trilogy). Salvaged rusted metal, heavy industrial cables, utilitarian knitwear/canvas fatigues. NO flying cars, NO Star Wars AT-AT/AT-ST walkers, NO Fallout/Halo/Warhammer closed power armor, NO superhero laser/magic beams, NO Matrix sunglasses or black leather trenchcoats.";
+    const TECH_SURREAL = "TECHNOLOGY LEVEL: Matrix Digital Simulation. Subtle cascading green code and clean architectural glitch distortions—NO readable gibberish English words or neon cyberpunk signs.";
 
     // === CREATURE LOGIC ===
     if (typeLower.includes("creature")) {
@@ -358,24 +380,21 @@ class Card {
     const resolvedWorld = world || this.getWorldContext();
     const typeLower = this.type.toLowerCase();
 
-    let baseStyle = "Official Magic: The Gathering House Style.";
+    // Consistent painterly MTG oil style without artist names (naming real artists
+    // causes forged corner signatures and clashing comic/watercolor styles).
     if (typeLower.includes("instant") || typeLower.includes("sorcery") || typeLower.includes("enchantment")) {
-      baseStyle = "Abstract Surrealism or Dynamic Action Illustration.";
-    } else if (resolvedWorld.setting.includes("Real World") || resolvedWorld.setting.includes("Zion") || resolvedWorld.setting.includes("Machine")) {
-      baseStyle = "Gritty Impasto Realism. Heavy texture, emphasis on rust, sweat, grime. Classical oil painting vibe.";
-    } else if (resolvedWorld.setting.includes("Matrix") || resolvedWorld.setting.includes("Construct") || resolvedWorld.setting.includes("City")) {
-      baseStyle = "Sleek, High-Fidelity Realism Painting. Sharp edges, polished surfaces, clear lighting. Realistic oil painting.";
+      return "Cinematic Painterly Oil Illustration in modern Magic: The Gathering house style. Rich brushwork, cohesive realistic rendering, dramatic lighting. NO comic-book outlines, NO watercolor sketch aesthetic, NO artist signatures.";
     }
-
-    const roll = Math.floor(Math.random() * 100);
-
-    if (roll < 50) {
-      const artistIndex = Math.floor(Math.random() * MTG_ARTISTS.length);
-      const artist = MTG_ARTISTS[artistIndex];
-      return `Style of ${artist}.`;
+    if (resolvedWorld.setting.includes("Real World") || resolvedWorld.setting.includes("Zion") || resolvedWorld.setting.includes("Machine") || resolvedWorld.setting.includes("Hovercraft") || resolvedWorld.setting.includes("Power Plant")) {
+      return "Gritty Impasto Oil Painting in modern Magic: The Gathering house style. Heavy painterly texture, rust, sweat, weathered metal, grounded cinema realism. NO comic-book cel shading, NO artist signatures.";
     }
+    return "Sleek Cinematic Oil Painting in modern Magic: The Gathering house style. Sharp atmospheric realism, rich shadows, moody 1999 film cinematography. NO comic-book outlines, NO artist signatures.";
+  }
 
-    return baseStyle;
+  isRealWorldSetting(world) {
+    if (!world?.setting) return false;
+    const s = world.setting;
+    return s.includes("Real World") || s.includes("Zion") || s.includes("Machine") || s.includes("Hovercraft") || s.includes("Power Plant") || s.includes("Nebuchadnezzar") || s.includes("Pod Field");
   }
 
   getOverride() {
@@ -390,17 +409,18 @@ class Card {
       world.setting = override.setting;
     }
 
+    const isRealWorld = this.isRealWorldSetting(world);
     const subjectColor = this.getSubjectColor();
     let artStyle = this.getArtStyle(world);
     let diversity = this.getCharacterDiversity();
-    let composition = this.getCompositionType();
+    let composition = this.getCompositionType(isRealWorld);
 
-    // UPDATED: Now fetches Vehicle Visuals if applicable
+    // UPDATED: Now fetches Vehicle/Robot/Plant Visuals if applicable
     const robotVisuals = this.getRobotVisuals();
 
     // NEW V33 FEATURES (computed AFTER override.setting is applied)
     let lighting = this.getLighting(world);
-    const visualKeywords = this.getVisualKeywords();
+    const visualKeywords = this.getVisualKeywords(isRealWorld);
     const framingInstruction = this.getFramingInstruction();
     if (framingInstruction) {
       composition = framingInstruction;
@@ -410,31 +430,31 @@ class Card {
     const characterDesc = override?.character?.replace(/\.+$/, '');  // Remove trailing periods
     if (this.type.toLowerCase().includes("legendary")) {
       if (characterDesc) {
-        // We have a specific character description from overrides - use it
         likenessInstruction = `LEGENDARY CHARACTER. SPECIFIC APPEARANCE: ${characterDesc}. Depict this specific character accurately.`;
       } else {
-        // Legendary but no character data (might be a vehicle or unknown character)
-        likenessInstruction = "LEGENDARY character/subject. Must resemble the specific character/vehicle from The Matrix films.";
+        likenessInstruction = "LEGENDARY character/subject. Must strictly resemble the specific character or vehicle from The Matrix trilogy.";
       }
     } else if (characterDesc) {
       likenessInstruction = `SPECIFIC CHARACTER APPEARANCE: ${characterDesc}.`;
     } else if (this.type.toLowerCase().includes("creature")) {
-      likenessInstruction = "Generic character. Do NOT resemble any specific actor from The Matrix films.";
+      likenessInstruction = "Generic original character. Do NOT resemble any specific actor from The Matrix films.";
     } else {
-      likenessInstruction = "Use your judgment. Ensure diverse character representation.";
+      likenessInstruction = "Use grounded, cinematic storytelling with diverse character representation.";
     }
 
     let sunglassesConstraint = "";
-    if (world.setting.includes("Real World") || world.setting.includes("Zion") || world.setting.includes("Machine") || world.setting.includes("Hovercraft") || world.setting.includes("Power Plant")) {
-      sunglassesConstraint = "NO SUNGLASSES. Characters in the Real World/Zion never wear sunglasses.";
+    if (isRealWorld) {
+      sunglassesConstraint = "NO SUNGLASSES and NO black Matrix leather trenchcoats. Real World/Zion characters wear worn knit sweaters, canvas, leather harnesses, or dark utilitarian fatigues.";
     } else {
-      sunglassesConstraint = "SUNGLASSES encouraged. Characteristic of the Matrix simulation.";
+      sunglassesConstraint = "1999 Matrix attire (tailored suits, dark trenchcoats, or everyday 1990s clothing). Sunglasses optional depending on character role.";
     }
 
     let visualContext = this.flavor.length > 0 ? this.flavor : this.text.join(" ");
 
     let subjectDescription = `Color accents: ${subjectColor}. ${likenessInstruction} ${diversity}`.trim();
-    let weaponry = "WEAPONS: Modern firearms, martial arts, or lightning rifles (Real World only). No fantasy/medieval weapons.";
+    let weaponry = isRealWorld
+      ? "WEAPONS (if armed): Grounded industrial lightning rifles, conventional firearms, or hand-to-hand combat. NO fantasy/medieval weapons, NO glowing sci-fi plasma guns, NO superhero bare-hand magic beams."
+      : "WEAPONS (if armed): Realistic 1999 ballistic firearms or martial arts only. NO fantasy weapons, NO sci-fi plasma guns, NO bare-hand superhero energy beams.";
 
     if (override) {
       if (override.subject) {
@@ -466,7 +486,8 @@ class Card {
       world.tech,
       weaponry,
       robotVisuals,
-      sunglassesConstraint
+      sunglassesConstraint,
+      "STRICT QUALITY GUARDRAILS: Full-bleed edge-to-edge painting. ZERO text, ZERO artist signatures or watermarks, ZERO borders/picture frames, ZERO real-world brand logos, ZERO readable neon/billboard/HUD text, ZERO comic-book split panels. Clean 5-fingered human anatomy."
     ].filter(c => c && c.trim());
 
     // Build the numbered constraints section
@@ -598,8 +619,16 @@ async function generateArtForCard(aiClient, card, isDryRun, forceOverwrite) {
     const duration = ((endTime - startTime) / 1000).toFixed(2);
 
     if (imageBase64) {
-      fs.writeFileSync(outputPath, imageBase64, 'base64');
-      console.log(`   ✅ Saved to ${outputPath} (${duration}s)`);
+      const tmpRaw = path.join(os.tmpdir(), `itm_${Date.now()}_${card.getFileName()}.raw`);
+      fs.writeFileSync(tmpRaw, imageBase64, 'base64');
+      try {
+        execFileSync('magick', [tmpRaw, '-resize', '800x600^', '-gravity', 'center', '-extent', '800x600', '-quality', '82', outputPath]);
+      } catch {
+        fs.copyFileSync(tmpRaw, outputPath);
+      } finally {
+        if (fs.existsSync(tmpRaw)) fs.unlinkSync(tmpRaw);
+      }
+      console.log(`   ✅ Saved 800x600 WebP to ${outputPath} (${duration}s)`);
       return true; // Success
     } else {
       console.error(`   ❌ Failed: No image data returned. (${duration}s)`);
@@ -666,7 +695,7 @@ async function main() {
   }
 
   console.log("------------------------------------------");
-  console.log(`   MATRIX SET ART GENERATOR (V35 - Efficient Delay)`);
+  console.log(`   MATRIX SET ART GENERATOR (V36 - Clean Guardrails & WebP)`);
   if (isDryRun) console.log("   ⚠️  DRY RUN MODE ENABLED ⚠️");
   if (isForce) console.log("   🔥 FORCE MODE: OVERWRITING ALL FILES 🔥");
   if (specificIds) console.log(`   🎯 SPECIFIC MODE: Targeting Card ID(s) '${specificIds.join(", ")}'`);
@@ -675,7 +704,11 @@ async function main() {
   let cardsToProcess = [];
 
   if (specificIds) {
-    cardsToProcess = allCards.filter(card => specificIds.includes(card.id.toUpperCase()));
+    cardsToProcess = allCards.filter(card => {
+      const baseId = card.id.toUpperCase();
+      const faceId = (card.isBackFace ? `${baseId}B` : (card.hasBackFace ? `${baseId}A` : baseId));
+      return specificIds.includes(baseId) || specificIds.includes(faceId);
+    });
     if (cardsToProcess.length === 0) {
       console.error(`❌ Error: No cards matching IDs '${specificIds.join(", ")}' found in ${INPUT_FILE}`);
       return;

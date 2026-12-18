@@ -4,12 +4,24 @@
         "character": "Laurence Fishburne as Morpheus. African American, bald head, broad muscular build, dignified bearing. Iconic small round reflective sunglasses, long black leather coat."
     },
     {
-        "id": "R003",
-        "character": "Belinda McClory as Switch. Androgynous white female, short platinum blonde hair, pale skin, sharp features. Always wears white clothing in the Matrix."
+        "id": "R003a",
+        "character": "Belinda McClory as Switch in the Real World. Androgynous white female, short platinum blonde hair, sharp features. Wears worn utilitarian grey Zion knit sweater and dark cargo pants—NO sci-fi armor, NO sunglasses.",
+        "setting": "Interior corridor of the Nebuchadnezzar hovercraft. Rusted industrial steel, hanging cables, dim cool light.",
+        "sunglasses": false
     },
     {
-        "id": "R008",
-        "character": "Carrie-Anne Moss as Trinity. White female, short slicked-back black hair, angular features, athletic build. Tight black leather/PVC outfit."
+        "id": "R003b",
+        "character": "Belinda McClory as Switch inside the Matrix. Androgynous white female, short platinum blonde hair, pale skin, sharp features. Iconic all-white tailored Matrix outfit and dark rectangular sunglasses."
+    },
+    {
+        "id": "R008a",
+        "character": "Carrie-Anne Moss as Trinity in the Real World. White female, short dark hair, angular features, athletic build. Wears distressed charcoal Zion knit sweater and tactical harness—NO black Matrix leather coat, NO sunglasses.",
+        "setting": "Dim industrial Zion command deck or hovercraft bridge. Weathered steel bulkheads, warm tactical lamps.",
+        "sunglasses": false
+    },
+    {
+        "id": "R008b",
+        "character": "Carrie-Anne Moss as Trinity inside the Matrix. White female, short slicked-back black hair, angular features, athletic build. Sleek black leather Matrix outfit and narrow dark sunglasses."
     },
     {
         "id": "R023",
@@ -36,13 +48,14 @@
     },
     {
         "id": "U052",
-        "character": "Agent Brown. CRITICAL: DO NOT DEPICT HUGO WEAVING. Depicted as a white male with sandy blonde short hair, small close-set eyes, flushed cheeks. Looks like a middle manager, not a warrior. Black suit straining slightly. Completely different person from Agent Smith.",
-        "composition": "STOIC MENACE. Standing rigid, hands clasped behind back, emotionless surveillance pose."
+        "character": "Paul Goddard as Agent Brown. CRITICAL: DO NOT DEPICT HUGO WEAVING and NOT blond. Lean white male with dark brown neatly parted hair, narrow sharp features, cold intense expression. Crisp black suit, white shirt, black tie, rectangular dark sunglasses, coiled earpiece.",
+        "composition": "IMPOSING STANCE. Standing facing three-quarters toward viewer in a green-tinted 1999 office corridor, both arms naturally at his sides or one hand adjusting his sunglasses/earpiece (clean 5-fingered anatomy)."
     },
     {
         "id": "R041",
-        "character": "A Program Vampire from the Merovingian's court. Pale skin, sharp features, elegant but predatory bearing. Dark formal clothing with old-world European aesthetic.",
-        "setting": "The Merovingian's Chateau. Grand marble staircase, ornate chandeliers, gothic European opulence."
+        "character": "Movie-accurate Cain from The Matrix Reloaded (The Merovingian's exile henchman). Lean pale white male with closely shaved buzz-cut head, intense brooding gaze, wearing a dark fitted leather jacket and dark shirt—STRICTLY HUMAN-LOOKING, NO goth vampire fangs, NO sunglasses.",
+        "setting": "The Merovingian's Chateau hall. Dim candlelit marble staircase, dark wood paneling, ornate gothic European opulence.",
+        "sunglasses": false
     },
     {
         "id": "R042",
@@ -51,24 +64,31 @@
     },
     {
         "id": "R047",
-        "character": "Ian Bliss as Bane/Smith. White male possessed by Smith, increasingly unhinged expression, self-inflicted scars on arms.",
-        "setting": "Hovercraft Medical Bay or corridor. Dim lighting, cramped metal walls, unsettling atmosphere."
+        "character": "Ian Bliss as Bane (possessed by Agent Smith). Slender, pale white male with thin receding brown hair, unsettling cold half-smile, worn grey Zion crew knit sweater, subtle self-inflicted scars on his palm/forearm—NOT a muscular buzz-cut action brawler.",
+        "setting": "Hovercraft Medical Bay or cramped metal corridor. Dim industrial lighting, steel bulkheads, eerie tension.",
+        "sunglasses": false
     },
     {
         "id": "R064",
-        "character": "Joe Pantoliano as Cypher. White male, receding dark curly hair, unshaven, weathered face, cynical expression. Wears shabby clothing.",
-        "composition": "SCHEMING TRAITOR. Seated alone, hunched and secretive, lit from below or by screen glow, distrustful glance.",
-        "setting": "The Nebuchadnezzar operator station at night. Alone, lit by green monitor glow, conspiratorial atmosphere."
+        "character": "Joe Pantoliano as Cypher. White male in his 40s, completely bald shaved head, neat short goatee beard, cynical sharp eyes, wearing a tattered grey Real World knit sweater—NO curly hair, NO sunglasses.",
+        "composition": "SCHEMING TRAITOR. Seated alone at the Nebuchadnezzar operator terminal at night, hunched forward in green CRT monitor glow, glancing suspiciously over his shoulder.",
+        "setting": "The Nebuchadnezzar operator deck at night. Cramped rusted steel hull, hanging cables, green-code CRT screens.",
+        "sunglasses": false
     },
     {
         "id": "R065",
-        "character": "A seductive Program from the Matrix. Striking appearance, red dress or red-themed outfit, dangerous allure.",
-        "composition": "ALLURING PRESENCE. Standing confidently, commanding attention, sensual pose, dangerous beauty on display.",
-        "setting": "Busy Matrix city street. Crowd of people in background, she stands out in vivid red against grey surroundings."
+        "character": "Fiona Johnson as The Woman in the Red Dress. Striking BLONDE white woman, confident warm gaze, NO SUNGLASSES, wearing a sleek fitted crimson cocktail dress—standing out vividly.",
+        "composition": "ALLURING PRESENCE. Walking calmly toward viewer down a busy 1999 daytime city sidewalk while monochrome grey-suited business commuters blur past around her.",
+        "setting": "Busy daytime 1999 Matrix city street. Desaturated grey office workers and concrete buildings, NO neon signs, NO sidewalk monitors.",
+        "sunglasses": false,
+        "weaponry": false
     },
     {
         "id": "M07",
-        "character": "Carrie-Anne Moss as Trinity. White female, short slicked-back black hair, angular features, athletic build. Tight black leather/PVC outfit, often on a motorcycle or behind the wheel."
+        "character": "Carrie-Anne Moss as Trinity in the Real World. White female, short dark hair, fierce focused expression, worn dark Zion pilot sweater and harness—NO sunglasses, NO Matrix leather coat.",
+        "subject": "Carrie-Anne Moss as Trinity gripping the dual control yokes inside a Zion hovercraft cockpit as blue electromagnetic arcs and red alarm lights flash past the armored windshield.",
+        "setting": "Zion hovercraft cockpit flying through dark subterranean mechanical tunnels.",
+        "sunglasses": false
     },
     {
         "id": "R088",
@@ -76,26 +96,29 @@
     },
     {
         "id": "U104",
-        "character": "Agent Jones. CRITICAL: DO NOT DEPICT HUGO WEAVING. Depicted as a VERY TALL, EXTREMELY THIN white male with a LONG NARROW FACE, PROMINENT NOSE, and SUNKEN CHEEKS. Jet black slicked hair, pale almost sickly complexion. Looks gaunt and skeletal. Black suit hangs loosely on thin frame. Completely different person from Agent Smith.",
-        "composition": "HUNTING STANCE. Alert, scanning for targets, one hand reaching for concealed weapon."
+        "character": "Robert Taylor as Agent Jones. CRITICAL: DO NOT DEPICT HUGO WEAVING. Stocky, broad-shouldered, square-jawed white male with thick dirty-blond/light-brown hair swept back, stern heavy brow. Immaculate black suit, black tie, dark rectangular sunglasses, coiled earpiece.",
+        "composition": "HUNTING STANCE. Striding purposefully across a concrete Matrix rooftop or sterile corridor, alert and physically imposing."
     },
     {
         "id": "U105",
-        "character": "Matt Doran as Mouse. Early 20s white male, boyish face, spiky brown hair, slight build, eager expression. The youngest crew member, enthusiastic programmer.",
-        "composition": "EAGER PROGRAMMER. At a terminal or showing off code, enthusiastic expression, gesturing while explaining something.",
-        "setting": "The Nebuchadnezzar interior."
+        "character": "Matt Doran as Mouse. Skinny, baby-faced white male in his early 20s, messy spiky brown hair, bright eager expression. Wears a distressed oversized olive-grey Zion knit sweater—NOT a grizzled armored soldier.",
+        "composition": "EAGER PROGRAMMER. Leaning enthusiastically over a cluttered hovercraft desk with glowing green-code CRT monitors, gesturing excitedly.",
+        "setting": "The Nebuchadnezzar hovercraft interior. Rusted steel bulkheads, hanging cables, dim cool industrial light.",
+        "sunglasses": false
     },
     {
         "id": "U112",
-        "character": "Marcus Chong as Tank. Young half-black/half-chinese male, shaved head, toned but thin build, warm smile. Born in Zion - no jack plugs. Wears simple worn clothing.",
-        "composition": "OPERATOR AT STATION. Seated before multiple screens with headset, focused but with warm expression, ready to guide the crew."
+        "character": "Marcus Chong as Tank. Young Black/Chinese mixed-heritage male, warm confident smile, shaved head, lean athletic build, no headjack plugs (Zion-born). Wears tattered grey utilitarian sweater.",
+        "composition": "OPERATOR AT STATION. Seated in the open Nebuchadnezzar operator chair wearing a headset before a curved bank of green-code CRT monitors—NOT a sci-fi fighter jet cockpit.",
+        "setting": "The Nebuchadnezzar main deck operator station. Open rusted metal hull, dangling cables, green monitor glow.",
+        "sunglasses": false
     },
     {
         "id": "U113",
-        "subject": "An agent of the matrix. Looks like a generic white guy with greying hair.",
-        "setting": "An interrogation room. White walls, table in the middle.",
-        "composition": "Agent Grey is looming above a man slouched over the table.",
-        "character": "A Matrix Agent. White male, grey hair, cold expression. Black suit, black tie, rectangular sunglasses, earpiece. Identical Agent appearance."
+        "subject": "An immaculate, buttoned-up Matrix Agent looming calmly across an interrogation table.",
+        "setting": "Sterile concrete Matrix interrogation room. Harsh green-tinted overhead fluorescent light, metal table, NO outside neon signs.",
+        "composition": "Agent Grey standing tall and rigid above a seated suspect in crisp black suit, straight tie, earpiece, and sunglasses—clean single head, NO blur ghosts.",
+        "character": "A Matrix Agent with neatly combed short grey hair, cold impassive expression, crisp black suit, white dress shirt buttoned to the collar, straight black tie, rectangular sunglasses, coiled earpiece."
     },
     {
         "id": "U114",
@@ -104,9 +127,11 @@
     },
     {
         "id": "U115",
-        "character": "Monica Bellucci as Persephone. Italian female, long dark hair, pale skin, melancholic beauty, elegant gowns.",
-        "composition": "MELANCHOLIC BEAUTY. Seated or leaning against ornate furniture, wistful expression, isolated in her gilded cage.",
-        "setting": "The Merovingian's Chateau. Ornate European interior, velvet furniture, chandeliers, trapped in opulent prison."
+        "character": "Monica Bellucci as Persephone. Striking Italian woman, long dark wavy hair, warm olive-pale complexion, melancholic aristocratic beauty, NO SUNGLASSES. Wears a sleek fitted white satin/latex evening dress.",
+        "composition": "MELANCHOLIC BEAUTY. Seated gracefully in an ornate velvet chair in a candlelit European salon, wistful knowing expression.",
+        "setting": "The Merovingian's Chateau salon. Warm candlelight, marble, gilded woodwork, red velvet—NO CRT monitors or computer equipment.",
+        "sunglasses": false,
+        "weaponry": false
     },
     {
         "id": "U117",
@@ -118,21 +143,33 @@
         "character": "Nathaniel Lees as Captain Mifune. Māori/Pacific Islander male, fierce warrior, commanding presence. APU pilot commander."
     },
     {
-        "id": "R101",
-        "character": "Laurence Fishburne as Morpheus. African American, bald head, broad muscular build, dignified bearing. Long black leather coat, warrior stance."
+        "id": "R101a",
+        "character": "Laurence Fishburne as Morpheus in the Real World. African American, bald head, broad muscular build, dignified bearing. Wears a tattered olive-grey Zion knit sweater and leather utility vest—NO Matrix black leather coat, NO sunglasses.",
+        "setting": "Zion's Temple cavern or Nebuchadnezzar deck. Warm torchlight and industrial steel.",
+        "sunglasses": false
+    },
+    {
+        "id": "R101b",
+        "character": "Laurence Fishburne as Morpheus inside the Matrix. African American, bald head, broad muscular build, dignified bearing. Iconic small round pince-nez sunglasses, dark tailored vest and flowing black leather trenchcoat—NO armored superhero chestplate."
     },
     {
         "id": "R106",
-        "character": "Harry Lennix as Commander Lock. African American male, military bearing, stern expression, shaved head. Zion military commander.",
-        "setting": "Zion Command Center. War room with tactical displays, military personnel, serious atmosphere."
+        "character": "Harry Lennix as Commander Lock. Tall, slender, sharp-featured African American male with shaved head and neat trimmed goatee, stern military bearing. Wears a fitted dark slate-grey Zion military officer uniform jacket—NO bulky Halo/sci-fi chest armor.",
+        "setting": "Zion Command Center. Dim industrial war room with holographic tactical table and metal catwalks.",
+        "sunglasses": false
     },
     {
         "id": "R107",
-        "character": "Jada Pinkett Smith as Niobe. African American female, short cropped hair, athletic build, fierce determined expression. Ship captain, skilled pilot."
+        "character": "Jada Pinkett Smith as Niobe. African American female, short cropped dark hair, lean athletic build, fierce determined expression. Wears fitted dark distressed Zion pilot leather-and-canvas jacket—NO chunky gold sci-fi armor, NO sunglasses.",
+        "subject": "Jada Pinkett Smith as Niobe piloting The Logos at breakneck speed from the cramped hovercraft flight deck, banking hard through subterranean mechanical lines.",
+        "setting": "Cockpit of The Logos hovercraft racing through narrow Real World mechanical tunnels, sparks and blue hover-pad glow outside the reinforced glass.",
+        "sunglasses": false
     },
     {
         "id": "R109",
-        "character": "Laurence Fishburne as Morpheus. African American, bald head, broad muscular build, dignified bearing. Contemplative, wise expression."
+        "character": "Laurence Fishburne as Morpheus in the Real World. African American, bald head, broad build, contemplative wise expression. Wears a worn charcoal Zion knit sweater—NO Matrix leather coat, NO sunglasses, NO green Matrix code.",
+        "setting": "Interior of the Nebuchadnezzar bridge. Dim rusted industrial metal, cool ambient steel light.",
+        "sunglasses": false
     },
     {
         "id": "R112",
@@ -146,12 +183,10 @@
     },
     {
         "id": "R115",
-        "subject": "Apoc from The Matrix as portrayed by Julian Arahanga",
-        "setting": "The Nebuchadnezzar's Crew Quarters",
-        "composition": "Medium shot of Apoc sitting at a small table, reading a book. The room is dimly lit with greenish hues from the ship's monitors.",
-        "artStyle": "Painterly, cyberpunk aesthetic with a focus on moody lighting and detailed textures.",
-        "sunglasses": false,
-        "character": "Julian Arahanga as Apoc. Māori male, dark hair pulled back, goatee, intense focused expression. Wears dark tactical clothing."
+        "subject": "Julian Arahanga as Apoc bursting through a Matrix corridor in a dynamic gunfight/break-in action shot, firing a 1999 tactical rifle as concrete chips and green digital sparks fly.",
+        "setting": "1999 Matrix corporate office corridor under fluorescent green-tinted light.",
+        "composition": "DYNAMIC ACTION. Low-angle action shot of Apoc charging forward with kinetic energy—NOT reading a book.",
+        "character": "Julian Arahanga as Apoc. Māori male with long dark hair pulled back, goatee, fierce intense expression, dark Matrix tactical leather coat and narrow sunglasses."
     },
     {
         "id": "R116",
@@ -182,8 +217,14 @@
         "setting": "Matrix park or street at sunrise. Beautiful golden light, peaceful early morning, her created sunrise painting the sky."
     },
     {
-        "id": "M12",
-        "character": "Keanu Reeves as Neo. Tall, lean build, shoulder-length black hair, clean-shaven. Long black coat, black clothes. The One."
+        "id": "M12a",
+        "character": "Keanu Reeves as Neo in the Real World (trilogy era). Clean-shaven, short dark hair, calm resolute expression. Wears a tattered dark grey Zion knit sweater and worn trousers—NO long John Wick beard/hair, NO black Matrix coat, NO sunglasses.",
+        "setting": "Zion's cavernous Temple or docking bay filled with hopeful humans lit by warm incandescent light.",
+        "sunglasses": false
+    },
+    {
+        "id": "M12b",
+        "character": "Keanu Reeves as Neo, The One inside the Matrix. Clean-shaven, short dark hair, long black Matrix cassock trenchcoat and sleek narrow dark sunglasses, soaring above the 1999 cityscape."
     },
     {
         "id": "M16",
@@ -202,15 +243,17 @@
     },
     {
         "id": "U044",
-        "character": "Malcolm Kennard as Abel. White male, short neat blonde hair, sharp angular features, pale complexion, cold professional expression. Dressed in an immaculate tailored black suit. In werewolf form: retains human intelligence in eyes, sleek formidable build.",
-        "setting": "The Merovingian's Chateau entrance. Grand ornate doors, marble floors, gothic European opulence with candelabras.",
-        "composition": "IMPOSING GUARDIAN. Standing with arms crossed at the entrance, blocking the way. Sneering down at the viewer with arrogant confidence.",
-        "subject": "Malcolm Kennard as Abel standing guard at the Chateau. Crisp suit, arrogant posture, hint of supernatural strength."
+        "character": "Malcolm Kennard as Abel from The Matrix Reloaded. STRICTLY HUMAN-LOOKING white male (NEVER a furry werewolf monster or animal hybrid), short neat blonde hair, sharp angular features, cold menacing stare. Wears dark tailored European leather/suit.",
+        "setting": "The Merovingian's Chateau entrance hall. Grand ornate doors, marble floors, warm candelabra light.",
+        "composition": "IMPOSING GUARDIAN. Standing squarely in front of the ornate Chateau doors blocking passage, hand near concealed weapon, arrogant predatory posture.",
+        "subject": "Malcolm Kennard as Abel, a strictly human-looking dangerous exile bouncer standing guard inside the Chateau—NO furry wolf head, NO claws, NO sunglasses.",
+        "sunglasses": false
     },
     {
         "id": "C106",
-        "setting": "A workshop in the real world, near Zion",
-        "subject": "A large pot of molten metal, with a sentinel being melted into it."
+        "setting": "A gritty Real World Zion foundry workshop.",
+        "subject": "A huge industrial crucible of glowing molten iron melting down a mangled, strictly non-humanoid tentacled Sentinel husk (NO humanoid Terminator skeleton, NO sunglasses).",
+        "sunglasses": false
     },
     {
         "id": "U005",
@@ -219,11 +262,12 @@
     },
     {
         "id": "M01",
-        "subject": "The Oracle (an old Black lady with white hair and a warm smile) and The Architect (a middle-aged white man with white hair in a suit) sitting on a bench, engaged in a deep conversation.",
-        "setting": "Inside the matrix, but without any digital artifacts. A serene park with lush greenery and a calm pond reflecting the sky.",
-        "artStyle": "Resemble the works of Terese Nielsen",
-        "composition": "The Oracle and The Architect in the foreground, the city in the background",
-        "lighting": "Soft, natural lighting with a warm glow, evoking a sense of peace and contemplation."
+        "subject": "Gloria Foster as The Oracle (elderly Black woman with short curly grey hair, warm knowing smile, patterned coat) and Helmut Bakaitis as The Architect (elderly white man with neat trimmed white beard and white three-piece suit) seated side-by-side on a wooden park bench at dawn—NO sunglasses on either character.",
+        "setting": "Serene Matrix city park at golden sunrise overlooking a calm pond and distant green-tinted 1999 skyline.",
+        "composition": "The Oracle and The Architect seated on the park bench in the foreground, tranquil golden sunrise sky and distant city behind them.",
+        "lighting": "Soft warm golden sunrise light evoking peace and quiet finality.",
+        "sunglasses": false,
+        "weaponry": false
     },
     {
         "id": "U008",
@@ -250,27 +294,39 @@
     },
     {
         "id": "M20",
-        "subject": "The Nebuchadnezzar hovercraft. ICONIC SHIP: Resembling a rugged, metallic beetle, the ship has a bulky, submarine-like hull designed for sewer navigation. Its dark grey surface is encased in industrial plating, exposed pipes, and vents. Instead of wings, it utilizes heavy electromagnetic pads that emit crackling blue lightning for propulsion. The aesthetic is purely functional and scavenged, devoid of sleek lines.",
-        "setting": "Real World sewer tunnels. Dark mechanical passages, water below, pipes and cables lining walls.",
-        "composition": "The ship in profile or three-quarter view, hovering through massive mechanical tunnels. Blue glow from hover pads illuminating surroundings."
+        "subject": "The Nebuchadnezzar hovercraft from The Matrix (1999). ICONIC SILHOUETTE: Long, narrow, skeletal dark-steel fuselage studded along both sides with dozens of circular flat electromagnetic hover-pads crackling with blue electrostatic arcs, delicate antenna masts and gun turrets. NO walker legs, NO cartoon submarine shape, NO space marines.",
+        "setting": "Vast subterranean Real World sewer tunnels. Dark rusted pipes, black water below, dim industrial gloom.",
+        "composition": "Sweeping three-quarter profile of the long skeletal hovercraft gliding silently through massive dark tunnels, blue hover-pad arcs reflecting off wet concrete.",
+        "sunglasses": false
     },
     {
         "id": "R131",
-        "subject": "The Logos hovercraft. Captain Niobe's ship. DISTINCT FROM NEBUCHADNEZZAR: Compact, squat, beetle-like design. Heavily armored with curved hull plating. Gunmetal grey. Fewer but LARGER electromagnetic hover pads on thick articulated struts. Cockpit integrated into front, not on a long neck. Dense bulldog-like silhouette. Built for speed and tight maneuvers.",
-        "setting": "Real World mechanical tunnels. Navigating tight passages at high speed.",
-        "composition": "Dynamic angle showing the compact armored design, blue lightning crackling from hover pads."
+        "subject": "The Logos hovercraft (Captain Niobe's ship) from The Matrix Reloaded/Revolutions. Sleek, fast, streamlined wedge/dart-shaped dark gunmetal hovercraft with narrow armored nose, curved fuselage, and glowing blue circular electromagnetic hover-pads mounted along its hull—NOT a round crab/frog escape pod, NO walker legs.",
+        "setting": "Tight Real World mechanical service tunnels. Narrow pipes and rusted steel walls rushing past at high speed.",
+        "composition": "Dynamic low banking angle as the sleek dart-like hovercraft threads a tight mechanical conduit with blue electrostatic arcs trailing behind.",
+        "sunglasses": false
     },
     {
         "id": "R132",
-        "subject": "The Ducati 996 motorcycle. INSIDE THE MATRIX: Sleek black Italian sportbike. Trinity's iconic motorcycle from the highway chase. Low aggressive stance, distinctive single-sided swingarm, twin headlights. 1990s design aesthetic. Glossy black with chrome accents.",
-        "setting": "Matrix city street or highway. Urban environment with green-tinted lighting.",
-        "composition": "Dynamic angle emphasizing speed and sleekness. Motion blur on wheels if moving."
+        "subject": "Carrie-Anne Moss as Trinity (sleek black leather suit, short slicked-back black hair, dark sunglasses) leaning low at high speed on a glossy dark-green/black Ducati 996 sportbike weaving against oncoming 1999 highway traffic, with the elderly Asian Keymaker (Randall Duk Kim) clinging tightly behind her. CRITICAL: RIDER MUST BE FEMALE (TRINITY), NOT A MAN.",
+        "setting": "Crowded 1999 Matrix freeway overpass. Late-1990s sedans and semi-trucks blurring past in desaturated green-tinted daylight.",
+        "composition": "Dynamic low-angle tracking shot showing Trinity leaning the Ducati 996 sharply between oncoming cars, motion blur on asphalt and wheels."
     },
     {
         "id": "M13",
-        "subject": "The Hammer hovercraft. A HEAVY combat vessel, much larger and more militarized than standard ships. Bristling with weapons. Thick armored hull. Multiple heavy gun turrets visible. Industrial military aesthetic. Dull olive/brown coloring with battle damage.",
-        "setting": "Real World surface or tunnels. Battle conditions, smoke and debris.",
-        "composition": "Imposing view showing scale and weaponry. Sentinel wreckage nearby if space allows."
+        "subject": "The Hammer (Mjolnir) heavy Zion hovercraft from The Matrix Revolutions. Massive elongated cylindrical industrial warship fuselage lined with rows of glowing blue circular electromagnetic hover-pads and twin dorsal turret emplacements—NOT a stubby Warhammer dropship brick, NO humanoid Terminator robots anywhere.",
+        "setting": "Dark cavernous subterranean tunnel breach leading toward Zion, smoke, sparks, and flying debris.",
+        "composition": "Imposing low-angle three-quarter shot of the colossal cylindrical hovercraft surging through smoke and sparks.",
+        "sunglasses": false
+    },
+    {
+        "id": "M15",
+        "subject": "The Deus Ex Machina from The Matrix Revolutions. A colossal, serene, eerie spiky baby-like face formed seamlessly from a hovering swarm of thousands of black metallic micro-bots floating above a spiked industrial Machine City spire, radiating blinding amber-orange golden light—NOT an angry Ultron/Transformers skull robot.",
+        "setting": "The central spire of 01, The Machine City. Infinite black mechanical towers under a dark lightning-riven storm sky.",
+        "composition": "Monumental low-angle wide shot looking up at the towering swarm-formed face glowing with divine amber radiance.",
+        "lighting": "Blinding golden-amber light radiating from the face against oppressive obsidian metal and storm clouds.",
+        "sunglasses": false,
+        "weaponry": false
     },
     {
         "id": "U141",
@@ -366,10 +422,12 @@
     },
     {
         "id": "C179",
-        "subject": "A Zion factory floor where constructs and equipment are assembled. Salvaged machine parts being repurposed. GREEN and BLUE mana land. REAL WORLD.",
-        "setting": "Zion manufacturing zone. Forge, assembly lines, workers building defensive equipment.",
-        "composition": "Industrial workspace with half-assembled constructs. Sparks, tools, human ingenuity at work.",
-        "sunglasses": false
+        "subject": "The Construct Loading Program from The Matrix (1999). Blindingly bright, infinite pure-white digital void with long parallel metallic racks of realistic 1990s tactical gear and equipment receding seamlessly into the stark white horizon—NOT an orange mechanic garage, NOT a Real World factory.",
+        "setting": "The Construct Loading Program. Infinite stark clinical white void with subtle reflections on a seamless white floor.",
+        "composition": "Sweeping wide perspective down endless receding racks of gear in a pure luminous white void.",
+        "lighting": "Pure clinical omnidirectional Construct white light with faint cool green-blue edge reflections.",
+        "sunglasses": false,
+        "weaponry": false
     },
     {
         "id": "R150",
@@ -401,5 +459,80 @@
         "setting": "A Zion armory or hallway. Racks of guns and crates of ammunition line the rough stone walls.",
         "composition": "THE ARMORY LINE. In the foreground, the specialist is handing a rifle to a person. A line of other people waiting their turn stretches into the background.",
         "sunglasses": false
+    },
+    {
+        "id": "C137",
+        "subject": "A gritty Real World Zion scavenger kneeling among dark rusted mechanical ruins, using pliers and a headlamp to salvage copper coils and intact machine parts from shattered wreckage—NO kitchen sieve, NO AT-AT walkers, NO flying cars.",
+        "setting": "Dark Real World surface ruins beneath a stormy black sky.",
+        "sunglasses": false
+    },
+    {
+        "id": "U119",
+        "subject": "A normal human-sized Zion dockworker strapped securely inside the open exposed front cage of a heavy industrial bipedal hydraulic APU cargo-loader mech, using its mechanical manipulator claws to haul massive steel freight crates—STRICTLY normal human scale inside an open-frame exo-walker, NOT a giant human.",
+        "setting": "Cavernous Zion Docking Bay. Warm industrial floodlights, rusted steel trusses, cargo containers.",
+        "sunglasses": false
+    },
+    {
+        "id": "C019a",
+        "character": "Middle Eastern woman in her 30s with dark braided hair, warm resolute expression, wearing simple woven earth-toned Zion civic tunic—NO power armor, NO weapons, NO sunglasses.",
+        "subject": "A calm Zion civic peacemaker standing between tense crowd members in a stone amphitheater, raising open hands to unify them.",
+        "setting": "Zion underground civic plaza. Warm lantern light, carved rock walls, ordinary citizens.",
+        "sunglasses": false,
+        "weaponry": false
+    },
+    {
+        "id": "C019b",
+        "character": "Same Middle Eastern woman in her 30s with dark braided hair from C019a, now inside the Matrix wearing a sleek dark tailored coat and narrow dark sunglasses.",
+        "subject": "The Matrix guardian stepping smoothly into a disciplined defensive martial arts stance across a rain-slicked 1999 city intersection, shielding ordinary pedestrians behind her—NO corporate logos, NO McDonald's, NO Google billboards.",
+        "setting": "Clean rain-slicked 1999 Matrix city street with green-tinted lighting and generic unbranded buildings."
+    },
+    {
+        "id": "C039",
+        "subject": "A Matrix rebel sprinting horizontally sideways across a tiled 1999 subway/office corridor wall in defiance of gravity while bullets shatter concrete tiles behind them—NO neon city billboards, NO 'NEO-TOKYO', NO armored Halo troopers.",
+        "setting": "Green-tinted 1999 Matrix concrete hallway with shattered tiles and flying plaster dust."
+    },
+    {
+        "id": "R027",
+        "subject": "The iconic Spoon Boy scene from The Matrix (1999): a calm, bald young child in simple soft grey robes (NO SUNGLASSES) sitting cross-legged on a living room floor effortlessly bending a silver metal spoon with his mind while a seated visitor watches in quiet wonder.",
+        "setting": "The Oracle's warm sunlit 1999 apartment living room. Cozy sofa, wooden shelves, soft afternoon light through sheer curtains—NO interrogation room, NO white border frame.",
+        "sunglasses": false,
+        "weaponry": false
+    },
+    {
+        "id": "U045",
+        "subject": "A cold, intimidating Matrix Agent in a crisp black suit and sunglasses standing in a dim green-lit server room, extending one hand as crackling siphoned energy arcs out of an opponent's failing terminal toward him—NO wall text, NO 'METER READING', NO barcode scanner gun.",
+        "setting": "Dim green-tinted 1999 Matrix corporate server vault with silent dark hardware racks."
+    },
+    {
+        "id": "U043",
+        "subject": "Grim Real World Machine City reclamation chamber where strictly non-humanoid arachnid/tentacled harvester machines drain spent human pods into dark industrial bio-nutrient conduits—NO billboards, NO 'RECYCLING' text, NO humanoid Terminator androids.",
+        "setting": "Real World Machine City Power Plant lower reclamation bay. Oppressive dark iron, faint red-pink pod glow, industrial pipes.",
+        "sunglasses": false,
+        "weaponry": false
+    },
+    {
+        "id": "U029",
+        "subject": "A chilling Matrix Agent assimilation in a rainy 1999 city street: an ordinary commuter's face and raincoat warp and dissolve into shimmering green digital code as they are overwritten into a suited Agent—NO neon billboards, NO 'ZION' text, NO cyborg armor.",
+        "setting": "Overcast 1999 Matrix city street with muted grey architecture and rain-slicked pavement."
+    },
+    {
+        "id": "U092",
+        "subject": "An eerie mass of glowing emerald roots, tangled vines, and bioluminescent hydroponic plant tendrils creeping through cracked dark steel conduits and server walls—STRICTLY A PLANT CREATURE, NO human body.",
+        "setting": "Dim subterranean Zion hydroponic conduit tunnel where organic roots overtake rusted machinery.",
+        "sunglasses": false,
+        "weaponry": false
+    },
+    {
+        "id": "U087b",
+        "subject": "The hooded Zion botanist transformed inside the Matrix: towering emerald digital vines, glowing moss-covered roots, and massive green-code-veined tree trunks bursting explosively through cracked 1999 asphalt and concrete walls around them.",
+        "setting": "1999 Matrix city street being violently overgrown by luminous emerald botanical roots and canopy.",
+        "sunglasses": false
+    },
+    {
+        "id": "C150",
+        "subject": "Close-up painterly study of a warm, freshly baked chocolate chip cookie resting on a simple homey ceramic plate held out by a gentle hand in a sunlit 1999 apartment kitchen—NO stainless-steel trash cans, NO sunglasses, NO USB cables.",
+        "setting": "The Oracle's cozy sunlit 1999 apartment kitchen. Warm wooden table, soft afternoon window light, baking tray blurred in background.",
+        "sunglasses": false,
+        "weaponry": false
     }
 ]
