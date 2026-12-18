@@ -48,8 +48,10 @@
     },
     {
         "id": "U052",
-        "character": "Paul Goddard as Agent Brown. CRITICAL: DO NOT DEPICT HUGO WEAVING and NOT blond. Lean white male with dark brown neatly parted hair, narrow sharp features, cold intense expression. Crisp black suit, white shirt, black tie, rectangular dark sunglasses, coiled earpiece.",
-        "composition": "IMPOSING STANCE. Standing facing three-quarters toward viewer in a green-tinted 1999 office corridor, both arms naturally at his sides or one hand adjusting his sunglasses/earpiece (clean 5-fingered anatomy)."
+        "character": "Paul Goddard likeness (clean-cut early-30s Australian/British-looking secret-service enforcer). Youthful, smooth, slightly oval-jawed face with NO deep cheek hollows and NO forehead creases, straight nose, calm impassive expression, thick neat chestnut-brown hair with a low soft side-part and full low hairline. Crisp dark charcoal-olive 1990s business suit, white shirt, straight dark tie, dark rectangular sunglasses, coiled clear acoustic earpiece.",
+        "subject": "Clean-cut early-30s suited government enforcer crashing down onto a sunlit overcast 1999 concrete skyscraper rooftop from a superhuman leap, dress shoes cracking the concrete slab as dust and gravel burst outward, drawing a heavy silver Desert Eagle pistol cleanly with 5-fingered anatomy.",
+        "setting": "Sun-washed overcast 1999 concrete skyscraper rooftop with rooftop HVAC units, vents, and muted green-tinted 1990s office skyscrapers rising behind.",
+        "composition": "SUPERHUMAN ROOFTOP LANDING. Dynamic low three-quarter action shot as he absorbs the impact in a crouched predatory landing, coat tails flaring, face smooth and terrifyingly calm."
     },
     {
         "id": "R041",
@@ -96,7 +98,7 @@
     },
     {
         "id": "U104",
-        "character": "Robert Taylor as Agent Jones. CRITICAL: DO NOT DEPICT HUGO WEAVING. Stocky, broad-shouldered, square-jawed white male with thick dirty-blond/light-brown hair swept back, stern heavy brow. Immaculate black suit, black tie, dark rectangular sunglasses, coiled earpiece.",
+        "character": "Robert Taylor as Agent Jones. Stocky, broad-shouldered, square-jawed white male with thick dirty-blond/light-brown hair swept back, stern heavy brow. Immaculate black suit, black tie, dark rectangular sunglasses, coiled earpiece.",
         "composition": "HUNTING STANCE. Striding purposefully across a concrete Matrix rooftop or sterile corridor, alert and physically imposing."
     },
     {
@@ -108,9 +110,11 @@
     },
     {
         "id": "U112",
-        "character": "Marcus Chong as Tank. Young Black/Chinese mixed-heritage male, warm confident smile, shaved head, lean athletic build, no headjack plugs (Zion-born). Wears tattered grey utilitarian sweater.",
-        "composition": "OPERATOR AT STATION. Seated in the open Nebuchadnezzar operator chair wearing a headset before a curved bank of green-code CRT monitors—NOT a sci-fi fighter jet cockpit.",
-        "setting": "The Nebuchadnezzar main deck operator station. Open rusted metal hull, dangling cables, green monitor glow.",
+        "character": "Marcus Chong as Tank from The Matrix (1999). Young Black/Chinese mixed-heritage male with close-cropped shaved hair, rounded nose, light stubble, lean athletic build, unscarred neck (Zion-born, no headjack plugs). Intense, gritty, hyper-focused expression (NO broad commercial smile), wearing a weathered dark grey distressed knit tank/crew shirt and a vintage industrial single-ear metal-band headset.",
+        "subject": "Marcus Chong as Tank leaning forward tensely in the near-darkness of the Nebuchadnezzar operator station, flipping heavy brass toggle switches and slamming a program disk into an industrial console as cascading green Matrix code reflects intensely across his face and sweat.",
+        "composition": "CHIAROSCURO OPERATOR DECK. Tight cinematic three-quarter view over Tank's shoulder and face in deep shadow, eyes locked intently on stacked bare-chassis industrial CRT racks of cascading green code, with the crew's reclined jack-in chairs dimly silhouetted in the dark hull behind him.",
+        "setting": "The Nebuchadnezzar main deck operator station in near-darkness. Curved racks of exposed bare-metal CRT monitors, heavy patch cables, toggle switches, rusted steel hull ribs, and shadowed jack-in chairs behind.",
+        "lighting": "Dramatic dark chiaroscuro lit almost entirely by harsh emerald-green phosphor glow from the cascading code monitors reflecting across Tank's face and arms, deep black shadows everywhere else.",
         "sunglasses": false
     },
     {
@@ -294,9 +298,10 @@
     },
     {
         "id": "M20",
-        "subject": "The Nebuchadnezzar hovercraft from The Matrix (1999). ICONIC SILHOUETTE: Long, narrow, skeletal dark-steel fuselage studded along both sides with dozens of circular flat electromagnetic hover-pads crackling with blue electrostatic arcs, delicate antenna masts and gun turrets. NO walker legs, NO cartoon submarine shape, NO space marines.",
-        "setting": "Vast subterranean Real World sewer tunnels. Dark rusted pipes, black water below, dim industrial gloom.",
-        "composition": "Sweeping three-quarter profile of the long skeletal hovercraft gliding silently through massive dark tunnels, blue hover-pad arcs reflecting off wet concrete.",
+        "subject": "The Nebuchadnezzar (Mark III No. 11) hovercraft from The Matrix (1999). EXACT MOVIE SILHOUETTE: A bulky, heavily armored, battered dark-grey/black weathered-steel submersible hull shaped like a flattened industrial deep-sea vessel with a blunt rounded armored nose tapering toward rear cylindrical thruster nozzles—solid welded hull plating covered in conduits and grime (NOT an open bridge-girder truss box). Features a recessed sloped glass cockpit window on the upper-front brow with faint warm interior glow, a powerful white-blue forward searchlight beam slicing through dark mist, stubby dorsal gunner turret domes, and sturdy curved flank outrigger struts holding compact angled clusters of small circular blue-glowing electrostatic hover-pads hugging the sides and belly (NOT giant dangling saucer plates).",
+        "setting": "Colossal dark subterranean Real World circular sewer tunnel. Towering damp concrete walls, rusted drainage pipes, black water and mist below.",
+        "composition": "ICONIC FRONT-THREE-QUARTER REVEAL. The bulky dark armored hovercraft emerging silently forward out of the cavernous gloom toward the viewer, its forward searchlight beam piercing tunnel fog while compact blue electrostatic hover-pad arcs flicker along its curved flank pods and reflect off black water below.",
+        "lighting": "Deep oppressive subterranean darkness cut by a bright white-blue forward floodlight beam and localized crackling cyan-blue electrostatic hover-pad arcs.",
         "sunglasses": false
     },
     {
